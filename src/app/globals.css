@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+:root {
+  --bg-base: #0b0d0f;
+  --bg-surface: #121519;
+  --bg-elevated: #171b21;
+  --bg-subtle: #1c222a;
+  --border-subtle: #242a32;
+  --border-strong: #323b46;
+  --text-primary: #f3f5f7;
+  --text-secondary: #c3ccd6;
+  --text-muted: #a3aeba;
+  --accent-mint: #5eead4;
+  --accent-mint-hover: #7af0de;
+  --accent-mint-ink: #061311;
+  --accent-mint-soft: rgba(94, 234, 212, 0.08);
+  --accent-mint-border: rgba(94, 234, 212, 0.28);
+  --status-review: #fbbf24;
+  --status-review-soft: rgba(251, 191, 36, 0.1);
+  --status-review-border: rgba(251, 191, 36, 0.3);
+  --status-error: #f87171;
+  --status-error-soft: rgba(248, 113, 113, 0.1);
+  --status-error-border: rgba(248, 113, 113, 0.32);
+}
+
+@theme inline {
+  --color-base: var(--bg-base);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-subtle: var(--bg-subtle);
+  --color-line: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-mint: var(--accent-mint);
+  --color-mint-hover: var(--accent-mint-hover);
+  --color-mint-ink: var(--accent-mint-ink);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, monospace;
+}
+
+html {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Restrained ambient hero canvas gradient — subtle, no heavy glow */
+.hero-ambient {
+  background-image: radial-gradient(
+      ellipse 72% 48% at 50% -12%,
+      rgba(94, 234, 212, 0.075),
+      transparent 70%
+    ),
+    linear-gradient(180deg, rgba(23, 27, 33, 0.42) 0%, transparent 48%);
+}
+
+/* Subtle dot/grid background strictly at low opacity */
+.subtle-grid {
+  background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Crisp high-visibility focus rings for keyboard navigation */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-mint);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Skip link stays hidden until focused via keyboard */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  background-color: var(--accent-mint);
+  color: var(--accent-mint-ink);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: 0.5rem;
+  transition: top 150ms ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Light, tasteful section surface hover transition */
+.card-interactive {
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.card-interactive:hover {
+  border-color: var(--border-strong);
+  background-color: #15191f;
+}
+
+/* Custom FAQ <details> marker cleanup */
+details > summary {
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] summary .faq-chevron {
+  transform: rotate(180deg);
+}
+
+.faq-chevron {
+  transition: transform 180ms ease;
+}
+
+/* Subtle selection tint */
+::selection {
+  background-color: rgba(94, 234, 212, 0.24);
+  color: #f3f5f7;
+}
+
+/* Strictly honor user reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
