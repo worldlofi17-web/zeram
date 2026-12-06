@@ -30,7 +30,7 @@ Copy `.env.example` to `.env.local` for local development and set real values in
 | `UPSTASH_REDIS_REST_URL` | Required in production | Upstash Redis REST URL for shared serverless rate limiting (`POST /api/contact` fails closed with `503` in production if absent or unreachable). |
 | `UPSTASH_REDIS_REST_TOKEN` | Required in production | Upstash Redis REST token. |
 
-> **Note on `DATABASE_URL`:** Contact form submissions are **never** stored in a database. Any starter `DATABASE_URL` in this sandbox is used solely by the platform's `/api/health` readiness check.
+> **Note on `DATABASE_URL`:** The site builds and runs without PostgreSQL. `GET /api/health` reports application liveness. Contact form submissions are delivered through Resend, with Upstash Redis used for rate limiting.
 
 ## Local Setup
 
