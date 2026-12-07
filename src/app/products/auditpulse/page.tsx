@@ -288,6 +288,15 @@ export default async function AuditPulsePage() {
       </section>
 
       {/* Short FAQ */}
+      <aside className="mx-auto max-w-5xl px-6 py-8">
+        <Link
+          href="/resources/call-center-qa-scorecard"
+          className="font-medium underline underline-offset-4"
+        >
+          Download the free call center QA scorecard template
+        </Link>
+      </aside>
+
       <section aria-labelledby="faq-heading" className="bg-[#0d1014]">
         <div className="mx-auto max-w-4xl px-6 py-20 sm:py-24 lg:px-8">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-mint">

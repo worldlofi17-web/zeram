@@ -6,7 +6,10 @@ from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 
-PATHS = ("/", "/products/auditpulse", "/about", "/contact", "/privacy")
+PATHS = (
+    "/", "/products/auditpulse", "/about", "/contact", "/privacy",
+    "/resources/call-center-qa-scorecard",
+)
 SITEMAP_NAMESPACE = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 
 
@@ -99,4 +102,4 @@ if __name__ == "__main__":
     failures = check(origin, (args.endpoint or origin).rstrip("/"), args.preview)
     if failures:
         raise SystemExit("\n".join(failures))
-    print("SEO checks passed for all five public pages, robots.txt and sitemap.xml.")
+    print("SEO checks passed for all public pages, robots.txt and sitemap.xml.")
