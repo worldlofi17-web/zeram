@@ -25,6 +25,7 @@ import { HeroAuditPreview } from "@/components/hero-audit-preview";
 import { JsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
+  verification: { google: "XtWMadGhCzgS0jzgX2FocYIladlLM8XuI2KpPbwEJq8" },
   title: {
     absolute: `${BRAND_NAME} — AI software for business operations`,
   },
