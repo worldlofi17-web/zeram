@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { headers } from "next/headers";
 import {
   ArrowRight,
   ChevronDown,
@@ -115,13 +114,12 @@ const FAQ_ITEMS = [
   },
 ] as const;
 
-export default async function AuditPulsePage() {
-  const nonce = (await headers()).get("x-nonce");
+export default function AuditPulsePage() {
   const auditPulseAppUrl = getAuditPulseAppUrl();
 
   return (
     <>
-      <JsonLd data={buildAuditPulseJsonLd()} nonce={nonce} />
+      <JsonLd data={buildAuditPulseJsonLd()} />
 
       {/* Hero */}
       <section className="hero-ambient border-b border-line">

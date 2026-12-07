@@ -11,7 +11,7 @@ export const FOUNDERS: readonly Founder[] = [
   {
     name: "Saurabh Singh",
     role: "Co-founder",
-    image: "/team/saurabh-singh.png",
+    image: "/team/saurabh-singh.jpg",
     imagePosition: "object-top",
     imageScale: "origin-top",
     imageAspect: "aspect-[4/5]",

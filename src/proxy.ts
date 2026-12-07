@@ -4,7 +4,6 @@ import {
   API_CSP_HEADER,
   PERMISSIONS_POLICY_HEADER,
   buildPageCspHeader,
-  generateCspNonce,
 } from "@/lib/csp";
 
 function getRequestHost(request: NextRequest): string {
@@ -66,20 +65,9 @@ export function proxy(request: NextRequest) {
     return response;
   }
 
-  const nonce = generateCspNonce();
-  const isDev = process.env.NODE_ENV === "development";
-  const cspHeader = buildPageCspHeader({ nonce, isDev, isHttps });
+  const cspHeader = buildPageCspHeader({ isHttps });
 
-  const requestHeaders = new Headers(request.headers);
-  requestHeaders.set("x-nonce", nonce);
-  requestHeaders.set("Content-Security-Policy", cspHeader);
-
-  const response = NextResponse.next({
-    request: {
-      headers: requestHeaders,
-    },
-  });
-
+  const response = NextResponse.next();
   response.headers.set("Content-Security-Policy", cspHeader);
   setCommonSecurityHeaders(response, requestHost, isHttps);
 

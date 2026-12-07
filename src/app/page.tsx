@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { headers } from "next/headers";
 import {
   ArrowRight,
   CheckSquare,
@@ -91,15 +90,14 @@ const PRACTICAL_USES = [
   },
 ] as const;
 
-export default async function HomePage() {
-  const nonce = (await headers()).get("x-nonce");
+export default function HomePage() {
   const auditPulseAppUrl = getAuditPulseAppUrl();
 
   return (
     <>
-      <JsonLd data={buildWebsiteJsonLd()} nonce={nonce} />
-      <JsonLd data={buildOrganizationJsonLd()} nonce={nonce} />
-      <JsonLd data={buildAuditPulseJsonLd()} nonce={nonce} />
+      <JsonLd data={buildWebsiteJsonLd()} />
+      <JsonLd data={buildOrganizationJsonLd()} />
+      <JsonLd data={buildAuditPulseJsonLd()} />
 
       {/* 1. Hero */}
       <section className="hero-ambient relative border-b border-line">

@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { headers } from "next/headers";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import {
@@ -20,12 +19,9 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
-export async function generateMetadata(): Promise<Metadata> {
-  const requestHeaders = await headers();
-  const host =
-    requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host");
+export function generateMetadata(): Metadata {
   const siteOrigin = getSiteOrigin();
-  const isPreview = isPreviewDeployment(host);
+  const isPreview = isPreviewDeployment();
 
   return {
     metadataBase: new URL(siteOrigin),
@@ -71,15 +67,11 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: {
   children: ReactNode;
 }) {
-  // Reading headers opts layout rendering into per-request dynamic SSR so Next.js
-  // injects the request CSP nonce generated in src/proxy.ts onto framework scripts.
-  await headers();
-
   const auditPulseAppUrl = getAuditPulseAppUrl();
   const publicContactEmail = getPublicContactEmail();
 

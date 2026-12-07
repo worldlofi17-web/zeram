@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { headers } from "next/headers";
 import { ArrowRight, ExternalLink, Layers, Shield, Users } from "lucide-react";
 import {
   BRAND_NAME,
@@ -47,13 +46,12 @@ const PRINCIPLES = [
   },
 ] as const;
 
-export default async function AboutPage() {
-  const nonce = (await headers()).get("x-nonce");
+export default function AboutPage() {
   const auditPulseAppUrl = getAuditPulseAppUrl();
 
   return (
     <>
-      <JsonLd data={buildOrganizationJsonLd()} nonce={nonce} />
+      <JsonLd data={buildOrganizationJsonLd()} />
 
       {/* Header */}
       <section className="hero-ambient border-b border-line">
