@@ -8,6 +8,18 @@ import {
 } from "./config";
 import { FOUNDERS } from "./founders";
 
+export function buildWebsiteJsonLd(): Record<string, unknown> {
+  const origin = getSiteOrigin();
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${origin}/#website`,
+    name: BRAND_NAME,
+    url: `${origin}/`,
+    publisher: { "@id": `${origin}/#organization` },
+  };
+}
+
 /**
  * Organization JSON-LD containing strictly verified facts from brand configuration.
  * Omits unverified addresses, founding dates, phone numbers, and ratings.
@@ -19,7 +31,10 @@ export function buildOrganizationJsonLd(): Record<string, unknown> {
   const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${siteOrigin}/#organization`,
     name: BRAND_NAME,
+    logo: `${siteOrigin}/brand/zeram-logo.png`,
+    sameAs: ["https://www.linkedin.com/company/zeramai/"],
     url: siteOrigin,
     description:
       "ZERAM builds practical AI software for business operations. Its flagship product is AuditPulse AI, a call quality auditing platform for BPOs and customer support teams.",

@@ -20,6 +20,7 @@ import {
 import {
   buildAuditPulseJsonLd,
   buildOrganizationJsonLd,
+  buildWebsiteJsonLd,
 } from "@/lib/structured-data";
 import { HeroAuditPreview } from "@/components/hero-audit-preview";
 import { JsonLd } from "@/components/json-ld";
@@ -35,6 +36,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
+    siteName: BRAND_NAME,
     title: `${BRAND_NAME} — AI software for business operations`,
     description:
       "ZERAM builds AI tools for operations teams. Our first product, AuditPulse AI, helps BPO and support teams review calls against their own QA standards.",
@@ -95,6 +97,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <JsonLd data={buildWebsiteJsonLd()} nonce={nonce} />
       <JsonLd data={buildOrganizationJsonLd()} nonce={nonce} />
       <JsonLd data={buildAuditPulseJsonLd()} nonce={nonce} />
 
