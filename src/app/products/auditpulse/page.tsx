@@ -131,7 +131,7 @@ export default async function AuditPulsePage() {
               ZERAM · Product
             </p>
             <h1 className="mt-4 text-4xl font-semibold tracking-[-0.03em] text-ink sm:text-5xl lg:leading-[1.08]">
-              AuditPulse AI
+              AI call quality auditing for BPOs
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-ink-secondary sm:text-xl">
               Call quality auditing platform for BPOs and customer support
