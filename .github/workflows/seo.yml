@@ -1,0 +1,43 @@
+name: SEO checks
+
+on:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Verify indexing on production and preview
+        env:
+          SITE_ORIGIN: https://zeram.online
+        run: |
+          VERCEL_ENV=production npm run start -- --hostname 127.0.0.1 --port 3100 &
+          VERCEL_ENV=preview npm run start -- --hostname 127.0.0.1 --port 3101 &
+          for port in 3100 3101; do
+            curl --fail --silent --retry 20 --retry-connrefused --retry-delay 1 "http://127.0.0.1:${port}/robots.txt" > /dev/null
+          done
+          python3 scripts/check-seo.py --endpoint http://127.0.0.1:3100
+          python3 scripts/check-seo.py --endpoint http://127.0.0.1:3101 --preview
+
+  production:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check-seo.py
