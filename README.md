@@ -4,6 +4,12 @@ Production company website for **ZERAM** — practical AI software for business 
 
 Built with Next.js 16 (App Router), strict TypeScript, Tailwind CSS v4, self-hosted Geist fonts, Resend plain-text email delivery, and Upstash Redis shared rate limiting.
 
+## Live website and resources
+
+- [ZERAM](https://www.zeram.online/)
+- [AuditPulse AI call quality auditing](https://www.zeram.online/products/auditpulse)
+- [Call center QA scorecard template and CSV](https://www.zeram.online/resources/call-center-qa-scorecard)
+
 ## Routes
 
 - `/` — Company homepage (hero with illustrative HTML/CSS product preview, AuditPulse AI overview, three-step workflow, practical uses, company section, pilot CTA)
@@ -140,5 +146,4 @@ Then verify:
 - `AUDITPULSE_APP_URL` hides **Open AuditPulse AI** when unset or non-HTTPS, and renders it with `rel="noopener noreferrer"` when set to a valid `https://` URL.
 - `POST /api/contact` rejects foreign/missing origins (`403`), non-JSON (`415`), oversized payloads (`413`), invalid fields (`400`), honeypot fills (`400` without calling Resend), missing config (`503`), rate limit exhaustion (`429` + `Retry-After`), provider failure (`502`), and accepts valid payloads (`200`) with a verified `Idempotency-Key` and plain-text body.
 - Response security headers match expectations and production pages load in a headless browser with zero console or CSP violation errors across mobile (`375px`), tablet (`768px`), and desktop (`1280px+`) viewports.
-#   z e r a m  
- 
+#
