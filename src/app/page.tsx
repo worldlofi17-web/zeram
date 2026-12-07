@@ -320,6 +320,25 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <section aria-labelledby="scorecard-heading" className="border-b border-line">
+        <div className="mx-auto max-w-6xl px-6 py-12 lg:px-8">
+          <h2 id="scorecard-heading" className="text-2xl font-semibold tracking-tight text-ink">
+            Free call center QA scorecard
+          </h2>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-secondary">
+            Give reviewers a shared way to score recorded calls. The template includes eight
+            weighted criteria, a worked example, and a spreadsheet-ready CSV.
+          </p>
+          <Link
+            href="/resources/call-center-qa-scorecard"
+            className="mt-4 inline-flex min-h-[44px] items-center gap-2 font-medium text-mint underline underline-offset-4"
+          >
+            Get the call center QA scorecard template
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+
       {/* 5. Short company section */}
       <section className="border-b border-line">
         <div className="mx-auto max-w-6xl px-6 py-20 sm:py-24 lg:px-8">
