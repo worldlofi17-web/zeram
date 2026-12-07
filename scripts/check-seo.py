@@ -1,0 +1,102 @@
+"""Check indexing signals served by ZERAM's public website."""
+
+import argparse
+from html.parser import HTMLParser
+from urllib.parse import urlsplit
+from urllib.request import Request, urlopen
+from xml.etree import ElementTree
+
+PATHS = ("/", "/products/auditpulse", "/about", "/contact", "/privacy")
+SITEMAP_NAMESPACE = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+
+
+class PageMetadata(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.canonicals = []
+        self.robots = []
+        self.description = ""
+        self.title = ""
+        self.in_title = False
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "title":
+            self.in_title = True
+        if tag == "link" and "canonical" in attrs.get("rel", "").lower().split():
+            self.canonicals.append(attrs.get("href"))
+        if tag == "meta":
+            name = attrs.get("name", "").lower()
+            if name in ("robots", "googlebot"):
+                self.robots.append(attrs.get("content", ""))
+            if name == "description":
+                self.description = attrs.get("content", "")
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self.in_title = False
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.title += data
+
+
+def fetch(url, request_host=None):
+    headers = {"User-Agent": "ZERAM-SEO-Monitor/1.0"}
+    if request_host:
+        headers["Host"] = request_host
+    with urlopen(Request(url, headers=headers), timeout=20) as response:
+        return response.geturl(), response.headers, response.read().decode()
+
+
+def check(origin, endpoint, preview):
+    errors = []
+    host = urlsplit(origin).netloc if endpoint != origin else None
+    for path in PATHS:
+        url = endpoint + path
+        final_url, headers, html = fetch(url, host)
+        page = PageMetadata()
+        page.feed(html)
+        directives = set(
+            " ".join(page.robots + headers.get_all("X-Robots-Tag", [])).lower()
+            .replace(",", " ").split()
+        )
+        allowed_canonicals = [[origin + path]]
+        if path == "/":
+            allowed_canonicals.append([origin])
+        if final_url != url or page.canonicals not in allowed_canonicals:
+            errors.append(f"{path}: unexpected redirect or canonical {page.canonicals}")
+        if not page.title.strip() or not page.description.strip():
+            errors.append(f"{path}: missing title or description")
+        blocked = bool(directives & {"noindex", "none"})
+        if blocked != preview:
+            errors.append(f"{path}: unexpected robots directives {sorted(directives)}")
+
+    _, _, robots = fetch(endpoint + "/robots.txt", host)
+    rules = {" ".join(line.lower().split()) for line in robots.splitlines()}
+    if preview:
+        if "disallow: /" not in rules:
+            errors.append("robots.txt: preview crawling is open")
+    else:
+        if "disallow: /" in rules or f"sitemap: {origin}/sitemap.xml" not in rules:
+            errors.append("robots.txt: crawling blocked or sitemap declaration missing")
+
+    _, _, sitemap = fetch(endpoint + "/sitemap.xml", host)
+    root = ElementTree.fromstring(sitemap)
+    locations = [node.text for node in root.findall(f".//{SITEMAP_NAMESPACE}loc")]
+    if sorted(locations) != sorted(origin + path for path in PATHS):
+        errors.append(f"sitemap.xml: unexpected URLs {locations}")
+    return errors
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--origin", default="https://www.zeram.online")
+    parser.add_argument("--endpoint", help="Local server used for CI")
+    parser.add_argument("--preview", action="store_true")
+    args = parser.parse_args()
+    origin = args.origin.rstrip("/")
+    failures = check(origin, (args.endpoint or origin).rstrip("/"), args.preview)
+    if failures:
+        raise SystemExit("\n".join(failures))
+    print("SEO checks passed for all five public pages, robots.txt and sitemap.xml.")

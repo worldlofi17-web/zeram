@@ -16,7 +16,7 @@ import { AuditExampleCard } from "@/components/audit-example-card";
 import { JsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  title: "AuditPulse AI",
+  title: { absolute: "AI Call Quality Auditing for BPOs | AuditPulse AI" },
   description:
     "Call quality auditing platform for BPOs and customer support teams. Submit calls via spreadsheet, transcribe recordings, apply campaign QA criteria, and review findings.",
   alternates: {

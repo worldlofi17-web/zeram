@@ -1,4 +1,4 @@
-export const DEFAULT_SITE_ORIGIN = "https://zeram.online";
+export const DEFAULT_SITE_ORIGIN = "https://www.zeram.online";
 export const BRAND_NAME = "ZERAM";
 export const BRAND_TAGLINE =
   "Building intelligent software. Engineering the future.";
@@ -47,10 +47,15 @@ export function parseValidOrigin(raw: string | undefined): string | null {
 }
 
 /**
- * Returns the canonical public site origin. Defaults to https://zeram.online.
+ * Returns the canonical public site origin. Defaults to https://www.zeram.online.
  */
 export function getSiteOrigin(): string {
-  return parseValidOrigin(process.env.SITE_ORIGIN) ?? DEFAULT_SITE_ORIGIN;
+  const configuredOrigin = parseValidOrigin(process.env.SITE_ORIGIN);
+  // The apex domain redirects to www, including deployments with the old setting.
+  if (configuredOrigin === "https://zeram.online") {
+    return DEFAULT_SITE_ORIGIN;
+  }
+  return configuredOrigin ?? DEFAULT_SITE_ORIGIN;
 }
 
 /**
@@ -194,7 +199,7 @@ export function isPreviewDeployment(requestHost?: string | null): boolean {
   }
 
   if (requestHost) {
-    const hostWithoutPort = requestHost.split(":")[0]?.trim().toLowerCase() ?? "";
+    const hostWithoutPort = requestHost.split(",")[0]?.split(":")[0]?.trim().toLowerCase() ?? "";
     const canonicalHost = getCanonicalHostname();
     if (
       hostWithoutPort &&
