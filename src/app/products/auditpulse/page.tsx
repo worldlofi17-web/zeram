@@ -12,18 +12,28 @@ import { AuditExampleCard } from "@/components/audit-example-card";
 import { AuditPulseHeroPreview } from "@/components/auditpulse-preview";
 import { JsonLd } from "@/components/json-ld";
 
+const productPath = "/products/auditpulse";
+const pageTitle = "Call Audit Software for BPOs | AuditPulse AI";
+const pageDescription =
+  "Audit recorded calls in AuditPulse AI. Upload recording links, apply each client campaign’s QA scorecard, and verify AI findings against transcript evidence.";
+
 export const metadata: Metadata = {
-  title: { absolute: "AI Call Quality Auditing for BPOs | AuditPulse AI" },
-  description:
-    "Call audit software for BPOs. Upload recording links, apply each client campaign's QA scorecard, and review AI-drafted findings alongside transcript evidence.",
-  alternates: {
-    canonical: "/products/auditpulse",
-  },
+  title: { absolute: pageTitle },
+  description: pageDescription,
+  alternates: { canonical: productPath },
   openGraph: {
-    title: "AuditPulse AI | ZERAM",
-    description:
-      "Call audit software for BPOs. Upload recording links, apply each client campaign's QA scorecard, and review AI-drafted findings alongside transcript evidence.",
-    url: "/products/auditpulse",
+    type: "website",
+    locale: "en_US",
+    siteName: "ZERAM",
+    title: pageTitle,
+    description: pageDescription,
+    url: productPath,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: pageTitle,
+    description: pageDescription,
+    images: [`${productPath}/opengraph-image`],
   },
 };
 
@@ -298,6 +308,14 @@ export default function AuditPulsePage() {
           <div className="mt-10">
             <AuditExampleCard />
           </div>
+
+          <Link
+            href="/resources/call-center-qa-scorecard"
+            className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--ap-green)] underline underline-offset-4"
+          >
+            Download the free call center QA scorecard template
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
