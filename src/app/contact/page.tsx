@@ -30,15 +30,15 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
   const publicContactEmail = getPublicContactEmail();
 
   return (
-    <section className="hero-ambient">
-      <div className="mx-auto max-w-6xl px-6 pt-16 pb-20 sm:pt-24 sm:pb-24 lg:px-8">
+    <section className="home-hero">
+      <div className="marketing-container py-16 sm:py-24">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
           {/* Left intro & operational guidance */}
           <div className="lg:col-span-5">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-mint">
+            <p className="marketing-label text-mint">
               Contact ZERAM
             </p>
-            <h1 className="mt-4 text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl lg:leading-[1.12]">
+            <h1 className="marketing-heading mt-4 text-ink">
               Talk with our team about your QA workflow.
             </h1>
             <p className="mt-4 text-base leading-relaxed text-ink-secondary">

@@ -24,7 +24,7 @@
 }
 
 @theme inline {
-  --color-base: var(--bg-base);
+  --color-page: var(--bg-base);
   --color-surface: var(--bg-surface);
   --color-elevated: var(--bg-elevated);
   --color-subtle: var(--bg-subtle);
@@ -138,6 +138,69 @@ details[open] summary .faq-chevron {
   color: #f3f5f7;
 }
 
+/* AuditPulse marketing palette, scoped to AuditPulse product sections only */
+.auditpulse-scope {
+  --ap-navy: #101b2d;
+  --ap-offwhite: #f6f7f3;
+  --ap-white: #ffffff;
+  --ap-border: #dde4e9;
+  --ap-hero-text: #f7fafc;
+  --ap-hero-secondary: #c4d0de;
+  --ap-light-text: #162237;
+  --ap-light-secondary: #526174;
+  --ap-mint: #6ce5ba;
+  --ap-mint-hover: #8aeecb;
+  --ap-mint-ink: #10251e;
+  --ap-green: #155843;
+  --ap-green-hover: #0f4232;
+  --ap-green-bg: #e5f4ec;
+  --ap-green-border: #bfe3d1;
+  --ap-amber-bg: #fcf3de;
+  --ap-amber-strong-bg: #f8e7bf;
+  --ap-amber-text: #7a4a00;
+  --ap-amber-border: #e8d3a3;
+  --ap-navy-border: #2a3a51;
+}
+
+.auditpulse-scope :where(a, button, summary, [tabindex]):focus-visible {
+  outline-color: var(--ap-green);
+}
+
+.auditpulse-scope .ap-dark :where(a, button, summary, [tabindex]):focus-visible {
+  outline-color: var(--ap-mint);
+}
+
+/* Keep the focus ring immediate; do not transition outline-color. */
+.auditpulse-scope :where(a, button, summary, [tabindex]) {
+  transition-property: color, background-color, border-color,
+    text-decoration-color, fill, stroke;
+}
+
+.auditpulse-scope .ap-dashboard {
+  background-color: var(--ap-white);
+  border: 1px solid var(--ap-border);
+  box-shadow: 0 1px 2px rgba(16, 27, 45, 0.04),
+    0 18px 48px -32px rgba(16, 27, 45, 0.38);
+}
+
+.auditpulse-scope .ap-hero-glow {
+  background-image: radial-gradient(
+      ellipse 58% 52% at 82% 8%,
+      rgba(108, 229, 186, 0.14),
+      transparent 68%
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, transparent 42%);
+}
+
+.auditpulse-scope ::selection {
+  background-color: rgba(108, 229, 186, 0.3);
+  color: var(--ap-light-text);
+}
+
+.auditpulse-scope .ap-dark ::selection {
+  color: var(--ap-hero-text);
+}
+
 /* Strictly honor user reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -152,4 +215,264 @@ details[open] summary .faq-chevron {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+.marketing-container {
+  width: min(100% - 2.5rem, 72rem);
+  margin-inline: auto;
+}
+
+.home-hero {
+  background-color: #0c1613;
+  background-image: radial-gradient(ellipse at 88% 15%, #1b4538 0%, transparent 58%);
+}
+
+.marketing-label {
+  font-size: 0.8125rem;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.marketing-display,
+.marketing-heading {
+  font-weight: 640;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.marketing-display {
+  font-size: clamp(2.6rem, 5.3vw, 4.6rem);
+  line-height: 1.02;
+}
+
+.marketing-heading {
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
+  line-height: 1.1;
+}
+
+.marketing-button {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 0.65rem;
+  padding: 0.625rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 650;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.marketing-primary {
+  background: var(--accent-mint);
+  color: var(--accent-mint-ink);
+}
+
+.marketing-primary:hover {
+  background: var(--accent-mint-hover);
+}
+
+.marketing-secondary {
+  border-color: #4a655b;
+  background: #ffffff08;
+  color: var(--text-primary);
+}
+
+.marketing-secondary:hover {
+  border-color: var(--accent-mint);
+  background: #ffffff12;
+}
+
+.home-preview {
+  border: 1px solid #ffffff30;
+  border-radius: 1.5rem;
+  padding: clamp(0.5rem, 1.8vw, 1.25rem);
+  background: linear-gradient(140deg, #ffffff1c, #ffffff08);
+  box-shadow: 0 24px 70px #0006;
+}
+
+.home-light {
+  color-scheme: light;
+  background: #f4f7f1;
+  color: #142820;
+}
+
+.home-light .marketing-label {
+  color: #21614d;
+}
+
+.home-light a:focus-visible {
+  outline-color: #21614d;
+}
+
+.home-workflow-card,
+.home-resource {
+  border: 1px solid #cfddd5;
+  border-radius: 1rem;
+  background: #fff;
+  padding: clamp(1rem, 2.7vw, 1.75rem);
+}
+
+.home-icon {
+  display: inline-grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: #e5f4ec;
+  color: #155843;
+}
+
+.home-resource {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.home-resource:hover {
+  border-color: #579580;
+  background: #f0faf4;
+}
+
+.home-hero-feature {
+  background-color: #101e19;
+  background-image: linear-gradient(118deg, #101e19 38%, #203e32 100%);
+}
+
+.home-hero-feature .marketing-display {
+  max-width: 14ch;
+  font-size: clamp(2.65rem, 5.25vw, 4.8rem);
+}
+
+.home-hero-feature .home-preview {
+  border-color: #ffffff26;
+  background: #d4f7e30d;
+  box-shadow: 0 28px 80px -26px #020b07c9;
+}
+
+.audit-console {
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #fff;
+  color: #142820;
+  color-scheme: light;
+}
+
+.audit-console-header,
+.audit-console-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem clamp(0.85rem, 2vw, 1.25rem);
+}
+
+.audit-console-header {
+  border-bottom: 1px solid #dce7df;
+}
+
+.audit-console-mark {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 0.5rem;
+  background: #18382d;
+  color: #bdecd5;
+}
+
+.audit-console-body {
+  display: grid;
+}
+
+.audit-console-criteria,
+.audit-console-evidence {
+  min-width: 0;
+  padding: 1rem clamp(0.85rem, 2vw, 1.25rem);
+}
+
+.audit-console-evidence {
+  background: #f2f6f0;
+}
+
+.audit-console-option {
+  display: flex;
+  min-height: 44px;
+  width: 100%;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  padding: 0.35rem 0.5rem;
+  text-align: left;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.audit-console-option:hover {
+  background: #f1f6f2;
+}
+
+.audit-console-option[aria-pressed="true"] {
+  border-color: #b7d4c5;
+  background: #e8f5ee;
+  font-weight: 620;
+}
+
+.audit-console-option:focus-visible {
+  outline-color: #21614d;
+}
+
+.audit-console-status {
+  display: inline-block;
+  border-radius: 0.3rem;
+  background: #dbeee1;
+  color: #155843;
+  padding: 0.2rem 0.45rem;
+  font-size: 0.7rem;
+  font-weight: 650;
+}
+
+.audit-console-review {
+  background: #f8e8c8;
+  color: #774500;
+}
+
+.audit-console-footer {
+  border-top: 1px solid #dce7df;
+  color: #52655f;
+  font-size: 0.75rem;
+}
+
+@media (min-width: 36rem) {
+  .audit-console-body {
+    grid-template-columns: 0.95fr 1.05fr;
+  }
+
+  .audit-console-evidence {
+    min-height: 18rem;
+    border-left: 1px solid #dce7df;
+  }
+}
+
+.home-pilot-band {
+  border-radius: 1.25rem;
+  background: #d9efdf;
+  color: #142820;
+  padding: clamp(1.5rem, 5vw, 4.5rem);
+}
+
+.home-pilot-band .marketing-primary {
+  background: #173b2e;
+  color: #fff;
+}
+
+.home-pilot-band .marketing-primary:hover {
+  background: #245941;
 }

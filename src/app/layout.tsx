@@ -80,7 +80,7 @@ export default function RootLayout({
       lang="en"
       className={`${GeistSans.variable} ${GeistMono.variable}`}
     >
-      <body className="flex min-h-screen flex-col bg-base font-sans text-ink antialiased">
+      <body className="flex min-h-screen flex-col bg-page font-sans text-ink antialiased">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>

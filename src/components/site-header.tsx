@@ -6,6 +6,7 @@ import { MobileNav } from "./mobile-nav";
 
 const NAV_ITEMS = [
   { href: "/products/auditpulse", label: "AuditPulse AI" },
+  { href: "/resources/call-center-qa-scorecard", label: "QA Scorecard" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ] as const;
@@ -16,8 +17,8 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ auditPulseAppUrl }: SiteHeaderProps) {
   return (
-    <header className="sticky top-0 z-50 h-16 border-b border-line bg-[#0b0d0f]/92 backdrop-blur-md">
-      <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-6 px-6 lg:px-8">
+    <header className="sticky top-0 z-50 h-16 border-b border-line bg-[#0c1613]">
+      <div className="marketing-container flex h-full items-center justify-between gap-6">
         <Link
           href="/"
           aria-label="ZERAM home"
@@ -29,19 +30,19 @@ export function SiteHeader({ auditPulseAppUrl }: SiteHeaderProps) {
             width={32}
             height={32}
             priority
-            className="h-8 w-8 rounded-md border border-line bg-base object-contain"
+            className="h-8 w-8 rounded-md border border-line bg-page object-contain"
           />
           <span>{BRAND_NAME}</span>
         </Link>
 
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-7 md:flex"
+          className="hidden items-center gap-5 md:flex lg:gap-7"
         >
           <DesktopNavLinks items={NAV_ITEMS} />
           <Link
             href="/contact?interest=demo"
-            className="inline-flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-mint px-4 text-sm font-semibold text-mint-ink transition-colors hover:bg-mint-hover"
+            className="inline-flex h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-mint px-4 text-sm font-semibold text-mint-ink transition-colors hover:bg-mint-hover"
           >
             Book a demo
           </Link>

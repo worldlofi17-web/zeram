@@ -318,7 +318,7 @@ export function ContactForm({
         <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
           {status.message}
         </p>
-        <dl className="mt-5 grid grid-cols-1 gap-3 rounded-xl border border-line bg-base/70 p-4 text-xs sm:grid-cols-2">
+        <dl className="mt-5 grid grid-cols-1 gap-3 rounded-xl border border-line bg-page/70 p-4 text-xs sm:grid-cols-2">
           <div>
             <dt className="text-ink-muted">Inquiry type</dt>
             <dd className="mt-0.5 font-medium text-ink">
@@ -472,7 +472,7 @@ export function ContactForm({
               fieldErrors.fullName ? `${fullNameId}-error` : undefined
             }
             placeholder="Alex Rivera"
-            className={`mt-2 block h-11 w-full rounded-lg border bg-base px-3.5 text-sm text-ink placeholder:text-ink-muted/70 transition-colors disabled:opacity-60 ${
+            className={`mt-2 block h-11 w-full rounded-lg border bg-page px-3.5 text-sm text-ink placeholder:text-ink-muted/70 transition-colors disabled:opacity-60 ${
               fieldErrors.fullName
                 ? "border-red-400/70"
                 : "border-line hover:border-line-strong focus:border-mint"
@@ -517,7 +517,7 @@ export function ContactForm({
               fieldErrors.workEmail ? `${workEmailId}-error` : undefined
             }
             placeholder="alex@company.com"
-            className={`mt-2 block h-11 w-full rounded-lg border bg-base px-3.5 text-sm text-ink placeholder:text-ink-muted/70 transition-colors disabled:opacity-60 ${
+            className={`mt-2 block h-11 w-full rounded-lg border bg-page px-3.5 text-sm text-ink placeholder:text-ink-muted/70 transition-colors disabled:opacity-60 ${
               fieldErrors.workEmail
                 ? "border-red-400/70"
                 : "border-line hover:border-line-strong focus:border-mint"
@@ -562,7 +562,7 @@ export function ContactForm({
               fieldErrors.company ? `${companyId}-error` : undefined
             }
             placeholder="Acme Support Operations"
-            className={`mt-2 block h-11 w-full rounded-lg border bg-base px-3.5 text-sm text-ink placeholder:text-ink-muted/70 transition-colors disabled:opacity-60 ${
+            className={`mt-2 block h-11 w-full rounded-lg border bg-page px-3.5 text-sm text-ink placeholder:text-ink-muted/70 transition-colors disabled:opacity-60 ${
               fieldErrors.company
                 ? "border-red-400/70"
                 : "border-line hover:border-line-strong focus:border-mint"
@@ -605,7 +605,7 @@ export function ContactForm({
             aria-describedby={
               fieldErrors.interest ? `${interestId}-error` : undefined
             }
-            className={`mt-2 block h-11 w-full rounded-lg border bg-base px-3.5 text-sm transition-colors disabled:opacity-60 ${
+            className={`mt-2 block h-11 w-full rounded-lg border bg-page px-3.5 text-sm transition-colors disabled:opacity-60 ${
               values.interest === "" ? "text-ink-muted" : "text-ink"
             } ${
               fieldErrors.interest
@@ -672,7 +672,7 @@ export function ContactForm({
               : messageHintId
           }
           placeholder="Tell us about your team, campaigns, and what you would like to cover in a demo or pilot."
-          className={`mt-2 block w-full resize-y rounded-lg border bg-base px-3.5 py-3 text-sm leading-relaxed text-ink placeholder:text-ink-muted/70 transition-colors disabled:opacity-60 ${
+          className={`mt-2 block w-full resize-y rounded-lg border bg-page px-3.5 py-3 text-sm leading-relaxed text-ink placeholder:text-ink-muted/70 transition-colors disabled:opacity-60 ${
             fieldErrors.message
               ? "border-red-400/70"
               : "border-line hover:border-line-strong focus:border-mint"

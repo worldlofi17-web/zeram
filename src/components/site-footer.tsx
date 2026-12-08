@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
-import { BRAND_NAME, BRAND_TAGLINE } from "@/lib/config";
+import { BRAND_NAME } from "@/lib/config";
 
 interface SiteFooterProps {
   auditPulseAppUrl: string | null;
@@ -14,8 +14,8 @@ export function SiteFooter({
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-line bg-[#090b0d]">
-      <div className="mx-auto max-w-6xl px-6 py-14 lg:px-8">
+    <footer className="border-t border-line bg-[#0c1613]">
+      <div className="marketing-container py-14">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-5">
             <Link
@@ -25,12 +25,9 @@ export function SiteFooter({
               {BRAND_NAME}
             </Link>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-secondary">
-              {BRAND_TAGLINE}
+              AI software for business operations.
             </p>
-            <p className="mt-3 max-w-sm text-xs leading-relaxed text-ink-muted">
-              Practical AI software built around business operations workflows.
-            </p>
-          </div>
+            </div>
 
           <div className="md:col-span-2">
             <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">

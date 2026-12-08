@@ -128,12 +128,71 @@ const WAVEFORM_BAR_CLASSES = [
   "h-2",
 ] as const;
 
-export function HeroAuditPreview() {
+export function HeroAuditPreview({ compact = false }: { compact?: boolean }) {
   const [selectedCriterionId, setSelectedCriterionId] = useState<string>("c3");
 
   const activeCriterion =
     AUDIT_CRITERIA.find((item) => item.id === selectedCriterionId) ??
     AUDIT_CRITERIA[2]!;
+
+  if (compact) {
+    const activeTurn = TRANSCRIPT_TURNS.find((turn) => turn.id === activeCriterion.linkedTurnId);
+    const needsReview = activeCriterion.status === "review";
+
+    return (
+      <figure className="audit-console">
+        <figcaption className="audit-console-header">
+          <span className="flex items-center gap-3">
+            <span className="audit-console-mark"><Headphones className="size-4" aria-hidden="true" /></span>
+            <span>
+              <span className="block text-sm font-semibold">Billing support audit</span>
+              <span className="block text-xs text-[#52655f]">AuditPulse AI sample</span>
+            </span>
+          </span>
+          <span className="font-mono text-xs text-[#52655f]">04:18</span>
+        </figcaption>
+        <div className="audit-console-body">
+          <div className="audit-console-criteria">
+            <p className="mb-2 text-xs font-semibold text-[#52655f]">Select a QA criterion</p>
+            <div role="group" aria-label="Audit criteria" className="grid gap-1">
+              {AUDIT_CRITERIA.map((criterion) => {
+                const StatusIcon = criterion.status === "review" ? AlertCircle : CheckCircle2;
+                return (
+                  <button
+                    type="button"
+                    key={criterion.id}
+                    aria-pressed={criterion.id === activeCriterion.id}
+                    onClick={() => setSelectedCriterionId(criterion.id)}
+                    className="audit-console-option"
+                  >
+                    <StatusIcon className={criterion.status === "review" ? "size-4 shrink-0 text-[#8b530f]" : "size-4 shrink-0 text-[#21614d]"} aria-hidden="true" />
+                    <span>{criterion.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          <div className="audit-console-evidence" aria-live="polite">
+            <p className={needsReview ? "audit-console-status audit-console-review" : "audit-console-status"}>
+              {activeCriterion.statusLabel}
+            </p>
+            <p className="mt-3 text-sm font-semibold leading-snug">{activeCriterion.label}</p>
+            <p className="mt-2 text-xs leading-relaxed text-[#435b50]">{activeCriterion.finding}</p>
+            {activeTurn ? (
+              <blockquote className="mt-4 border-l-2 border-[#90b8aa] pl-3 text-xs leading-relaxed text-[#273f36]">
+                <p className="mb-1 font-mono font-semibold">{activeTurn.time} / {activeTurn.speaker}</p>
+                <p>{activeTurn.text}</p>
+              </blockquote>
+            ) : null}
+          </div>
+        </div>
+        <div className="audit-console-footer">
+          <span>Synthetic call data</span>
+          <span className="font-semibold text-[#263f34]">3 of 4 criteria met</span>
+        </div>
+      </figure>
+    );
+  }
 
   return (
     <figure
@@ -156,7 +215,7 @@ export function HeroAuditPreview() {
           </span>
         </div>
 
-        <figcaption className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-base px-2.5 py-1 text-[11px] font-medium text-ink-secondary">
+        <figcaption           className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-page px-2.5 py-1 text-[11px] font-medium text-ink-secondary">
           <span
             className="h-1.5 w-1.5 rounded-full bg-mint"
             aria-hidden="true"
@@ -222,7 +281,7 @@ export function HeroAuditPreview() {
                       ? "border-amber-400/40 bg-amber-400/[0.06] text-ink"
                       : isLinked
                         ? "border-mint/35 bg-mint/[0.06] text-ink"
-                        : "border-transparent bg-base/55 text-ink-secondary"
+                        : "border-transparent bg-page/55 text-ink-secondary"
                   }`}
                 >
                   <div className="mb-1 flex items-center justify-between gap-2">
