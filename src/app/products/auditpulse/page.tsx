@@ -14,18 +14,25 @@ import { buildAuditPulseJsonLd } from "@/lib/structured-data";
 import { AuditExampleCard } from "@/components/audit-example-card";
 import { JsonLd } from "@/components/json-ld";
 
+const pageTitle = "Call Audit Software for BPOs | AuditPulse AI";
+const pageDescription =
+  "Audit recorded calls with AuditPulse AI. Upload recording links in a spreadsheet, apply your BPO’s QA criteria, and let your team review AI-drafted findings.";
+
 export const metadata: Metadata = {
-  title: { absolute: "AI Call Quality Auditing for BPOs | AuditPulse AI" },
-  description:
-    "Call quality auditing platform for BPOs and customer support teams. Submit calls via spreadsheet, transcribe recordings, apply campaign QA criteria, and review findings.",
+  title: { absolute: pageTitle },
+  description: pageDescription,
   alternates: {
     canonical: "/products/auditpulse",
   },
   openGraph: {
-    title: "AuditPulse AI | ZERAM",
-    description:
-      "Review calls against your own QA standards. Request a free pilot for up to 100 calls.",
+    title: pageTitle,
+    description: pageDescription,
     url: "/products/auditpulse",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: pageTitle,
+    description: pageDescription,
   },
 };
 
@@ -129,12 +136,13 @@ export default function AuditPulsePage() {
               ZERAM · Product
             </p>
             <h1 className="mt-4 text-4xl font-semibold tracking-[-0.03em] text-ink sm:text-5xl lg:leading-[1.08]">
-              AI call quality auditing for BPOs
+              Call Audit Software for BPOs
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-ink-secondary sm:text-xl">
-              Call quality auditing platform for BPOs and customer support
-              teams. Transcribe submitted recordings, evaluate them against your
-              campaign QA standards, and review findings in context.
+              AuditPulse AI helps BPOs and customer support teams audit recorded
+              calls. Upload a spreadsheet of recording links and apply QA criteria
+              for each client campaign. AuditPulse transcribes the calls and drafts
+              findings for your reviewers, who make the final decision.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
@@ -167,7 +175,7 @@ export default function AuditPulsePage() {
         </div>
       </section>
 
-      {/* What AuditPulse AI does */}
+      {/* How recorded call audits work */}
       <section className="border-b border-line bg-[#0d1014]">
         <div className="mx-auto max-w-6xl px-6 py-20 sm:py-24 lg:px-8">
           <div className="max-w-2xl">
@@ -178,7 +186,8 @@ export default function AuditPulsePage() {
               What AuditPulse AI does
             </h2>
             <p className="mt-4 text-base leading-relaxed text-ink-secondary">
-              Focused on the practical mechanics of reviewing recorded calls.
+              Review each finding alongside the relevant transcript excerpt so
+              your QA team can confirm it and decide what needs coaching.
             </p>
           </div>
 
