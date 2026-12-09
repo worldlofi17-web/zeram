@@ -2,20 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Mail, ShieldAlert } from "lucide-react";
 import { getPublicContactEmail } from "@/lib/config";
-import { parseAllowlistedInterest } from "@/lib/contact-schema";
+import { parseContactInterestQuery } from "@/lib/contact-schema";
 import { ContactForm } from "@/components/contact-form";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact ZERAM to book an AuditPulse AI demo, request a free pilot for up to 100 calls, explore a partnership, or send a general business inquiry.",
+    "Contact ZERAM to book a demo of AuditPulse AI or InvoicePulse AI, request a free pilot, explore a partnership, or send a general business inquiry.",
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
     title: "Contact | ZERAM",
     description:
-      "Book a demo, request a free pilot for up to 100 calls, or contact the ZERAM team.",
+      "Book a demo for AuditPulse AI or InvoicePulse AI, request a free pilot, or contact the ZERAM team.",
     url: "/contact",
   },
 };
@@ -26,7 +26,8 @@ interface ContactPageProps {
 
 export default async function ContactPage({ searchParams }: ContactPageProps) {
   const params = await searchParams;
-  const initialInterest = parseAllowlistedInterest(params.interest);
+  const { interest: initialInterest, product: initialProduct } =
+    parseContactInterestQuery(params.interest);
   const publicContactEmail = getPublicContactEmail();
 
   return (
@@ -39,12 +40,12 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               Contact ZERAM
             </p>
             <h1 className="marketing-heading mt-4 text-ink">
-              Talk with our team about your QA workflow.
+              Talk with our team about your operations workflow.
             </h1>
             <p className="mt-4 text-base leading-relaxed text-ink-secondary">
-              Use the form to book a product demo, request a free AuditPulse AI
-              pilot for up to 100 calls, discuss a partnership, or ask a general
-              question.
+              Use the form to book a demo, request a free pilot for AuditPulse AI
+              or InvoicePulse AI, discuss a partnership, or ask a general
+              question. Choose the product you are interested in when you submit.
             </p>
 
             <div className="mt-8 space-y-4">
@@ -60,9 +61,9 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                     />
                     <span>
                       <strong className="font-medium text-ink">Demo:</strong> A
-                      walkthrough of how AuditPulse AI transcribes calls, checks
-                      campaign QA criteria, and highlights findings for reviewer
-                      follow-up.
+                      walkthrough of AuditPulse AI call auditing or InvoicePulse
+                      AI invoice auditing, including how findings are matched to
+                      evidence for reviewer follow-up.
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
@@ -72,9 +73,9 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                     />
                     <span>
                       <strong className="font-medium text-ink">Pilot:</strong>{" "}
-                      Free pilot evaluation for up to 100 calls against your own
-                      QA rubric. Scope and recording access are agreed
-                      separately.
+                      AuditPulse AI pilots cover up to 100 calls against your own
+                      QA rubric. InvoicePulse AI pilots cover your first 100
+                      invoices. Scope and data access are agreed separately.
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
@@ -101,12 +102,13 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                   />
                   <div>
                     <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-amber-200">
-                      Do not send recordings here
+                      Do not send source files here
                     </h2>
                     <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">
-                      Please do not paste call recording URLs, attach audio, or
-                      include customer call transcripts in this inquiry form.
-                      Recording access is arranged separately for agreed pilots.
+                      Please do not paste call recording URLs, attach audio,
+                      include customer call transcripts, or upload invoices,
+                      purchase orders, or contract documents in this inquiry
+                      form. Data access is arranged separately for agreed pilots.
                     </p>
                   </div>
                 </div>
@@ -136,6 +138,13 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                   className="text-ink-secondary underline decoration-line-strong underline-offset-4 hover:text-mint"
                 >
                   AuditPulse AI overview
+                </Link>{" "}
+                or the{" "}
+                <Link
+                  href="/products/invoicepulse"
+                  className="text-ink-secondary underline decoration-line-strong underline-offset-4 hover:text-mint"
+                >
+                  InvoicePulse AI overview
                 </Link>
                 .
               </p>
@@ -146,6 +155,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
           <div className="lg:col-span-7">
             <ContactForm
               initialInterest={initialInterest}
+              initialProduct={initialProduct}
               publicContactEmail={publicContactEmail}
             />
           </div>

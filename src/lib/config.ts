@@ -2,7 +2,12 @@ export const DEFAULT_SITE_ORIGIN = "https://www.zeram.online";
 export const BRAND_NAME = "ZERAM";
 export const BRAND_TAGLINE =
   "Building intelligent software. Engineering the future.";
+export const BRAND_DESCRIPTION =
+  "ZERAM builds AI software for business operations. AuditPulse AI audits calls for BPO and support teams; InvoicePulse AI audits supplier invoices for finance and operations teams.";
+export const BRAND_SHORT_DESCRIPTION =
+  "AI software that audits the everyday work of business operations, calls and invoices, and shows the evidence.";
 export const PRODUCT_NAME = "AuditPulse AI";
+export const INVOICEPULSE_PRODUCT_NAME = "InvoicePulse AI";
 export const DEFAULT_PUBLIC_CONTACT_EMAIL = "zeram.alerts@gmail.com";
 
 const BASIC_EMAIL_RE = /^[^\s@<>(),;:"[\]\\]+@[^\s@<>(),;:"[\]\\]+\.[^\s@<>(),;:"[\]\\]{2,}$/;
@@ -66,15 +71,16 @@ export function getCanonicalHostname(): string {
 }
 
 /**
- * Validates AUDITPULSE_APP_URL strictly as an HTTPS URL with no embedded credentials.
- * Returns null if absent or invalid so callers safely omit external app links.
+ * Validates a configured product app URL strictly as an HTTPS URL with no
+ * embedded credentials. Returns null if absent or invalid so callers safely
+ * omit external app links.
  */
-export function getAuditPulseAppUrl(): string | null {
-  const raw = process.env.AUDITPULSE_APP_URL?.trim();
-  if (!raw || hasControlChars(raw)) return null;
+function parseHttpsAppUrl(raw: string | undefined): string | null {
+  const trimmed = raw?.trim();
+  if (!trimmed || hasControlChars(trimmed)) return null;
 
   try {
-    const parsed = new URL(raw);
+    const parsed = new URL(trimmed);
     if (parsed.protocol !== "https:") return null;
     if (parsed.username || parsed.password) return null;
     if (!parsed.hostname || !parsed.hostname.includes(".")) return null;
@@ -90,6 +96,22 @@ export function getAuditPulseAppUrl(): string | null {
   } catch {
     return null;
   }
+}
+
+/**
+ * Returns the validated AuditPulse AI application URL, or null when unset.
+ */
+export function getAuditPulseAppUrl(): string | null {
+  return parseHttpsAppUrl(process.env.AUDITPULSE_APP_URL);
+}
+
+/**
+ * Returns the validated InvoicePulse AI application URL, or null when unset.
+ * The InvoicePulse app may not be deployed yet, so callers hide the link
+ * whenever the value is missing or invalid.
+ */
+export function getInvoicePulseAppUrl(): string | null {
+  return parseHttpsAppUrl(process.env.NEXT_PUBLIC_INVOICEPULSE_URL);
 }
 
 /**

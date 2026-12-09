@@ -1,21 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BRAND_NAME } from "@/lib/config";
+import { PRIMARY_NAV_ITEMS, PRODUCT_NAV_ITEMS } from "@/lib/navigation";
 import { DesktopNavLinks } from "./desktop-nav-links";
 import { MobileNav } from "./mobile-nav";
 
-const NAV_ITEMS = [
-  { href: "/products/auditpulse", label: "AuditPulse AI" },
-  { href: "/resources/call-center-qa-scorecard", label: "QA Scorecard" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-] as const;
-
 interface SiteHeaderProps {
   auditPulseAppUrl: string | null;
+  invoicePulseAppUrl: string | null;
 }
 
-export function SiteHeader({ auditPulseAppUrl }: SiteHeaderProps) {
+export function SiteHeader({
+  auditPulseAppUrl,
+  invoicePulseAppUrl,
+}: SiteHeaderProps) {
   return (
     <header className="sticky top-0 z-50 h-16 border-b border-line bg-[#0c1613]">
       <div className="marketing-container flex h-full items-center justify-between gap-6">
@@ -39,7 +37,10 @@ export function SiteHeader({ auditPulseAppUrl }: SiteHeaderProps) {
           aria-label="Primary navigation"
           className="hidden items-center gap-5 md:flex lg:gap-7"
         >
-          <DesktopNavLinks items={NAV_ITEMS} />
+          <DesktopNavLinks
+            items={PRIMARY_NAV_ITEMS}
+            products={PRODUCT_NAV_ITEMS}
+          />
           <Link
             href="/contact?interest=demo"
             className="inline-flex h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-mint px-4 text-sm font-semibold text-mint-ink transition-colors hover:bg-mint-hover"
@@ -48,7 +49,12 @@ export function SiteHeader({ auditPulseAppUrl }: SiteHeaderProps) {
           </Link>
         </nav>
 
-        <MobileNav items={NAV_ITEMS} auditPulseAppUrl={auditPulseAppUrl} />
+        <MobileNav
+          items={PRIMARY_NAV_ITEMS}
+          products={PRODUCT_NAV_ITEMS}
+          auditPulseAppUrl={auditPulseAppUrl}
+          invoicePulseAppUrl={invoicePulseAppUrl}
+        />
       </div>
     </header>
   );

@@ -3,9 +3,11 @@ import type { ReactNode } from "react";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import {
+  BRAND_DESCRIPTION,
   BRAND_NAME,
   BRAND_TAGLINE,
   getAuditPulseAppUrl,
+  getInvoicePulseAppUrl,
   getPublicContactEmail,
   getSiteOrigin,
   isPreviewDeployment,
@@ -29,8 +31,7 @@ export function generateMetadata(): Metadata {
       default: `${BRAND_NAME} — AI software for business operations`,
       template: `%s | ${BRAND_NAME}`,
     },
-    description:
-      "ZERAM builds AI tools for operations teams. Our first product, AuditPulse AI, helps BPO and support teams review calls against their own QA standards.",
+    description: BRAND_DESCRIPTION,
     applicationName: BRAND_NAME,
     alternates: {
       canonical: "/",
@@ -55,14 +56,14 @@ export function generateMetadata(): Metadata {
       locale: "en_US",
       siteName: BRAND_NAME,
       title: `${BRAND_NAME} — AI software for business operations`,
-      description: `${BRAND_TAGLINE} Our first product, AuditPulse AI, helps BPO and support teams review calls against their own QA standards.`,
+      description: `${BRAND_TAGLINE} ${BRAND_DESCRIPTION}`,
       url: "/",
     },
     twitter: {
       card: "summary_large_image",
       title: `${BRAND_NAME} — AI software for business operations`,
       description:
-        "ZERAM builds AI tools for operations teams, starting with AuditPulse AI for call quality auditing.",
+        "ZERAM builds AI software for operations teams. AuditPulse AI audits calls; InvoicePulse AI audits supplier invoices.",
     },
   };
 }
@@ -73,6 +74,7 @@ export default function RootLayout({
   children: ReactNode;
 }) {
   const auditPulseAppUrl = getAuditPulseAppUrl();
+  const invoicePulseAppUrl = getInvoicePulseAppUrl();
   const publicContactEmail = getPublicContactEmail();
 
   return (
@@ -84,12 +86,16 @@ export default function RootLayout({
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        <SiteHeader auditPulseAppUrl={auditPulseAppUrl} />
+        <SiteHeader
+          auditPulseAppUrl={auditPulseAppUrl}
+          invoicePulseAppUrl={invoicePulseAppUrl}
+        />
         <main id="main-content" className="flex-1">
           {children}
         </main>
         <SiteFooter
           auditPulseAppUrl={auditPulseAppUrl}
+          invoicePulseAppUrl={invoicePulseAppUrl}
           publicContactEmail={publicContactEmail}
         />
       </body>

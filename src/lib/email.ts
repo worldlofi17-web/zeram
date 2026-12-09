@@ -3,6 +3,7 @@ import { Resend } from "resend";
 import { BRAND_NAME, getEmailDeliveryConfig, getSiteOrigin } from "./config";
 import {
   INTEREST_LABELS,
+  PRODUCT_LABELS,
   type ValidatedContactPayload,
 } from "./contact-schema";
 import { hashIdempotencyKey } from "./security";
@@ -20,6 +21,9 @@ export function buildPlainTextInquiryEmail(
   submittedAtIso: string
 ): { subject: string; text: string } {
   const interestLabel = INTEREST_LABELS[payload.interest];
+  const productLabel = payload.product
+    ? PRODUCT_LABELS[payload.product]
+    : "Not specified";
   const subject = `[${BRAND_NAME} Inquiry — ${interestLabel}]`;
 
   const lines = [
@@ -29,6 +33,7 @@ export function buildPlainTextInquiryEmail(
     "",
     "----------------------------------------",
     `Interest: ${interestLabel}`,
+    `Product: ${productLabel}`,
     `Full name: ${payload.fullName}`,
     `Work email: ${payload.workEmail}`,
     `Company: ${payload.company}`,

@@ -24,6 +24,58 @@ export const INTEREST_OPTIONS: ReadonlyArray<{
   label: INTEREST_LABELS[value],
 }));
 
+export const PRODUCT_VALUES = ["auditpulse", "invoicepulse"] as const;
+
+export type ProductValue = (typeof PRODUCT_VALUES)[number];
+
+export const PRODUCT_LABELS: Record<ProductValue, string> = {
+  auditpulse: "AuditPulse AI",
+  invoicepulse: "InvoicePulse AI",
+};
+
+export const PRODUCT_OPTIONS: ReadonlyArray<{
+  value: ProductValue;
+  label: string;
+}> = PRODUCT_VALUES.map((value) => ({
+  value,
+  label: PRODUCT_LABELS[value],
+}));
+
+export interface ContactInterestQuery {
+  interest: InterestValue | "";
+  product: ProductValue | "";
+}
+
+/**
+ * Resolves a query string interest value against the strict allowlist.
+ *
+ * Product-specific aliases (for example `invoicepulse-pilot`) map to an
+ * existing interest value plus the product that should be prefilled, so
+ * legacy `?interest=demo` and `?interest=pilot` links keep working unchanged.
+ */
+export function parseContactInterestQuery(
+  raw: string | string[] | undefined
+): ContactInterestQuery {
+  if (typeof raw !== "string") {
+    return { interest: "", product: "" };
+  }
+
+  const normalized = raw.trim().toLowerCase();
+
+  if (normalized === "invoicepulse-pilot") {
+    return { interest: "pilot", product: "invoicepulse" };
+  }
+  if (normalized === "invoicepulse-demo") {
+    return { interest: "demo", product: "invoicepulse" };
+  }
+
+  if ((INTEREST_VALUES as readonly string[]).includes(normalized)) {
+    return { interest: normalized as InterestValue, product: "" };
+  }
+
+  return { interest: "", product: "" };
+}
+
 export const CONTACT_LIMITS = {
   fullNameMin: 2,
   fullNameMax: 120,
@@ -51,12 +103,7 @@ const STRICT_EMAIL_RE =
 export function parseAllowlistedInterest(
   raw: string | string[] | undefined
 ): InterestValue | "" {
-  if (typeof raw !== "string") return "";
-  const normalized = raw.trim().toLowerCase();
-  if ((INTEREST_VALUES as readonly string[]).includes(normalized)) {
-    return normalized as InterestValue;
-  }
-  return "";
+  return parseContactInterestQuery(raw).interest;
 }
 
 function normalizeSingleLine(value: string): string {
@@ -125,6 +172,11 @@ export const contactPayloadSchema = z
       error: "Select an inquiry type.",
     }),
 
+    product: z
+      .union([z.enum(PRODUCT_VALUES, { error: "Select a product." }), z.literal("")])
+      .optional()
+      .default(""),
+
     message: z
       .string({ error: "Enter a short message about your inquiry." })
       .refine((v) => NO_NULL_BYTES_RE.test(v), {
@@ -165,6 +217,7 @@ export type ContactFieldName =
   | "workEmail"
   | "company"
   | "interest"
+  | "product"
   | "message";
 
 export type ContactFieldErrors = Partial<Record<ContactFieldName, string>>;
@@ -174,6 +227,7 @@ export const CONTACT_FIELD_ORDER: readonly ContactFieldName[] = [
   "workEmail",
   "company",
   "interest",
+  "product",
   "message",
 ];
 

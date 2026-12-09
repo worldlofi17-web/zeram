@@ -15,15 +15,19 @@ import {
   CONTACT_LIMITS,
   INTEREST_LABELS,
   INTEREST_OPTIONS,
+  PRODUCT_LABELS,
+  PRODUCT_OPTIONS,
   contactPayloadSchema,
   extractFieldErrors,
   type ContactFieldErrors,
   type ContactFieldName,
   type InterestValue,
+  type ProductValue,
 } from "@/lib/contact-schema";
 
 interface ContactFormProps {
   initialInterest: InterestValue | "";
+  initialProduct: ProductValue | "";
   publicContactEmail: string | null;
 }
 
@@ -32,6 +36,7 @@ interface FormValues {
   workEmail: string;
   company: string;
   interest: InterestValue | "";
+  product: ProductValue | "";
   message: string;
   website: string;
 }
@@ -39,7 +44,12 @@ interface FormValues {
 type SubmissionState =
   | { kind: "idle" }
   | { kind: "pending" }
-  | { kind: "success"; interestLabel: string; message: string }
+  | {
+      kind: "success";
+      interestLabel: string;
+      productLabel: string | null;
+      message: string;
+    }
   | {
       kind: "error";
       message: string;
@@ -59,6 +69,7 @@ function createIdempotencyKey(): string {
 
 export function ContactForm({
   initialInterest,
+  initialProduct,
   publicContactEmail,
 }: ContactFormProps) {
   const idPrefix = useId();
@@ -67,18 +78,30 @@ export function ContactForm({
     workEmail: "",
     company: "",
     interest: initialInterest,
+    product: initialProduct,
     message: "",
     website: "",
   });
   const [prevInitialInterest, setPrevInitialInterest] = useState<
     InterestValue | ""
   >(initialInterest);
+  const [prevInitialProduct, setPrevInitialProduct] = useState<
+    ProductValue | ""
+  >(initialProduct);
   const [fieldErrors, setFieldErrors] = useState<ContactFieldErrors>({});
   const [status, setStatus] = useState<SubmissionState>({ kind: "idle" });
 
-  if (initialInterest !== prevInitialInterest) {
+  if (
+    initialInterest !== prevInitialInterest ||
+    initialProduct !== prevInitialProduct
+  ) {
     setPrevInitialInterest(initialInterest);
-    setValues((prev) => ({ ...prev, interest: initialInterest }));
+    setPrevInitialProduct(initialProduct);
+    setValues((prev) => ({
+      ...prev,
+      interest: initialInterest,
+      product: initialProduct,
+    }));
   }
 
   // Keeps the exact same Idempotency-Key across retries of the same payload.
@@ -98,6 +121,7 @@ export function ContactForm({
     workEmail: null,
     company: null,
     interest: null,
+    product: null,
     message: null,
   });
 
@@ -154,6 +178,7 @@ export function ContactForm({
       workEmail: values.workEmail,
       company: values.company,
       interest: values.interest,
+      product: values.product,
       message: values.message,
       website: values.website,
     });
@@ -191,6 +216,7 @@ export function ContactForm({
           workEmail: values.workEmail,
           company: values.company,
           interest: values.interest,
+          product: values.product,
           message: values.message,
           website: values.website,
           idempotencyKey: idempotencyKeyRef.current,
@@ -213,11 +239,13 @@ export function ContactForm({
 
       if (response.ok && payload?.ok === true) {
         const interestValue = values.interest as InterestValue;
+        const productValue = values.product;
         idempotencyKeyRef.current = "";
         hadAttemptRef.current = false;
         setStatus({
           kind: "success",
           interestLabel: INTEREST_LABELS[interestValue],
+          productLabel: productValue ? PRODUCT_LABELS[productValue] : null,
           message:
             payload.message ??
             "Your inquiry has been sent to the ZERAM team. We will reply to your work email address.",
@@ -289,6 +317,7 @@ export function ContactForm({
       workEmail: "",
       company: "",
       interest: initialInterest,
+      product: initialProduct,
       message: "",
       website: "",
     });
@@ -326,14 +355,20 @@ export function ContactForm({
             </dd>
           </div>
           <div>
+            <dt className="text-ink-muted">Product</dt>
+            <dd className="mt-0.5 font-medium text-ink">
+              {status.productLabel ?? "Not specified"}
+            </dd>
+          </div>
+          <div>
             <dt className="text-ink-muted">Reply address</dt>
             <dd className="mt-0.5 font-mono text-ink">{values.workEmail}</dd>
           </div>
         </dl>
         <p className="mt-4 text-xs leading-relaxed text-ink-muted">
           No automated confirmation email is sent from this site. For pilot
-          requests, recording access and setup details are agreed separately
-          with our team.
+          requests, data access and setup details are agreed separately with our
+          team.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <button
@@ -344,10 +379,10 @@ export function ContactForm({
             Send another inquiry
           </button>
           <Link
-            href="/products/auditpulse"
+            href="/"
             className="inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-medium text-ink-secondary transition-colors hover:text-ink"
           >
-            Back to AuditPulse AI
+            Back to ZERAM home
           </Link>
         </div>
       </div>
@@ -361,6 +396,7 @@ export function ContactForm({
   const workEmailId = `${idPrefix}-work-email`;
   const companyId = `${idPrefix}-company`;
   const interestId = `${idPrefix}-interest`;
+  const productId = `${idPrefix}-product`;
   const messageId = `${idPrefix}-message`;
   const messageHintId = `${idPrefix}-message-hint`;
   const websiteId = `${idPrefix}-website`;
@@ -635,6 +671,58 @@ export function ContactForm({
         </div>
       </div>
 
+      {/* Product */}
+      <div className="mt-5">
+        <label htmlFor={productId} className="block text-sm font-medium text-ink">
+          Product
+        </label>
+        <select
+          ref={(el) => {
+            fieldRefs.current.product = el;
+          }}
+          id={productId}
+          name="product"
+          disabled={isPending}
+          value={values.product}
+          onChange={(e) =>
+            updateField("product", e.target.value as ProductValue | "")
+          }
+          aria-invalid={Boolean(fieldErrors.product) || undefined}
+          aria-describedby={
+            fieldErrors.product
+              ? `${productId}-error ${productId}-hint`
+              : `${productId}-hint`
+          }
+          className={`mt-2 block h-11 w-full rounded-lg border bg-page px-3.5 text-sm transition-colors disabled:opacity-60 ${
+            values.product === "" ? "text-ink-muted" : "text-ink"
+          } ${
+            fieldErrors.product
+              ? "border-red-400/70"
+              : "border-line hover:border-line-strong focus:border-mint"
+          }`}
+        >
+          <option value="">No specific product</option>
+          {PRODUCT_OPTIONS.map((option) => (
+            <option
+              key={option.value}
+              value={option.value}
+              className="bg-[#0b0d0f] text-ink"
+            >
+              {option.label}
+            </option>
+          ))}
+        </select>
+        {fieldErrors.product ? (
+          <p id={`${productId}-error`} className="mt-1.5 text-xs text-red-300">
+            {fieldErrors.product}
+          </p>
+        ) : null}
+        <p id={`${productId}-hint`} className="mt-1.5 text-xs text-ink-muted">
+          Choose a product so we can route your inquiry to the right walkthrough
+          or pilot.
+        </p>
+      </div>
+
       {/* Message */}
       <div className="mt-5">
         <div className="flex items-baseline justify-between gap-2">
@@ -671,7 +759,7 @@ export function ContactForm({
               ? `${messageId}-error ${messageHintId}`
               : messageHintId
           }
-          placeholder="Tell us about your team, campaigns, and what you would like to cover in a demo or pilot."
+          placeholder="Tell us about your team, the work you want audited, and what you would like to cover in a demo or pilot."
           className={`mt-2 block w-full resize-y rounded-lg border bg-page px-3.5 py-3 text-sm leading-relaxed text-ink placeholder:text-ink-muted/70 transition-colors disabled:opacity-60 ${
             fieldErrors.message
               ? "border-red-400/70"
@@ -684,8 +772,8 @@ export function ContactForm({
           </p>
         ) : null}
         <p id={messageHintId} className="mt-1.5 text-xs text-ink-muted">
-          Please don’t include call recordings, recording links, or customer
-          transcripts.
+          Please don’t include call recordings, recording links, customer
+          transcripts, invoices, purchase orders, or contract documents.
         </p>
       </div>
 

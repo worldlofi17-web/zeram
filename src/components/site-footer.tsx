@@ -1,14 +1,16 @@
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
-import { BRAND_NAME } from "@/lib/config";
+import { BRAND_NAME, BRAND_SHORT_DESCRIPTION } from "@/lib/config";
 
 interface SiteFooterProps {
   auditPulseAppUrl: string | null;
+  invoicePulseAppUrl: string | null;
   publicContactEmail: string | null;
 }
 
 export function SiteFooter({
   auditPulseAppUrl,
+  invoicePulseAppUrl,
   publicContactEmail,
 }: SiteFooterProps) {
   const currentYear = new Date().getFullYear();
@@ -25,7 +27,7 @@ export function SiteFooter({
               {BRAND_NAME}
             </Link>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-secondary">
-              AI software for business operations.
+              {BRAND_SHORT_DESCRIPTION}
             </p>
             </div>
 
@@ -40,6 +42,14 @@ export function SiteFooter({
                   className="text-ink-secondary transition-colors hover:text-ink"
                 >
                   AuditPulse AI
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/products/invoicepulse"
+                  className="text-ink-secondary transition-colors hover:text-ink"
+                >
+                  InvoicePulse AI
                 </Link>
               </li>
               <li>
@@ -67,6 +77,19 @@ export function SiteFooter({
                     className="inline-flex items-center gap-1.5 text-mint transition-colors hover:text-mint-hover"
                   >
                     <span>Open AuditPulse AI</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </li>
+              ) : null}
+              {invoicePulseAppUrl ? (
+                <li>
+                  <a
+                    href={invoicePulseAppUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-mint transition-colors hover:text-mint-hover"
+                  >
+                    <span>Open InvoicePulse AI</span>
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 </li>
@@ -111,8 +134,8 @@ export function SiteFooter({
               Inquiries
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-ink-secondary">
-              Reach out to discuss a product walkthrough, a pilot for up to 100
-              calls, or a partnership.
+              Reach out to discuss a product walkthrough, a free pilot for up to
+              100 calls or 100 invoices, or a partnership.
             </p>
             {publicContactEmail ? (
               <p className="mt-3 text-sm">

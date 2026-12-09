@@ -1,8 +1,10 @@
 import {
   BRAND_NAME,
   BRAND_TAGLINE,
+  INVOICEPULSE_PRODUCT_NAME,
   PRODUCT_NAME,
   getAuditPulseAppUrl,
+  getInvoicePulseAppUrl,
   getPublicContactEmail,
   getSiteOrigin,
 } from "./config";
@@ -37,7 +39,7 @@ export function buildOrganizationJsonLd(): Record<string, unknown> {
     sameAs: ["https://www.linkedin.com/company/zeramai/"],
     url: siteOrigin,
     description:
-      "ZERAM builds practical AI software for business operations. Its flagship product is AuditPulse AI, a call quality auditing platform for BPOs and customer support teams.",
+      "ZERAM builds practical AI software for business operations. AuditPulse AI audits calls for BPO and customer support teams; InvoicePulse AI audits supplier invoices for finance and operations teams.",
     slogan: BRAND_TAGLINE,
     founder: FOUNDERS.map((founder) => ({
       "@type": "Person",
@@ -82,6 +84,48 @@ export function buildAuditPulseJsonLd(): Record<string, unknown> {
       "Call transcription",
       "Configurable audit criteria by campaign",
       "Review of QA findings and transcripts",
+    ],
+    publisher: {
+      "@type": "Organization",
+      name: BRAND_NAME,
+      url: siteOrigin,
+    },
+  };
+
+  if (appUrl) {
+    schema.sameAs = appUrl;
+  }
+
+  return schema;
+}
+
+/**
+ * SoftwareApplication JSON-LD for InvoicePulse AI containing only verified
+ * product facts. Deliberately omits prices, offers, ratings, customer counts,
+ * and savings claims.
+ */
+export function buildInvoicePulseJsonLd(): Record<string, unknown> {
+  const siteOrigin = getSiteOrigin();
+  const appUrl = getInvoicePulseAppUrl();
+
+  const schema: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: INVOICEPULSE_PRODUCT_NAME,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    url: `${siteOrigin}/products/invoicepulse`,
+    description:
+      "InvoicePulse AI checks supplier invoices against purchase orders and contract rates and flags money leakage with evidence. It catches duplicate invoices, rate mismatches, quantity mismatches, items not on the PO, GST or tax errors, and price creep, and shows the amount at risk in a Leak Report.",
+    featureList: [
+      "Duplicate invoice detection",
+      "Contract rate matching",
+      "Purchase order quantity matching",
+      "Items not on the purchase order",
+      "GST and tax error checks",
+      "Price creep detection",
+      "Leak Report with side-by-side evidence",
+      "Supplier dispute email drafts",
     ],
     publisher: {
       "@type": "Organization",

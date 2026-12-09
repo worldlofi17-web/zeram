@@ -5,7 +5,7 @@ import { BRAND_NAME, getPublicContactEmail, getSiteOrigin } from "@/lib/config";
 export const metadata: Metadata = {
   title: "Privacy Notice",
   description:
-    "Privacy notice describing how the ZERAM website handles contact form inquiries, email delivery, rate limiting, and cookies.",
+    "Privacy notice describing how the ZERAM website handles contact form inquiries for AuditPulse AI and InvoicePulse AI, email delivery, rate limiting, and cookies.",
   alternates: {
     canonical: "/privacy",
   },
@@ -34,8 +34,9 @@ export default function PrivacyPage() {
           This notice explains how the {BRAND_NAME} public website (
           <span className="font-mono text-sm text-ink">{siteOrigin}</span>)
           handles information submitted through it. It covers this marketing
-          website only. AuditPulse AI operates as a separate application with
-          separate access and setup terms agreed directly with customers.
+          website only. AuditPulse AI and InvoicePulse AI operate as separate
+          applications with separate access and setup terms agreed directly with
+          customers.
         </p>
 
         <div className="mt-12 space-y-10 border-t border-line pt-10 text-sm leading-relaxed text-ink-secondary">

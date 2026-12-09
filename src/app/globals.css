@@ -138,8 +138,9 @@ details[open] summary .faq-chevron {
   color: #f3f5f7;
 }
 
-/* AuditPulse marketing palette, scoped to AuditPulse product sections only */
-.auditpulse-scope {
+/* Shared product marketing palette, scoped to product page sections only */
+.auditpulse-scope,
+.product-scope {
   --ap-navy: #101b2d;
   --ap-offwhite: #f6f7f3;
   --ap-white: #ffffff;
@@ -162,28 +163,33 @@ details[open] summary .faq-chevron {
   --ap-navy-border: #2a3a51;
 }
 
-.auditpulse-scope :where(a, button, summary, [tabindex]):focus-visible {
+.auditpulse-scope :where(a, button, summary, [tabindex]):focus-visible,
+.product-scope :where(a, button, summary, [tabindex]):focus-visible {
   outline-color: var(--ap-green);
 }
 
-.auditpulse-scope .ap-dark :where(a, button, summary, [tabindex]):focus-visible {
+.auditpulse-scope .ap-dark :where(a, button, summary, [tabindex]):focus-visible,
+.product-scope .ap-dark :where(a, button, summary, [tabindex]):focus-visible {
   outline-color: var(--ap-mint);
 }
 
 /* Keep the focus ring immediate; do not transition outline-color. */
-.auditpulse-scope :where(a, button, summary, [tabindex]) {
+.auditpulse-scope :where(a, button, summary, [tabindex]),
+.product-scope :where(a, button, summary, [tabindex]) {
   transition-property: color, background-color, border-color,
     text-decoration-color, fill, stroke;
 }
 
-.auditpulse-scope .ap-dashboard {
+.auditpulse-scope .ap-dashboard,
+.product-scope .ap-dashboard {
   background-color: var(--ap-white);
   border: 1px solid var(--ap-border);
   box-shadow: 0 1px 2px rgba(16, 27, 45, 0.04),
     0 18px 48px -32px rgba(16, 27, 45, 0.38);
 }
 
-.auditpulse-scope .ap-hero-glow {
+.auditpulse-scope .ap-hero-glow,
+.product-scope .ap-hero-glow {
   background-image: radial-gradient(
       ellipse 58% 52% at 82% 8%,
       rgba(108, 229, 186, 0.14),
@@ -192,12 +198,14 @@ details[open] summary .faq-chevron {
     linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, transparent 42%);
 }
 
-.auditpulse-scope ::selection {
+.auditpulse-scope ::selection,
+.product-scope ::selection {
   background-color: rgba(108, 229, 186, 0.3);
   color: var(--ap-light-text);
 }
 
-.auditpulse-scope .ap-dark ::selection {
+.auditpulse-scope .ap-dark ::selection,
+.product-scope .ap-dark ::selection {
   color: var(--ap-hero-text);
 }
 
