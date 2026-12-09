@@ -99,19 +99,17 @@ function parseHttpsAppUrl(raw: string | undefined): string | null {
 }
 
 /**
- * Returns the validated AuditPulse AI application URL, or null when unset.
+ * Returns the configured AuditPulse AI application URL or its production default.
  */
-export function getAuditPulseAppUrl(): string | null {
-  return parseHttpsAppUrl(process.env.AUDITPULSE_APP_URL);
+export function getAuditPulseAppUrl(): string {
+  return parseHttpsAppUrl(process.env.AUDITPULSE_APP_URL) ?? "https://auditzeram.online";
 }
 
 /**
- * Returns the validated InvoicePulse AI application URL, or null when unset.
- * The InvoicePulse app may not be deployed yet, so callers hide the link
- * whenever the value is missing or invalid.
+ * Returns the configured InvoicePulse AI application URL or its production default.
  */
-export function getInvoicePulseAppUrl(): string | null {
-  return parseHttpsAppUrl(process.env.NEXT_PUBLIC_INVOICEPULSE_URL);
+export function getInvoicePulseAppUrl(): string {
+  return parseHttpsAppUrl(process.env.NEXT_PUBLIC_INVOICEPULSE_URL) ?? "https://invoice-pulse-ai.vercel.app/dashboard";
 }
 
 /**

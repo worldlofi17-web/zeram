@@ -406,7 +406,7 @@ export function ContactForm({
       onSubmit={handleSubmit}
       noValidate
       aria-busy={isPending}
-      className="rounded-2xl border border-line bg-surface p-6 sm:p-8"
+      className="home-workflow-card"
     >
       {/* Accessible live status announcer */}
       <div className="sr-only" aria-live="polite" role="status">
@@ -417,17 +417,17 @@ export function ContactForm({
         <div
           role="alert"
           aria-live="assertive"
-          className="mb-6 rounded-xl border border-red-400/35 bg-red-400/[0.07] p-4 text-sm text-red-100"
+          className="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900"
         >
           <div className="flex items-start gap-3">
             <AlertCircle
-              className="mt-0.5 h-4 w-4 shrink-0 text-red-300"
+              className="mt-0.5 h-4 w-4 shrink-0 text-red-700"
               aria-hidden="true"
             />
             <div className="min-w-0 flex-1">
-              <p className="font-medium text-red-100">{status.message}</p>
+              <p className="font-medium text-red-900">{status.message}</p>
               {status.retryAfterSeconds ? (
-                <p className="mt-1 text-xs text-red-200/85">
+                <p className="mt-1 text-xs text-red-800">
                   Please wait approximately{" "}
                   {status.retryAfterSeconds >= 60
                     ? `${Math.ceil(status.retryAfterSeconds / 60)} minute${Math.ceil(status.retryAfterSeconds / 60) === 1 ? "" : "s"}`
@@ -442,7 +442,7 @@ export function ContactForm({
                     type="button"
                     disabled={isPending}
                     onClick={() => void submitInquiry(true)}
-                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-red-300/35 bg-red-400/15 px-3 py-1.5 text-xs font-semibold text-red-50 transition-colors hover:bg-red-400/25 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-red-300/35 bg-red-400/15 px-3 py-1.5 text-xs font-semibold text-red-900 transition-colors hover:bg-red-400/25 disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Retry submission</span>
@@ -517,7 +517,7 @@ export function ContactForm({
           {fieldErrors.fullName ? (
             <p
               id={`${fullNameId}-error`}
-              className="mt-1.5 text-xs text-red-300"
+              className="mt-1.5 text-xs text-red-700"
             >
               {fieldErrors.fullName}
             </p>
@@ -562,7 +562,7 @@ export function ContactForm({
           {fieldErrors.workEmail ? (
             <p
               id={`${workEmailId}-error`}
-              className="mt-1.5 text-xs text-red-300"
+              className="mt-1.5 text-xs text-red-700"
             >
               {fieldErrors.workEmail}
             </p>
@@ -607,7 +607,7 @@ export function ContactForm({
           {fieldErrors.company ? (
             <p
               id={`${companyId}-error`}
-              className="mt-1.5 text-xs text-red-300"
+              className="mt-1.5 text-xs text-red-700"
             >
               {fieldErrors.company}
             </p>
@@ -654,7 +654,7 @@ export function ContactForm({
               <option
                 key={option.value}
                 value={option.value}
-                className="bg-[#0b0d0f] text-ink"
+                className="bg-surface text-ink"
               >
                 {option.label}
               </option>
@@ -663,7 +663,7 @@ export function ContactForm({
           {fieldErrors.interest ? (
             <p
               id={`${interestId}-error`}
-              className="mt-1.5 text-xs text-red-300"
+              className="mt-1.5 text-xs text-red-700"
             >
               {fieldErrors.interest}
             </p>
@@ -706,14 +706,14 @@ export function ContactForm({
             <option
               key={option.value}
               value={option.value}
-              className="bg-[#0b0d0f] text-ink"
+              className="bg-surface text-ink"
             >
               {option.label}
             </option>
           ))}
         </select>
         {fieldErrors.product ? (
-          <p id={`${productId}-error`} className="mt-1.5 text-xs text-red-300">
+          <p id={`${productId}-error`} className="mt-1.5 text-xs text-red-700">
             {fieldErrors.product}
           </p>
         ) : null}
@@ -767,7 +767,7 @@ export function ContactForm({
           }`}
         />
         {fieldErrors.message ? (
-          <p id={`${messageId}-error`} className="mt-1.5 text-xs text-red-300">
+          <p id={`${messageId}-error`} className="mt-1.5 text-xs text-red-700">
             {fieldErrors.message}
           </p>
         ) : null}
@@ -782,7 +782,7 @@ export function ContactForm({
         <button
           type="submit"
           disabled={isPending}
-          className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-lg bg-mint px-6 py-2.5 text-sm font-semibold text-mint-ink transition-colors hover:bg-mint-hover disabled:cursor-not-allowed disabled:opacity-70"
+          className="marketing-button marketing-primary shrink-0 disabled:cursor-not-allowed disabled:opacity-70"
         >
           {isPending ? (
             <>

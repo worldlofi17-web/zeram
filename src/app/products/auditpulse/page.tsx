@@ -4,9 +4,11 @@ import {
   ArrowRight,
   ChevronDown,
   ClipboardList,
+  ExternalLink,
   FileSpreadsheet,
   SlidersHorizontal,
 } from "lucide-react";
+import { getAuditPulseAppUrl } from "@/lib/config";
 import { buildAuditPulseJsonLd } from "@/lib/structured-data";
 import { AuditExampleCard } from "@/components/audit-example-card";
 import { AuditPulseHeroPreview } from "@/components/auditpulse-preview";
@@ -134,14 +136,14 @@ export default function AuditPulsePage() {
     <div className="auditpulse-scope">
       <JsonLd data={buildAuditPulseJsonLd()} />
 
-      <section className="ap-dark home-hero text-[var(--ap-hero-text)]">
-        <div className="mx-auto max-w-6xl px-6 pt-14 pb-16 sm:pt-20 sm:pb-20 lg:px-8">
+      <section className="ap-dark home-hero home-hero-feature text-[var(--ap-hero-text)]">
+        <div className="marketing-container py-16 sm:py-24">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--ap-mint)]">
+              <p className="marketing-label text-[var(--ap-mint)]">
                 ZERAM · AuditPulse AI
               </p>
-              <h1 className="marketing-heading mt-4 text-[var(--ap-hero-text)]">
+              <h1 className="marketing-display mt-4">
                 Call Audit Software for BPOs
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--ap-hero-secondary)] sm:text-lg">
@@ -153,17 +155,26 @@ export default function AuditPulsePage() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <Link
                   href="/contact?interest=pilot"
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-[var(--ap-mint)] px-6 py-2.5 text-sm font-semibold text-[var(--ap-mint-ink)] transition-colors hover:bg-[var(--ap-mint-hover)]"
+                  className="marketing-button marketing-primary"
                 >
                   <span>Request a free pilot</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
                   href="#sample-audit"
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg border border-[var(--ap-navy-border)] px-6 py-2.5 text-sm font-semibold text-[var(--ap-hero-text)] transition-colors hover:border-[var(--ap-hero-secondary)] hover:bg-white/5"
+                  className="marketing-button marketing-secondary"
                 >
                   <span>See a sample audit</span>
                 </Link>
+                <a
+                  href={getAuditPulseAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="marketing-button marketing-secondary"
+                >
+                  <span>Open AuditPulse AI</span>
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
               </div>
 
               <p className="mt-5 text-xs leading-relaxed text-[var(--ap-hero-secondary)]">
@@ -171,25 +182,20 @@ export default function AuditPulsePage() {
               </p>
             </div>
 
-            <div className="lg:col-span-7">
+            <div className="home-preview min-w-0 lg:col-span-7">
               <AuditPulseHeroPreview />
             </div>
           </div>
         </div>
       </section>
 
-      <div
-        aria-hidden="true"
-        className="h-12 bg-gradient-to-b from-[var(--ap-navy)] to-[var(--ap-offwhite)] sm:h-16"
-      />
-
-      <section className="bg-[var(--ap-offwhite)] text-[var(--ap-light-text)]">
-        <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20 lg:px-8">
+      <section className="home-light">
+        <div className="marketing-container py-16 sm:py-24">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--ap-green)]">
+            <p className="marketing-label text-[var(--ap-green)]">
               Workflow
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-[var(--ap-light-text)] sm:text-4xl">
+            <h2 className="marketing-heading mt-3">
               From recording links to reviewer-ready evidence.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[var(--ap-light-secondary)]">
@@ -204,7 +210,7 @@ export default function AuditPulsePage() {
               return (
                 <li
                   key={item.step}
-                  className="flex flex-col rounded-2xl border border-[var(--ap-border)] bg-[var(--ap-white)] p-6"
+                  className="home-workflow-card flex flex-col"
                 >
                   <div className="flex items-center justify-between gap-4">
                     <span className="text-xs font-semibold tracking-[0.12em] text-[var(--ap-green)]">
@@ -227,13 +233,13 @@ export default function AuditPulsePage() {
         </div>
       </section>
 
-      <section className="bg-[var(--ap-offwhite)] text-[var(--ap-light-text)]">
-        <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20 lg:px-8">
+      <section className="home-light">
+        <div className="marketing-container py-16 sm:py-24">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--ap-green)]">
+            <p className="marketing-label text-[var(--ap-green)]">
               Multi-client BPO
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-[var(--ap-light-text)] sm:text-4xl">
+            <h2 className="marketing-heading mt-3">
               One QA workflow, separate client scorecards.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[var(--ap-light-secondary)]">
@@ -247,7 +253,7 @@ export default function AuditPulsePage() {
             {CLIENT_SCORECARDS.map((scorecard) => (
               <article
                 key={scorecard.name}
-                className="rounded-2xl border border-[var(--ap-border)] bg-[var(--ap-white)] p-6"
+                className="home-workflow-card"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--ap-border)] pb-4">
                   <div className="min-w-0">
@@ -288,14 +294,14 @@ export default function AuditPulsePage() {
 
       <section
         id="sample-audit"
-        className="scroll-mt-24 bg-[var(--ap-offwhite)] text-[var(--ap-light-text)]"
+        className="scroll-mt-24 home-light"
       >
-        <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20 lg:px-8">
+        <div className="marketing-container py-16 sm:py-24">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--ap-green)]">
+            <p className="marketing-label text-[var(--ap-green)]">
               Sample audit
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-[var(--ap-light-text)] sm:text-4xl">
+            <h2 className="marketing-heading mt-3">
               QA-1042, from flagged criterion to reviewer outcome.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[var(--ap-light-secondary)]">
@@ -321,15 +327,15 @@ export default function AuditPulsePage() {
 
       <section
         aria-labelledby="faq-heading"
-        className="bg-[var(--ap-offwhite)] text-[var(--ap-light-text)]"
+        className="home-light"
       >
-        <div className="mx-auto max-w-4xl px-6 py-16 sm:py-20 lg:px-8">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--ap-green)]">
+        <div className="marketing-container max-w-4xl py-16 sm:py-24">
+          <p className="marketing-label text-[var(--ap-green)]">
             Buyer FAQ
           </p>
           <h2
             id="faq-heading"
-            className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-[var(--ap-light-text)]"
+            className="marketing-heading mt-3"
           >
             Questions before a pilot
           </h2>
@@ -353,17 +359,17 @@ export default function AuditPulsePage() {
         </div>
       </section>
 
-      <section className="ap-dark home-hero text-[var(--ap-hero-text)]">
-        <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24 lg:px-8">
+      <section className="home-light pb-16 sm:pb-24">
+        <div className="marketing-container home-pilot-band">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--ap-mint)]">
+              <p className="marketing-label">
                 Free pilot
               </p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-[var(--ap-hero-text)] sm:text-4xl">
+              <h2 className="marketing-heading mt-3">
                 Put your client scorecards through a real audit workflow.
               </h2>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--ap-hero-secondary)]">
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-secondary">
                 Request a free pilot for up to 100 calls and review your own
                 campaign criteria with transcript evidence. Recording access and
                 pilot setup are agreed separately after an initial conversation.
@@ -372,14 +378,14 @@ export default function AuditPulsePage() {
             <div className="lg:col-span-4 lg:flex lg:justify-end">
               <Link
                 href="/contact?interest=pilot"
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-[var(--ap-mint)] px-6 py-2.5 text-sm font-semibold text-[var(--ap-mint-ink)] transition-colors hover:bg-[var(--ap-mint-hover)]"
+                className="marketing-button marketing-primary"
               >
                 <span>Request a free pilot</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </div>
-          <p className="mt-6 max-w-2xl text-xs leading-relaxed text-[var(--ap-hero-secondary)]">
+          <p className="mt-6 max-w-2xl text-xs leading-relaxed text-ink-secondary">
             Please don&rsquo;t include call recordings, recording links, or
             customer transcripts on zeram.online.
           </p>

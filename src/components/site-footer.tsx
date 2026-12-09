@@ -89,7 +89,7 @@ export function SiteFooter({
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-mint transition-colors hover:text-mint-hover"
                   >
-                    <span>Open InvoicePulse AI</span>
+                    <span>Start a free InvoicePulse pilot</span>
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 </li>
@@ -134,8 +134,8 @@ export function SiteFooter({
               Inquiries
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-ink-secondary">
-              Reach out to discuss a product walkthrough, a free pilot for up to
-              100 calls or 100 invoices, or a partnership.
+              Reach out for a product walkthrough, an AuditPulse AI pilot, or
+              a partnership.
             </p>
             {publicContactEmail ? (
               <p className="mt-3 text-sm">

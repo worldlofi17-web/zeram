@@ -15,14 +15,14 @@ export function FoundersSection({ className = "" }: FoundersSectionProps) {
   const publicContactEmail = getPublicContactEmail();
 
   return (
-    <section className={`border-b border-line ${className}`}>
-      <div className="mx-auto max-w-6xl px-6 py-20 sm:py-24 lg:px-8">
+    <section className={`home-light ${className}`}>
+      <div className="marketing-container py-16 sm:py-24">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-mint">
+            <p className="marketing-label">
               Founders
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-ink">
+            <h2 className="marketing-heading mt-3">
               The people behind {BRAND_NAME}.
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-secondary">
@@ -43,7 +43,7 @@ export function FoundersSection({ className = "" }: FoundersSectionProps) {
                   className="h-16 w-16 rounded-lg border border-mint/30 bg-[#0d1014] object-contain p-1.5 ring-1 ring-mint/15"
                 />
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold tracking-[0.18em] text-white">
+                  <p className="text-sm font-semibold tracking-[0.18em] text-ink">
                     {BRAND_NAME}
                   </p>
                   <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
@@ -85,7 +85,7 @@ export function FoundersSection({ className = "" }: FoundersSectionProps) {
               </div>
               <div className="flex flex-1 flex-col gap-4 border-t border-line p-6 sm:p-7">
                 <div>
-                  <h3 className="text-lg font-semibold tracking-tight text-white">
+                  <h3 className="text-lg font-semibold tracking-tight text-ink">
                     {person.name}
                   </h3>
                   <p className="mt-1.5 font-mono text-xs uppercase tracking-[0.12em] text-mint">

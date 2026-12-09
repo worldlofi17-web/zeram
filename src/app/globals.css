@@ -1,6 +1,10 @@
 @import "tailwindcss";
 
 :root {
+  --marketing-light-bg: #f4f7f1;
+  --marketing-card-border: #cfddd5;
+  --marketing-text: #142820;
+  --marketing-secondary-text: #435b50;
   --bg-base: #0b0d0f;
   --bg-surface: #121519;
   --bg-elevated: #171b21;
@@ -56,16 +60,6 @@ body {
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-/* Restrained ambient hero canvas gradient — subtle, no heavy glow */
-.hero-ambient {
-  background-image: radial-gradient(
-      ellipse 72% 48% at 50% -12%,
-      rgba(94, 234, 212, 0.075),
-      transparent 70%
-    ),
-    linear-gradient(180deg, rgba(23, 27, 33, 0.42) 0%, transparent 48%);
 }
 
 /* Subtle dot/grid background strictly at low opacity */
@@ -141,14 +135,14 @@ details[open] summary .faq-chevron {
 /* Shared product marketing palette, scoped to product page sections only */
 .auditpulse-scope,
 .product-scope {
-  --ap-navy: #101b2d;
-  --ap-offwhite: #f6f7f3;
+  --ap-navy: #101e19;
+  --ap-offwhite: var(--marketing-light-bg);
   --ap-white: #ffffff;
-  --ap-border: #dde4e9;
+  --ap-border: var(--marketing-card-border);
   --ap-hero-text: #f7fafc;
   --ap-hero-secondary: #c4d0de;
-  --ap-light-text: #162237;
-  --ap-light-secondary: #526174;
+  --ap-light-text: var(--marketing-text);
+  --ap-light-secondary: var(--marketing-secondary-text);
   --ap-mint: #6ce5ba;
   --ap-mint-hover: #8aeecb;
   --ap-mint-ink: #10251e;
@@ -160,7 +154,6 @@ details[open] summary .faq-chevron {
   --ap-amber-strong-bg: #f8e7bf;
   --ap-amber-text: #7a4a00;
   --ap-amber-border: #e8d3a3;
-  --ap-navy-border: #2a3a51;
 }
 
 .auditpulse-scope :where(a, button, summary, [tabindex]):focus-visible,
@@ -303,21 +296,40 @@ details[open] summary .faq-chevron {
 
 .home-light {
   color-scheme: light;
-  background: #f4f7f1;
-  color: #142820;
+  --bg-base: var(--marketing-light-bg);
+  --bg-surface: #fff;
+  --bg-elevated: #eef6ef;
+  --bg-subtle: #e5f4ec;
+  --border-subtle: var(--marketing-card-border);
+  --border-strong: #a9c2b5;
+  --text-primary: var(--marketing-text);
+  --text-secondary: var(--marketing-secondary-text);
+  --text-muted: #50665b;
+  --accent-mint: #155843;
+  --accent-mint-hover: #0f4232;
+  --accent-mint-ink: #fff;
+  background: var(--bg-base);
+  color: var(--text-primary);
 }
 
 .home-light .marketing-label {
   color: #21614d;
 }
 
-.home-light a:focus-visible {
-  outline-color: #21614d;
+.home-light .marketing-secondary {
+  border-color: var(--border-strong);
+  background: var(--bg-surface);
+}
+
+.home-light .marketing-secondary:hover,
+.home-light .card-interactive:hover {
+  border-color: var(--accent-mint);
+  background: var(--bg-elevated);
 }
 
 .home-workflow-card,
 .home-resource {
-  border: 1px solid #cfddd5;
+  border: 1px solid var(--marketing-card-border);
   border-radius: 1rem;
   background: #fff;
   padding: clamp(1rem, 2.7vw, 1.75rem);
@@ -352,7 +364,6 @@ details[open] summary .faq-chevron {
 }
 
 .home-hero-feature .marketing-display {
-  max-width: 14ch;
   font-size: clamp(2.65rem, 5.25vw, 4.8rem);
 }
 

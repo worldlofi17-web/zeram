@@ -13,12 +13,12 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="hero-ambient flex min-h-[65vh] items-center">
-      <div className="mx-auto max-w-2xl px-6 py-20 text-center lg:px-8">
-        <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-mint">
+    <section className="home-hero home-hero-feature flex min-h-[65vh] items-center">
+      <div className="marketing-container max-w-2xl py-16 text-center sm:py-24">
+        <p className="marketing-label text-mint">
           Error 404
         </p>
-        <h1 className="mt-4 text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">
+        <h1 className="marketing-display mt-4 mx-auto">
           Page not found.
         </h1>
         <p className="mt-4 text-base leading-relaxed text-ink-secondary">
@@ -28,14 +28,14 @@ export default function NotFound() {
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <Link
             href="/"
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-mint px-6 py-2.5 text-sm font-semibold text-mint-ink transition-colors hover:bg-mint-hover"
+            className="marketing-button marketing-primary"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Back to Home</span>
           </Link>
           <Link
             href="/products/auditpulse"
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-line-strong bg-surface px-6 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink-muted hover:bg-elevated"
+            className="marketing-button marketing-secondary"
           >
             <span>Explore AuditPulse AI</span>
             <ArrowRight className="h-4 w-4 text-mint" aria-hidden="true" />

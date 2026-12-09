@@ -123,7 +123,7 @@ export default function HomePage() {
         <div className="marketing-container grid items-center gap-10 py-16 sm:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-24">
           <div className="min-w-0">
             <p className="marketing-label text-mint">ZERAM · AI for business operations</p>
-            <h1 className="marketing-display mt-5">
+            <h1 className="marketing-display mt-5 max-w-[14ch]">
               AI software that finds what{" "}
               <span className="text-mint">operations teams miss.</span>
             </h1>
@@ -329,9 +329,8 @@ export default function HomePage() {
           <div>
             <h2 className="marketing-heading">Try ZERAM with your own work</h2>
             <p className="mt-4 max-w-xl leading-relaxed text-[#435b50]">
-              Request a free pilot for up to 100 calls with AuditPulse AI or your
-              first 100 invoices with InvoicePulse AI. You can also book a
-              walkthrough to see both products.
+              Request an AuditPulse AI pilot for up to 100 calls, or create an
+              InvoicePulse AI account to try your first 100 invoices for free.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 lg:flex-col lg:items-stretch">
@@ -346,7 +345,7 @@ export default function HomePage() {
             ) : null}
             {invoicePulseAppUrl ? (
               <a href={invoicePulseAppUrl} target="_blank" rel="noopener noreferrer" className="marketing-button underline underline-offset-4">
-                Open InvoicePulse AI <ExternalLink className="size-4" aria-hidden="true" />
+                Start a free InvoicePulse pilot <ExternalLink className="size-4" aria-hidden="true" />
               </a>
             ) : null}
           </div>

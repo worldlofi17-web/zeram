@@ -31,25 +31,25 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
   const publicContactEmail = getPublicContactEmail();
 
   return (
-    <section className="home-hero">
-      <div className="marketing-container py-16 sm:py-24">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
-          {/* Left intro & operational guidance */}
-          <div className="lg:col-span-5">
-            <p className="marketing-label text-mint">
-              Contact ZERAM
-            </p>
-            <h1 className="marketing-heading mt-4 text-ink">
-              Talk with our team about your operations workflow.
-            </h1>
-            <p className="mt-4 text-base leading-relaxed text-ink-secondary">
-              Use the form to book a demo, request a free pilot for AuditPulse AI
-              or InvoicePulse AI, discuss a partnership, or ask a general
-              question. Choose the product you are interested in when you submit.
-            </p>
+    <>
+      <header className="home-hero home-hero-feature">
+        <div className="marketing-container py-16 sm:py-24">
+          <p className="marketing-label text-mint">Contact ZERAM</p>
+          <h1 className="marketing-display mt-4 max-w-3xl">
+            Talk with our team about your operations workflow.
+          </h1>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-secondary">
+            Book a demo, request an AuditPulse AI pilot, discuss a partnership,
+            or ask a general question.
+          </p>
+        </div>
+      </header>
 
-            <div className="mt-8 space-y-4">
-              <div className="rounded-xl border border-line bg-surface p-5">
+      <section className="home-light">
+        <div className="marketing-container grid grid-cols-1 gap-10 py-16 sm:py-24 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-5">
+            <div className="space-y-4">
+              <div className="home-workflow-card">
                 <h2 className="text-sm font-semibold text-ink">
                   What to expect
                 </h2>
@@ -74,8 +74,14 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                     <span>
                       <strong className="font-medium text-ink">Pilot:</strong>{" "}
                       AuditPulse AI pilots cover up to 100 calls against your own
-                      QA rubric. InvoicePulse AI pilots cover your first 100
-                      invoices. Scope and data access are agreed separately.
+                      QA rubric. For InvoicePulse AI,{" "}
+                      <Link
+                        href="/products/invoicepulse"
+                        className="text-mint underline underline-offset-4"
+                      >
+                        start a free pilot with your first 100 invoices
+                      </Link>
+                      .
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
@@ -94,14 +100,14 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 </ul>
               </div>
 
-              <div className="rounded-xl border border-amber-400/25 bg-amber-400/[0.04] p-5">
+              <div className="rounded-xl border border-amber-200 bg-amber-50 p-5">
                 <div className="flex items-start gap-3">
                   <ShieldAlert
-                    className="mt-0.5 h-4 w-4 shrink-0 text-amber-300"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-amber-800"
                     aria-hidden="true"
                   />
                   <div>
-                    <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-amber-200">
+                    <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-amber-900">
                       Do not send source files here
                     </h2>
                     <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">
@@ -115,7 +121,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               </div>
 
               {publicContactEmail ? (
-                <div className="rounded-xl border border-line bg-surface p-5">
+                <div className="home-workflow-card">
                   <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted">
                     Direct email
                   </h2>
@@ -160,7 +166,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
             />
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

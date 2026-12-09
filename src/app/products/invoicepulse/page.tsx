@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  ArrowRight,
   ClipboardList,
   Copy,
   ExternalLink,
@@ -130,14 +129,14 @@ export default function InvoicePulsePage() {
     <div className="product-scope">
       <JsonLd data={buildInvoicePulseJsonLd()} />
 
-      <section className="ap-dark home-hero text-[var(--ap-hero-text)]">
-        <div className="mx-auto max-w-6xl px-6 pt-14 pb-16 sm:pt-20 sm:pb-20 lg:px-8">
+      <section className="ap-dark home-hero home-hero-feature text-[var(--ap-hero-text)]">
+        <div className="marketing-container py-16 sm:py-24">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--ap-mint)]">
+              <p className="marketing-label text-[var(--ap-mint)]">
                 ZERAM · InvoicePulse AI
               </p>
-              <h1 className="marketing-heading mt-4 text-[var(--ap-hero-text)]">
+              <h1 className="marketing-display mt-4">
                 Find the invoices that cost you money.
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--ap-hero-secondary)] sm:text-lg">
@@ -147,30 +146,21 @@ export default function InvoicePulsePage() {
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                <Link
-                  href="/contact?interest=invoicepulse-pilot"
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-[var(--ap-mint)] px-6 py-2.5 text-sm font-semibold text-[var(--ap-mint-ink)] transition-colors hover:bg-[var(--ap-mint-hover)]"
+                <a
+                  href={invoicePulseAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="marketing-button marketing-primary"
                 >
-                  <span>Request a free pilot</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                  <span>Start a free pilot</span>
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
                 <Link
                   href="#sample-leak-report"
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg border border-[var(--ap-navy-border)] px-6 py-2.5 text-sm font-semibold text-[var(--ap-hero-text)] transition-colors hover:border-[var(--ap-hero-secondary)] hover:bg-white/5"
+                  className="marketing-button marketing-secondary"
                 >
                   <span>See a sample Leak Report</span>
                 </Link>
-                {invoicePulseAppUrl ? (
-                  <a
-                    href={invoicePulseAppUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg border border-[var(--ap-navy-border)] px-6 py-2.5 text-sm font-semibold text-[var(--ap-hero-text)] transition-colors hover:border-[var(--ap-hero-secondary)] hover:bg-white/5"
-                  >
-                    <span>Open InvoicePulse AI</span>
-                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                ) : null}
               </div>
 
               <p className="mt-5 text-xs leading-relaxed text-[var(--ap-hero-secondary)]">
@@ -179,26 +169,21 @@ export default function InvoicePulsePage() {
               </p>
             </div>
 
-            <div className="lg:col-span-7">
+            <div className="home-preview min-w-0 lg:col-span-7">
               <InvoicePulseHeroPreview />
             </div>
           </div>
         </div>
       </section>
 
-      <div
-        aria-hidden="true"
-        className="h-12 bg-gradient-to-b from-[var(--ap-navy)] to-[var(--ap-offwhite)] sm:h-16"
-      />
-
-      <section className="bg-[var(--ap-offwhite)] text-[var(--ap-light-text)]">
-        <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20 lg:px-8">
+      <section className="home-light">
+        <div className="marketing-container py-16 sm:py-24">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--ap-green)]">
+              <p className="marketing-label text-[var(--ap-green)]">
                 The problem
               </p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-[var(--ap-light-text)] sm:text-4xl">
+              <h2 className="marketing-heading mt-3">
                 Small overcharges add up.
               </h2>
               <p className="mt-4 text-base leading-relaxed text-[var(--ap-light-secondary)]">
@@ -210,7 +195,7 @@ export default function InvoicePulsePage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-2xl border border-[var(--ap-border)] bg-[var(--ap-white)] p-6">
+              <div className="home-workflow-card">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--ap-green)]">
                     Example only
@@ -257,13 +242,13 @@ export default function InvoicePulsePage() {
         </div>
       </section>
 
-      <section className="bg-[var(--ap-offwhite)] text-[var(--ap-light-text)]">
-        <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20 lg:px-8">
+      <section className="home-light">
+        <div className="marketing-container py-16 sm:py-24">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--ap-green)]">
+            <p className="marketing-label text-[var(--ap-green)]">
               Workflow
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-[var(--ap-light-text)] sm:text-4xl">
+            <h2 className="marketing-heading mt-3">
               From invoice batch to reviewer-ready evidence.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[var(--ap-light-secondary)]">
@@ -278,7 +263,7 @@ export default function InvoicePulsePage() {
               return (
                 <li
                   key={item.step}
-                  className="flex flex-col rounded-2xl border border-[var(--ap-border)] bg-[var(--ap-white)] p-6"
+                  className="home-workflow-card flex flex-col"
                 >
                   <div className="flex items-center justify-between gap-4">
                     <span className="text-xs font-semibold tracking-[0.12em] text-[var(--ap-green)]">
@@ -301,13 +286,13 @@ export default function InvoicePulsePage() {
         </div>
       </section>
 
-      <section className="bg-[var(--ap-offwhite)] text-[var(--ap-light-text)]">
-        <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20 lg:px-8">
+      <section className="home-light">
+        <div className="marketing-container py-16 sm:py-24">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--ap-green)]">
+            <p className="marketing-label text-[var(--ap-green)]">
               What it catches
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-[var(--ap-light-text)] sm:text-4xl">
+            <h2 className="marketing-heading mt-3">
               Six checks on every invoice line.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[var(--ap-light-secondary)]">
@@ -322,7 +307,7 @@ export default function InvoicePulsePage() {
               return (
                 <li
                   key={check.title}
-                  className="rounded-2xl border border-[var(--ap-border)] bg-[var(--ap-white)] p-6"
+                  className="home-workflow-card"
                 >
                   <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--ap-green-border)] bg-[var(--ap-green-bg)] text-[var(--ap-green)]">
                     <Icon className="h-4 w-4" aria-hidden="true" />
@@ -342,14 +327,14 @@ export default function InvoicePulsePage() {
 
       <section
         id="sample-leak-report"
-        className="scroll-mt-24 bg-[var(--ap-offwhite)] text-[var(--ap-light-text)]"
+        className="scroll-mt-24 home-light"
       >
-        <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20 lg:px-8">
+        <div className="marketing-container py-16 sm:py-24">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--ap-green)]">
+            <p className="marketing-label text-[var(--ap-green)]">
               Sample Leak Report
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-[var(--ap-light-text)] sm:text-4xl">
+            <h2 className="marketing-heading mt-3">
               Amount at risk, with the evidence beside it.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[var(--ap-light-secondary)]">
@@ -368,14 +353,14 @@ export default function InvoicePulsePage() {
         </div>
       </section>
 
-      <section className="bg-[var(--ap-offwhite)] text-[var(--ap-light-text)]">
-        <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20 lg:px-8">
+      <section className="home-light">
+        <div className="marketing-container py-16 sm:py-24">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-6">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--ap-green)]">
+              <p className="marketing-label text-[var(--ap-green)]">
                 Who it is for
               </p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-[var(--ap-light-text)] sm:text-4xl">
+              <h2 className="marketing-heading mt-3">
                 Finance, accounts payable, and operations teams.
               </h2>
               <p className="mt-4 text-base leading-relaxed text-[var(--ap-light-secondary)]">
@@ -402,45 +387,34 @@ export default function InvoicePulsePage() {
         </div>
       </section>
 
-      <section className="ap-dark home-hero text-[var(--ap-hero-text)]">
-        <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24 lg:px-8">
+      <section className="home-light pb-16 sm:pb-24">
+        <div className="marketing-container home-pilot-band">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--ap-mint)]">
+              <p className="marketing-label">
                 Free pilot
               </p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-[var(--ap-hero-text)] sm:text-4xl">
+              <h2 className="marketing-heading mt-3">
                 Run InvoicePulse AI on your own invoices.
               </h2>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--ap-hero-secondary)]">
-                Request a free pilot on your first 100 invoices. We review
-                supplier invoices, purchase orders, and contract rates with you,
-                and pilot setup is agreed separately after an initial
-                conversation.
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-secondary">
+                Create a free account in InvoicePulse AI and try it on your
+                first 100 invoices.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
-              <Link
-                href="/contact?interest=invoicepulse-pilot"
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-[var(--ap-mint)] px-6 py-2.5 text-sm font-semibold text-[var(--ap-mint-ink)] transition-colors hover:bg-[var(--ap-mint-hover)]"
+              <a
+                href={invoicePulseAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="marketing-button marketing-primary"
               >
-                <span>Request a free pilot</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              {invoicePulseAppUrl ? (
-                <a
-                  href={invoicePulseAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg border border-[var(--ap-navy-border)] px-6 py-2.5 text-sm font-semibold text-[var(--ap-hero-text)] transition-colors hover:border-[var(--ap-hero-secondary)] hover:bg-white/5"
-                >
-                  <span>Open InvoicePulse AI</span>
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                </a>
-              ) : null}
+                <span>Start a free pilot</span>
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              </a>
             </div>
           </div>
-          <p className="mt-6 max-w-2xl text-xs leading-relaxed text-[var(--ap-hero-secondary)]">
+          <p className="mt-6 max-w-2xl text-xs leading-relaxed text-ink-secondary">
             Please don&rsquo;t upload invoices, purchase orders, or contract
             documents on zeram.online.
             {publicContactEmail ? (

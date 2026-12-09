@@ -64,13 +64,13 @@ export default function AboutPage() {
       <JsonLd data={buildOrganizationJsonLd()} />
 
       {/* Header */}
-      <section className="hero-ambient border-b border-line">
-        <div className="mx-auto max-w-6xl px-6 pt-16 pb-16 sm:pt-24 sm:pb-20 lg:px-8">
+      <section className="home-hero home-hero-feature">
+        <div className="marketing-container py-16 sm:py-24">
           <div className="max-w-3xl">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-mint">
+            <p className="marketing-label text-mint">
               About {BRAND_NAME}
             </p>
-            <h1 className="mt-4 text-4xl font-semibold tracking-[-0.03em] text-ink sm:text-5xl lg:leading-[1.1]">
+            <h1 className="marketing-display mt-4">
               {BRAND_TAGLINE}
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-ink-secondary">
@@ -84,13 +84,13 @@ export default function AboutPage() {
       </section>
 
       {/* Approach */}
-      <section className="border-b border-line bg-[#0d1014]">
-        <div className="mx-auto max-w-6xl px-6 py-20 sm:py-24 lg:px-8">
+      <section className="home-light">
+        <div className="marketing-container py-16 sm:py-24">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-mint">
+            <p className="marketing-label text-mint">
               Focus
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-ink">
+            <h2 className="marketing-heading mt-3">
               How we build operational software.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-ink-secondary">
@@ -108,9 +108,9 @@ export default function AboutPage() {
               return (
                 <article
                   key={item.title}
-                  className="card-interactive rounded-2xl border border-line bg-surface p-6 sm:p-7"
+                  className="home-workflow-card card-interactive"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-mint/25 bg-mint/[0.07] text-mint">
+                  <div className="home-icon">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <h3 className="mt-5 text-lg font-semibold tracking-tight text-ink">
@@ -127,13 +127,13 @@ export default function AboutPage() {
       </section>
 
       {/* Products */}
-      <section className="border-b border-line">
-        <div className="mx-auto max-w-6xl px-6 py-20 sm:py-24 lg:px-8">
+      <section className="home-light">
+        <div className="marketing-container py-16 sm:py-24">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-mint">
+            <p className="marketing-label text-mint">
               Products
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-ink">
+            <h2 className="marketing-heading mt-3">
               Two products, one operating principle.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-ink-secondary">
@@ -144,12 +144,12 @@ export default function AboutPage() {
           </div>
 
           <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <article className="flex flex-col rounded-2xl border border-line bg-surface p-6 sm:p-7">
+            <article className="home-workflow-card flex flex-col">
               <div className="flex items-center justify-between gap-4">
                 <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-mint">
                   Call quality auditing
                 </p>
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-mint/25 bg-mint/[0.07] text-mint">
+                <span className="home-icon">
                   <Users className="h-5 w-5" aria-hidden="true" />
                 </span>
               </div>
@@ -165,7 +165,7 @@ export default function AboutPage() {
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Link
                   href="/products/auditpulse"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-mint px-5 py-2.5 text-sm font-semibold text-mint-ink transition-colors hover:bg-mint-hover"
+                  className="marketing-button marketing-primary"
                 >
                   <span>Explore AuditPulse AI</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -175,7 +175,7 @@ export default function AboutPage() {
                     href={auditPulseAppUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-line-strong bg-surface px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-mint/45 hover:text-mint"
+                    className="marketing-button marketing-secondary"
                   >
                     <span>Open AuditPulse AI</span>
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -184,12 +184,12 @@ export default function AboutPage() {
               </div>
             </article>
 
-            <article className="flex flex-col rounded-2xl border border-line bg-surface p-6 sm:p-7">
+            <article className="home-workflow-card flex flex-col">
               <div className="flex items-center justify-between gap-4">
                 <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-mint">
                   Supplier invoice auditing
                 </p>
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-mint/25 bg-mint/[0.07] text-mint">
+                <span className="home-icon">
                   <Receipt className="h-5 w-5" aria-hidden="true" />
                 </span>
               </div>
@@ -206,7 +206,7 @@ export default function AboutPage() {
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Link
                   href="/products/invoicepulse"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-mint px-5 py-2.5 text-sm font-semibold text-mint-ink transition-colors hover:bg-mint-hover"
+                  className="marketing-button marketing-primary"
                 >
                   <span>Explore InvoicePulse AI</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -216,9 +216,9 @@ export default function AboutPage() {
                     href={invoicePulseAppUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-line-strong bg-surface px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-mint/45 hover:text-mint"
+                    className="marketing-button marketing-secondary"
                   >
-                    <span>Open InvoicePulse AI</span>
+                    <span>Start a free pilot</span>
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 ) : null}
@@ -232,11 +232,11 @@ export default function AboutPage() {
       <FoundersSection />
 
       {/* Contact CTA */}
-      <section className="bg-[#0d1014]">
-        <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 rounded-2xl border border-line bg-surface p-8 sm:flex-row sm:items-center sm:p-10">
+      <section className="home-light pb-16 sm:pb-24">
+        <div className="marketing-container">
+          <div className="home-pilot-band flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-xl">
-              <h2 className="text-2xl font-semibold tracking-tight text-ink">
+              <h2 className="marketing-heading">
                 Interested in a walkthrough or partnership?
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
@@ -248,13 +248,13 @@ export default function AboutPage() {
             <div className="flex shrink-0 flex-wrap gap-3">
               <Link
                 href="/contact?interest=demo"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-mint px-5 py-2.5 text-sm font-semibold text-mint-ink transition-colors hover:bg-mint-hover"
+                className="marketing-button marketing-primary"
               >
                 Book a demo
               </Link>
               <Link
                 href="/contact?interest=partnership"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-line-strong bg-elevated px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink-muted"
+                className="marketing-button marketing-secondary"
               >
                 Partnerships
               </Link>

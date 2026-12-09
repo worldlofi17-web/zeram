@@ -28,7 +28,7 @@ Copy `.env.example` to `.env.local` for local development and set real values in
 | Variable | Required | Description |
 | --- | --- | --- |
 | `SITE_ORIGIN` | Recommended | Canonical HTTPS origin (`https://zeram.online` in production). Used for canonical URLs, Open Graph metadata, HSTS canonical host matching, and same-origin `POST /api/contact` checks. |
-| `AUDITPULSE_APP_URL` | Optional | Valid `https://` URL to the separate AuditPulse AI application. When omitted or invalid, all **Open AuditPulse AI** links are hidden safely. |
+| `AUDITPULSE_APP_URL` | Optional | Valid `https://` URL to the separate AuditPulse AI application. Defaults to `https://auditzeram.online`. |
 | `PUBLIC_CONTACT_EMAIL` | Optional | Public business email address shown on `/contact`, `/privacy`, footer, and contact-form fallback error state. Omitted cleanly when absent. |
 | `RESEND_API_KEY` | Required for delivery | Server-only Resend API key used by `POST /api/contact`. |
 | `CONTACT_FROM_EMAIL` | Required for delivery | Verified Resend sender address (for example `ZERAM Website <no-reply@zeram.online>`). |
@@ -88,7 +88,7 @@ Copy `.env.example` to `.env.local` for local development and set real values in
 3. Configure the **Environment Variables** listed above under **Project Settings → Environment Variables**:
    - Set `SITE_ORIGIN=https://zeram.online` for **Production**.
    - Set `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`, `UPSTASH_REDIS_REST_URL`, and `UPSTASH_REDIS_REST_TOKEN` for **Production** (and optionally separate staging/test values for **Preview**).
-   - Add `AUDITPULSE_APP_URL` once the separate AuditPulse AI HTTPS URL is confirmed.
+   - Set `AUDITPULSE_APP_URL` or `NEXT_PUBLIC_INVOICEPULSE_URL` to override the production app links.
    - Add `PUBLIC_CONTACT_EMAIL` once your public business inbox is live.
 4. Deploy. Preview deployments automatically stay out of search engine indexing via `X-Robots-Tag`, meta `robots`, and `robots.txt`.
 
@@ -143,7 +143,7 @@ npm run build
 Then verify:
 - All routes return HTTP 200 (`/`, `/products/auditpulse`, `/about`, `/contact`, `/privacy`) and unknown routes return HTTP 404 with custom fallback links.
 - Prefill URLs (`/contact?interest=demo`, `/contact?interest=pilot`, `/contact?interest=partnership`, `/contact?interest=general`) select the matching option while unknown values (e.g. `?interest=invalid`) leave the field unselected.
-- `AUDITPULSE_APP_URL` hides **Open AuditPulse AI** when unset or non-HTTPS, and renders it with `rel="noopener noreferrer"` when set to a valid `https://` URL.
+- Product app links use the production URLs by default and accept valid HTTPS environment overrides.
 - `POST /api/contact` rejects foreign/missing origins (`403`), non-JSON (`415`), oversized payloads (`413`), invalid fields (`400`), honeypot fills (`400` without calling Resend), missing config (`503`), rate limit exhaustion (`429` + `Retry-After`), provider failure (`502`), and accepts valid payloads (`200`) with a verified `Idempotency-Key` and plain-text body.
 - Response security headers match expectations and production pages load in a headless browser with zero console or CSP violation errors across mobile (`375px`), tablet (`768px`), and desktop (`1280px+`) viewports.
 #
