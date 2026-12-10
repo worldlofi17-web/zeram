@@ -15,6 +15,13 @@ const baselineHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  async redirects() {
+    return [{
+      source: "/resources",
+      destination: "/resources/call-center-qa-scorecard",
+      permanent: true,
+    }];
+  },
   async headers() {
     return [
       {
