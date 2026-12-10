@@ -1,18 +1,27 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const title = "Call Center QA Scorecard Template | ZERAM";
+const resourcePath = "/resources/call-center-qa-scorecard";
+const title = "Free Call Center QA Scorecard Template | ZERAM";
 const description =
-  "Download a free call center QA scorecard for BPO and support teams. Get eight weighted criteria, scoring instructions, and a worked example.";
+  "Download a free call center QA scorecard CSV with eight weighted criteria, a worked scoring example, and a two-reviewer calibration exercise for BPO teams.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  alternates: { canonical: "/resources/call-center-qa-scorecard" },
+  alternates: { canonical: resourcePath },
   openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName: "ZERAM",
     title,
     description,
-    url: "/resources/call-center-qa-scorecard",
+    url: resourcePath,
+  },
+  twitter: {
+    card: "summary",
+    title,
+    description,
   },
 };
 
@@ -47,6 +56,11 @@ export default function CallCenterQaScorecard() {
           >
             Download the scorecard CSV
           </a>
+          <p className="mt-4 text-ink-secondary">
+            <a className="underline underline-offset-4" href="#qa-calibration-example">
+              See the two-reviewer QA calibration example
+            </a>
+          </p>
         </div>
       </header>
       <div className="home-light">
@@ -88,6 +102,53 @@ export default function CallCenterQaScorecard() {
               verification. If accuracy is Partial and all other applicable items are
               Met, the call earns 75 of 85 points, or 88.2%. A reviewer should record
               exactly which policy detail the agent omitted.
+            </p>
+          </section>
+
+          <section className="home-workflow-card mt-8 space-y-4" aria-labelledby="qa-calibration-example">
+            <h2 id="qa-calibration-example" className="marketing-heading">Call center QA calibration example</h2>
+            <p className="text-ink-secondary">
+              Calibration checks whether two reviewers apply the same rubric to the same call.
+              Try this fictional order-status example in a QA huddle before adding the scorecard
+              to a client campaign or contact centre queue.
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[32rem] text-left">
+                <caption className="sr-only">Two reviewers score the same fictional support call</caption>
+                <thead>
+                  <tr className="border-b border-current/20">
+                    <th scope="col" className="p-3">Reviewer</th>
+                    <th scope="col" className="p-3">Accuracy rating</th>
+                    <th scope="col" className="p-3">Total</th>
+                    <th scope="col" className="p-3">Reason</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-b border-current/10">
+                    <th scope="row" className="p-3 font-medium">A</th>
+                    <td className="p-3">Partial (10/20)</td>
+                    <td className="p-3">75/85 (88.2%)</td>
+                    <td className="p-3">The agent stated the policy but skipped the required timeline.</td>
+                  </tr>
+                  <tr className="border-b border-current/10">
+                    <th scope="row" className="p-3 font-medium">B</th>
+                    <td className="p-3">Met (20/20)</td>
+                    <td className="p-3">85/85 (100%)</td>
+                    <td className="p-3">The reviewer accepted the correct policy even without the timeline.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="text-ink-secondary">
+              Both reviewers marked identity verification Not applicable and agreed on the other ratings.
+              At 01:42, the agent said, &ldquo;We&rsquo;ll email you when it ships.&rdquo; The fictional
+              queue playbook also requires saying when the customer should expect that update.
+              Agree on Partial, not an average of the two scores, and record 01:42 with the reason.
+            </p>
+            <p className="text-ink-secondary">
+              <strong className="text-ink">Update the rubric:</strong> Give full accuracy points only when the agent
+              states both what will happen and the playbook&rsquo;s timeframe. Then have both reviewers
+              score a different call independently to check that the revised wording works.
             </p>
           </section>
 
