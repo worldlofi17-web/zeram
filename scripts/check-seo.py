@@ -17,6 +17,7 @@ class PageMetadata(HTMLParser):
     def __init__(self):
         super().__init__()
         self.canonicals = []
+        self.links = []
         self.robots = []
         self.description = ""
         self.title = ""
@@ -26,6 +27,8 @@ class PageMetadata(HTMLParser):
         attrs = dict(attrs)
         if tag == "title":
             self.in_title = True
+        if tag == "a" and attrs.get("href"):
+            self.links.append(attrs["href"])
         if tag == "link" and "canonical" in attrs.get("rel", "").lower().split():
             self.canonicals.append(attrs.get("href"))
         if tag == "meta":
@@ -60,6 +63,8 @@ def check(origin, endpoint, preview):
         final_url, headers, html = fetch(url, host)
         page = PageMetadata()
         page.feed(html)
+        if any(urlsplit(link).hostname in {"auditzeram.online", "www.auditzeram.online"} for link in page.links):
+            errors.append(f"{path}: AuditPulse link still uses the retired app hostname")
         directives = set(
             " ".join(page.robots + headers.get_all("X-Robots-Tag", [])).lower()
             .replace(",", " ").split()

@@ -102,7 +102,12 @@ function parseHttpsAppUrl(raw: string | undefined): string | null {
  * Returns the configured AuditPulse AI application URL or its production default.
  */
 export function getAuditPulseAppUrl(): string {
-  return parseHttpsAppUrl(process.env.AUDITPULSE_APP_URL) ?? "https://auditzeram.online";
+  const configuredUrl = parseHttpsAppUrl(process.env.AUDITPULSE_APP_URL);
+  // Ignore stale overrides pointing to the previous production hostname.
+  if (configuredUrl && !["auditzeram.online", "www.auditzeram.online"].includes(new URL(configuredUrl).hostname)) {
+    return configuredUrl;
+  }
+  return "https://www.zeramaudit.online/login";
 }
 
 /**
