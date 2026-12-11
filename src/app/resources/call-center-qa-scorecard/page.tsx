@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 const resourcePath = "/resources/call-center-qa-scorecard";
-const title = "Free Call Center QA Scorecard Template | ZERAM";
+const title = "Free Call Center QA Scorecard Template & Examples | ZERAM";
 const description =
-  "Download a free call center QA scorecard CSV with eight weighted criteria, a worked scoring example, and a two-reviewer calibration exercise for BPO teams.";
+  "Download a free call center QA scorecard CSV with eight weighted criteria and worked examples for reviewer calibration and critical failures.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -59,6 +59,10 @@ export default function CallCenterQaScorecard() {
           <p className="mt-4 text-ink-secondary">
             <a className="underline underline-offset-4" href="#qa-calibration-example">
               See the two-reviewer QA calibration example
+            </a>
+            <span aria-hidden="true"> · </span>
+            <a className="underline underline-offset-4" href="#qa-critical-failure-example">
+              See a critical-failure example
             </a>
           </p>
         </div>
@@ -149,6 +153,27 @@ export default function CallCenterQaScorecard() {
               <strong className="text-ink">Update the rubric:</strong> Give full accuracy points only when the agent
               states both what will happen and the playbook&rsquo;s timeframe. Then have both reviewers
               score a different call independently to check that the revised wording works.
+            </p>
+          </section>
+
+          <section className="home-workflow-card mt-8 space-y-4" aria-labelledby="qa-critical-failure-example">
+            <h2 id="qa-critical-failure-example" className="marketing-heading">QA scorecard example: a high score with a critical failure</h2>
+            <p className="text-ink-secondary">
+              In this fictional billing call, the agent explains a fee correctly and gives a clear next
+              step, but reads the account balance before completing the queue&rsquo;s identity checks.
+              The other seven criteria are Met. Verification scores 0 of 15, so the numeric result
+              is 85/100. If the campaign treats early disclosure as a critical failure, record the
+              outcome as <strong className="text-ink">Fail (85/100)</strong>, even if 85 would
+              normally pass.
+            </p>
+            <dl className="space-y-3 text-ink-secondary">
+              <div><dt className="font-semibold text-ink">Evidence to record</dt><dd>At 00:42 the agent disclosed an account balance; the required identity checks had not been completed. Note the timestamp and rule without copying the balance into the coaching log.</dd></div>
+              <div><dt className="font-semibold text-ink">Coaching action</dt><dd>Practice completing verification before discussing account details. If verification fails, practice the campaign&rsquo;s approved fallback.</dd></div>
+            </dl>
+            <p className="text-ink-secondary">
+              Keep the numeric score and critical-failure outcome separate. The score helps the
+              reviewer coach specific behaviors; the outcome shows whether the call met the
+              campaign&rsquo;s non-negotiable rule.
             </p>
           </section>
 
