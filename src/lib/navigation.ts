@@ -1,3 +1,5 @@
+export const RETURN_PILOT_PATH = "/products/returnpilot";
+
 export interface NavItem {
   href: string;
   label: string;
@@ -17,6 +19,11 @@ export const PRODUCT_NAV_ITEMS: readonly ProductNavItem[] = [
     href: "/products/invoicepulse",
     label: "InvoicePulse AI",
     description: "Supplier invoice auditing for finance and operations teams.",
+  },
+  {
+    href: RETURN_PILOT_PATH,
+    label: "ReturnPilot AI",
+    description: "Shopify returns management on WhatsApp.",
   },
 ] as const;
 

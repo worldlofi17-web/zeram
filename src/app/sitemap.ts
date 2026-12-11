@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getSiteOrigin } from "@/lib/config";
 
-const publicPaths = ["/", "/products/auditpulse", "/about", "/contact", "/privacy", "/resources/call-center-qa-scorecard"];
+const publicPaths = ["/", "/products/auditpulse", "/products/invoicepulse", "/products/returnpilot", "/about", "/contact", "/privacy", "/resources/call-center-qa-scorecard"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const origin = getSiteOrigin();
