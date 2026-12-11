@@ -7,7 +7,7 @@ from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 
 PATHS = (
-    "/", "/products/auditpulse", "/products/invoicepulse", "/about", "/contact", "/privacy",
+    "/", "/products/auditpulse", "/products/invoicepulse", "/products/returnpilot", "/about", "/contact", "/privacy",
     "/resources/call-center-qa-scorecard",
 )
 SITEMAP_NAMESPACE = "{http://www.sitemaps.org/schemas/sitemap/0.9}"

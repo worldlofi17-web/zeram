@@ -5,6 +5,7 @@ const publicPaths = [
   "/",
   "/products/auditpulse",
   "/products/invoicepulse",
+  "/products/returnpilot",
   "/about",
   "/contact",
   "/privacy",

@@ -13,7 +13,10 @@ export function buildPageCspHeader(options: { isHttps: boolean }): string {
 
   const directives = [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline'",
+    // React uses eval to reconstruct stack traces during development.
+    process.env.NODE_ENV === "development"
+      ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
+      : "script-src 'self' 'unsafe-inline'",
     "script-src-attr 'none'",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data:",

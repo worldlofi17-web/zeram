@@ -8,6 +8,7 @@ import {
   FileText,
   Layers,
   ListChecks,
+  PackageCheck,
   Receipt,
   SlidersHorizontal,
 } from "lucide-react";
@@ -25,6 +26,7 @@ import {
 } from "@/lib/structured-data";
 import { HeroAuditPreview } from "@/components/hero-audit-preview";
 import { JsonLd } from "@/components/json-ld";
+import { RETURN_PILOT_PATH } from "@/lib/navigation";
 
 export const metadata: Metadata = {
   verification: { google: "XtWMadGhCzgS0jzgX2FocYIladlLM8XuI2KpPbwEJq8" },
@@ -69,6 +71,19 @@ const PRODUCT_CARDS = [
       "Draft supplier dispute emails from findings",
     ],
     icon: Receipt,
+  },
+  {
+    name: "ReturnPilot AI",
+    href: RETURN_PILOT_PATH,
+    audience: "For Shopify merchants",
+    description:
+      "Customers request returns on WhatsApp. Your team reviews verified orders, photos and return policy checks in one inbox.",
+    benefits: [
+      "Let customers select an order on WhatsApp",
+      "Set return windows and photo requirements",
+      "Review each request before deciding",
+    ],
+    icon: PackageCheck,
   },
 ] as const;
 
@@ -128,8 +143,8 @@ export default function HomePage() {
               <span className="text-mint">operations teams miss.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-secondary">
-              ZERAM builds AI tools that audit the everyday work of business
-              operations, calls and invoices, and show the evidence.
+              ZERAM helps teams audit calls, check supplier invoices and
+              manage Shopify returns on WhatsApp.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/contact?interest=pilot" className="marketing-button marketing-primary">
@@ -147,7 +162,7 @@ export default function HomePage() {
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-mint">
                   Product suite
                 </p>
-                <span className="font-mono text-[11px] text-ink-muted">2 products</span>
+                <span className="font-mono text-[11px] text-ink-muted">{PRODUCT_CARDS.length} products</span>
               </div>
               <ul className="mt-4 space-y-3">
                 {PRODUCT_CARDS.map(({ name, href, audience, description, icon: Icon }) => (
@@ -179,8 +194,7 @@ export default function HomePage() {
                 ))}
               </ul>
               <p className="mt-4 text-xs leading-relaxed text-ink-muted">
-                AI drafts findings. Your teams confirm the outcome from the
-                evidence.
+                Your team reviews the evidence and makes the final decision.
               </p>
             </div>
           </div>
@@ -192,16 +206,15 @@ export default function HomePage() {
           <div className="max-w-2xl">
             <p className="marketing-label">Products</p>
             <h2 className="marketing-heading mt-3">
-              Two audits, one approach: findings backed by evidence.
+              Call quality, supplier invoices and customer returns
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#435b50]">
-              Each product reviews a different kind of operational work, then
-              returns the finding with the source material your team needs to
-              confirm it.
+              Check a transcript, compare an invoice with a purchase order
+              or review a return request against your store policy.
             </p>
           </div>
 
-          <div className="mt-9 grid gap-4 md:grid-cols-2">
+          <div className="mt-9 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {PRODUCT_CARDS.map(
               ({ name, href, audience, description, benefits, icon: Icon }) => (
                 <article key={href} className="home-workflow-card flex flex-col">
@@ -217,7 +230,7 @@ export default function HomePage() {
                   <p className="mt-2 text-sm leading-relaxed text-[#435b50]">
                     {description}
                   </p>
-                  <ul className="mt-4 space-y-2">
+                  <ul className="mt-4 flex-1 space-y-2">
                     {benefits.map((benefit) => (
                       <li key={benefit} className="flex items-start gap-2 text-sm leading-relaxed text-[#435b50]">
                         <CheckSquare className="mt-0.5 size-4 shrink-0 text-[#21614d]" aria-hidden="true" />
@@ -348,6 +361,9 @@ export default function HomePage() {
                 Start a free InvoicePulse pilot <ExternalLink className="size-4" aria-hidden="true" />
               </a>
             ) : null}
+            <Link href={RETURN_PILOT_PATH} className="marketing-button underline underline-offset-4">
+              Explore ReturnPilot AI <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RETURN_PILOT_PATH } from "@/lib/navigation";
 import { ExternalLink } from "lucide-react";
 import { BRAND_NAME, BRAND_SHORT_DESCRIPTION } from "@/lib/config";
 
@@ -50,6 +51,11 @@ export function SiteFooter({
                   className="text-ink-secondary transition-colors hover:text-ink"
                 >
                   InvoicePulse AI
+                </Link>
+              </li>
+              <li>
+                <Link href={RETURN_PILOT_PATH} className="text-ink-secondary transition-colors hover:text-ink">
+                  ReturnPilot AI
                 </Link>
               </li>
               <li>
