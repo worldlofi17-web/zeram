@@ -24,7 +24,7 @@ import { JsonLd } from "@/components/json-ld";
 const productPath = "/products/invoicepulse";
 const pageTitle = "Supplier Invoice Audit Software | InvoicePulse AI";
 const pageDescription =
-  "InvoicePulse AI checks supplier invoices against purchase orders and contract rates and flags money leakage with evidence. Catch duplicate invoices, rate mismatches, quantity mismatches, items not on the PO, GST or tax errors, and price creep.";
+  "Match supplier invoices to purchase orders and contract rates. See a worked example of how to spot unit-price and quantity mismatches before payment.";
 
 export const metadata: Metadata = {
   title: { absolute: pageTitle },
@@ -162,6 +162,10 @@ export default function InvoicePulsePage() {
                   <span>See a sample Leak Report</span>
                 </Link>
               </div>
+
+              <Link href="#po-matching-example" className="mt-4 inline-block text-sm font-medium underline underline-offset-4">
+                See a purchase order matching example
+              </Link>
 
               <p className="mt-5 text-xs leading-relaxed text-[var(--ap-hero-secondary)]">
                 AI drafts findings. Your finance reviewers confirm or dismiss
@@ -349,6 +353,56 @@ export default function InvoicePulsePage() {
 
           <div className="mt-10">
             <InvoicePulseLeakReport />
+          </div>
+        </div>
+      </section>
+
+      <section className="home-light" aria-labelledby="po-matching-example">
+        <div className="marketing-container py-16 sm:py-24">
+          <div className="home-workflow-card max-w-4xl space-y-4">
+            <h2 id="po-matching-example" className="marketing-heading scroll-mt-24">
+              Supplier invoice and purchase order matching example
+            </h2>
+            <p className="text-[var(--ap-light-secondary)]">
+              In this fictional distributor&rsquo;s invoice, the pre-tax total matches the
+              purchase order (PO) at ₹6,000, but two lines differ. Comparing the invoice
+              to the PO line by line catches a unit-price increase and a quantity shortfall
+              that cancel each other out in the total.
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[34rem] text-left">
+                <caption className="sr-only">Purchase order and supplier invoice comparison, before tax</caption>
+                <thead className="border-b border-current/20">
+                  <tr>
+                    <th scope="col" className="p-3">Item</th>
+                    <th scope="col" className="p-3">Purchase order</th>
+                    <th scope="col" className="p-3">Supplier invoice</th>
+                    <th scope="col" className="p-3">What to check</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-b border-current/10">
+                    <th scope="row" className="p-3">Packing tape</th>
+                    <td className="p-3">50 × ₹60 = ₹3,000</td>
+                    <td className="p-3">50 × ₹72 = ₹3,600</td>
+                    <td className="p-3">₹600 above the PO rate</td>
+                  </tr>
+                  <tr className="border-b border-current/10">
+                    <th scope="row" className="p-3">Shipping cartons</th>
+                    <td className="p-3">30 × ₹100 = ₹3,000</td>
+                    <td className="p-3">24 × ₹100 = ₹2,400</td>
+                    <td className="p-3">6 fewer cartons billed</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="text-[var(--ap-light-secondary)]">
+              Before approving payment, check for an approved price change and compare
+              the carton quantity with the goods receipt. A partial delivery can explain
+              why fewer cartons were billed, but it does not approve the higher tape
+              price. Check GST on the corrected invoice separately; this example compares
+              pre-tax amounts and does not assume a GST rate.
+            </p>
           </div>
         </div>
       </section>
