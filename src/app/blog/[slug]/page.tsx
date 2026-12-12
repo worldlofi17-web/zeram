@@ -60,6 +60,37 @@ export default async function GuidePage({ params }: Props) {
               {paragraphs.map((paragraph) => <p className="leading-relaxed text-ink-secondary" key={paragraph}>{paragraph}</p>)}
             </section>
           ))}
+          <section id={guide.worksheet.id} className="mt-10 scroll-mt-24 space-y-4">
+            <h2 className="text-2xl font-semibold">{guide.worksheet.heading}</h2>
+            <p className="leading-relaxed text-ink-secondary">{guide.worksheet.detail}</p>
+            <div
+              role="region"
+              aria-label={guide.worksheet.heading}
+              tabIndex={0}
+              className="overflow-x-auto rounded-xl border border-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
+            >
+              <table className="w-full min-w-[38rem] table-auto text-left text-sm">
+                <thead className="border-b border-line bg-mint/10">
+                  <tr>
+                    {guide.worksheet.columns.map((column) => (
+                      <th key={column} scope="col" className="px-4 py-3 font-semibold">{column}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-line">
+                  {guide.worksheet.rows.map(([label, ...cells]) => (
+                    <tr key={label}>
+                      <th scope="row" className="px-4 py-3 align-top font-medium">{label}</th>
+                      {cells.map((cell, index) => (
+                        <td key={index} className="px-4 py-3 align-top leading-relaxed text-ink-secondary">{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="leading-relaxed text-ink-secondary">{guide.worksheet.takeaway}</p>
+          </section>
           <aside className="mt-10 flex flex-wrap gap-5 border-t border-line pt-6">
             <Link className="text-mint underline underline-offset-4" href={guide.productPath}>Explore {guide.product}</Link>
             <Link className="text-mint underline underline-offset-4" href={guide.related.href}>{guide.related.label}</Link>

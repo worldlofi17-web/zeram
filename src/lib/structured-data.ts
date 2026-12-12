@@ -1,4 +1,5 @@
 import {
+  BRAND_DESCRIPTION,
   BRAND_NAME,
   BRAND_TAGLINE,
   INVOICEPULSE_PRODUCT_NAME,
@@ -38,8 +39,7 @@ export function buildOrganizationJsonLd(): Record<string, unknown> {
     logo: `${siteOrigin}/brand/zeram-logo.png`,
     sameAs: ["https://www.linkedin.com/company/zeramai/"],
     url: siteOrigin,
-    description:
-      "ZERAM builds practical AI software for business operations. AuditPulse AI audits calls for BPO and customer support teams; InvoicePulse AI audits supplier invoices for finance and operations teams.",
+    description: BRAND_DESCRIPTION,
     slogan: BRAND_TAGLINE,
     founder: FOUNDERS.map((founder) => ({
       "@type": "Person",

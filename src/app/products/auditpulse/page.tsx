@@ -398,6 +398,11 @@ export default function AuditPulsePage() {
           <Link href="/blog/call-center-qa-sampling" className="mt-2 inline-block text-mint underline underline-offset-4">
             How to choose calls for a QA review
           </Link>
+          <div>
+            <Link href="/blog/call-center-qa-sampling#qa-sampling-worksheet" className="mt-2 inline-block text-mint underline underline-offset-4">
+              Use the weekly QA sampling worksheet
+            </Link>
+          </div>
         </div>
       </section>
     </div>

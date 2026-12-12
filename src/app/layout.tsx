@@ -5,6 +5,7 @@ import { GeistMono } from "geist/font/mono";
 import {
   BRAND_DESCRIPTION,
   BRAND_NAME,
+  BRAND_SHORT_DESCRIPTION,
   BRAND_TAGLINE,
   getAuditPulseAppUrl,
   getInvoicePulseAppUrl,
@@ -62,8 +63,7 @@ export function generateMetadata(): Metadata {
     twitter: {
       card: "summary_large_image",
       title: `${BRAND_NAME} — AI software for business operations`,
-      description:
-        "ZERAM builds AI software for operations teams. AuditPulse AI audits calls; InvoicePulse AI audits supplier invoices.",
+      description: BRAND_SHORT_DESCRIPTION,
     },
   };
 }

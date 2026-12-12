@@ -14,6 +14,11 @@ PATHS = (
     "/blog/freight-invoice-rate-audit",
     "/blog/shopify-whatsapp-return-request-workflow",
 )
+GUIDE_LINKS = (
+    ("/products/auditpulse", "/blog/call-center-qa-sampling", "qa-sampling-worksheet"),
+    ("/products/invoicepulse", "/blog/freight-invoice-rate-audit", "freight-invoice-audit-checklist"),
+    ("/products/returnpilot", "/blog/shopify-whatsapp-return-request-workflow", "whatsapp-return-message-templates"),
+)
 SITEMAP_NAMESPACE = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 
 
@@ -26,9 +31,15 @@ class PageMetadata(HTMLParser):
         self.description = ""
         self.title = ""
         self.in_title = False
+        self.ids = set()
+        self.h1_count = 0
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if attrs.get("id"):
+            self.ids.add(attrs["id"])
+        if tag == "h1":
+            self.h1_count += 1
         if tag == "title":
             self.in_title = True
         if tag == "a" and attrs.get("href"):
@@ -62,11 +73,13 @@ def fetch(url, request_host=None):
 def check(origin, endpoint, preview):
     errors = []
     host = urlsplit(origin).netloc if endpoint != origin else None
+    pages = {}
     for path in PATHS:
         url = endpoint + path
         final_url, headers, html = fetch(url, host)
         page = PageMetadata()
         page.feed(html)
+        pages[path] = page
         if any(urlsplit(link).hostname in {"auditzeram.online", "www.auditzeram.online"} for link in page.links):
             errors.append(f"{path}: AuditPulse link still uses the retired app hostname")
         directives = set(
@@ -83,6 +96,15 @@ def check(origin, endpoint, preview):
         blocked = bool(directives & {"noindex", "none"})
         if blocked != preview:
             errors.append(f"{path}: unexpected robots directives {sorted(directives)}")
+
+    for product, guide, anchor in GUIDE_LINKS:
+        if guide not in pages[product].links or f"{guide}#{anchor}" not in pages[product].links:
+            errors.append(f"{product}: missing guide or worksheet link")
+        if product not in pages[guide].links or anchor not in pages[guide].ids:
+            errors.append(f"{guide}: missing product link or worksheet anchor")
+        for path in (product, guide):
+            if pages[path].h1_count != 1:
+                errors.append(f"{path}: expected one H1, found {pages[path].h1_count}")
 
     _, _, robots = fetch(endpoint + "/robots.txt", host)
     rules = {" ".join(line.lower().split()) for line in robots.splitlines()}
