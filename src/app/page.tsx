@@ -49,6 +49,7 @@ const PRODUCT_CARDS = [
   {
     name: "AuditPulse AI",
     href: "/products/auditpulse",
+    linkLabel: "Explore call quality auditing",
     audience: "For BPO and support teams",
     description:
       "Call quality auditing that checks recorded calls against your own scorecards and shows transcript evidence for every finding.",
@@ -62,6 +63,7 @@ const PRODUCT_CARDS = [
   {
     name: "InvoicePulse AI",
     href: "/products/invoicepulse",
+    linkLabel: "Explore supplier invoice auditing",
     audience: "For finance and operations teams",
     description:
       "Supplier invoice auditing that checks invoices against purchase orders and contract rates, then flags money leakage with evidence.",
@@ -75,6 +77,7 @@ const PRODUCT_CARDS = [
   {
     name: "ReturnPilot AI",
     href: RETURN_PILOT_PATH,
+    linkLabel: "Explore Shopify returns on WhatsApp",
     audience: "For Shopify merchants",
     description:
       "Customers request returns on WhatsApp. Your team reviews verified orders, photos and return policy checks in one inbox.",
@@ -216,7 +219,7 @@ export default function HomePage() {
 
           <div className="mt-9 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {PRODUCT_CARDS.map(
-              ({ name, href, audience, description, benefits, icon: Icon }) => (
+              ({ name, href, linkLabel, audience, description, benefits, icon: Icon }) => (
                 <article key={href} className="home-workflow-card flex flex-col">
                   <div className="flex items-center justify-between gap-4">
                     <span className="home-icon">
@@ -242,7 +245,7 @@ export default function HomePage() {
                     href={href}
                     className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#155843] underline-offset-4 hover:underline"
                   >
-                    Explore {name}
+                    {linkLabel}
                     <ArrowRight className="size-4" aria-hidden="true" />
                   </Link>
                 </article>
