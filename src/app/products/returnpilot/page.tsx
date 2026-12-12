@@ -40,9 +40,17 @@ const checks = [
   ["Photo requirement", "Optional for sizing issues"],
 ];
 
+function BookDemo() {
+  return (
+    <Link href="/contact?interest=returnpilot-demo" className="marketing-button marketing-primary">
+      Book a ReturnPilot demo
+    </Link>
+  );
+}
+
 function OpenApp() {
   return (
-    <a href="https://returnpilot-ai-theta.vercel.app/whatsapp" target="_blank" rel="noopener noreferrer" className="marketing-button marketing-primary">
+    <a href="https://returnpilot-ai-theta.vercel.app/whatsapp" target="_blank" rel="noopener noreferrer" className="marketing-button marketing-secondary">
       Open ReturnPilot AI <ExternalLink className="size-4" aria-hidden="true" />
     </a>
   );
@@ -60,6 +68,7 @@ export default function ReturnPilotPage() {
               Customers choose an order and explain what went wrong in chat. ReturnPilot AI brings the details into one inbox so your team can check the request against your store policy.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
+              <BookDemo />
               <OpenApp />
               <a href="#sample-return" className="marketing-button marketing-secondary">See a sample return</a>
             </div>
@@ -120,8 +129,8 @@ export default function ReturnPilotPage() {
         <div className="marketing-container home-pilot-band flex flex-wrap items-center justify-between gap-6">
           <h2 className="marketing-heading">Try ReturnPilot AI with your store</h2>
           <div className="flex flex-wrap gap-3">
+            <BookDemo />
             <OpenApp />
-            <Link href="/contact?interest=demo" className="marketing-button underline underline-offset-4">Book a demo</Link>
           </div>
         </div>
       </section>
