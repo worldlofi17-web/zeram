@@ -1,3 +1,4 @@
+import { ProductTour } from "@/components/product-tour";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -16,7 +17,7 @@ import {
 import { getInvoicePulseAppUrl, getPublicContactEmail } from "@/lib/config";
 import { buildInvoicePulseJsonLd } from "@/lib/structured-data";
 import {
-  InvoicePulseHeroPreview,
+
   InvoicePulseLeakReport,
 } from "@/components/invoicepulse-preview";
 import { JsonLd } from "@/components/json-ld";
@@ -174,7 +175,7 @@ export default function InvoicePulsePage() {
             </div>
 
             <div className="home-preview min-w-0 lg:col-span-7">
-              <InvoicePulseHeroPreview />
+              <ProductTour product="invoicepulse" />
             </div>
           </div>
         </div>

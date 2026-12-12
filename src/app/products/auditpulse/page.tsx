@@ -1,3 +1,4 @@
+import { ProductTour } from "@/components/product-tour";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -11,7 +12,7 @@ import {
 import { getAuditPulseAppUrl } from "@/lib/config";
 import { buildAuditPulseJsonLd } from "@/lib/structured-data";
 import { AuditExampleCard } from "@/components/audit-example-card";
-import { AuditPulseHeroPreview } from "@/components/auditpulse-preview";
+
 import { JsonLd } from "@/components/json-ld";
 
 const productPath = "/products/auditpulse";
@@ -183,7 +184,7 @@ export default function AuditPulsePage() {
             </div>
 
             <div className="home-preview min-w-0 lg:col-span-7">
-              <AuditPulseHeroPreview />
+              <ProductTour product="auditpulse" />
             </div>
           </div>
         </div>

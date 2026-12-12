@@ -33,7 +33,7 @@ export default async function GuidePage({ params }: Props) {
   const guide = await getGuide(params);
   const url = new URL(`/blog/${guide.slug}`, getSiteOrigin()).href;
   return (
-    <article className="marketing-container py-16 sm:py-24">
+    <article>
       <JsonLd data={{
         "@context": "https://schema.org",
         "@type": "Article",
@@ -42,26 +42,32 @@ export default async function GuidePage({ params }: Props) {
         mainEntityOfPage: url,
         author: { "@type": "Organization", name: "ZERAM", url: getSiteOrigin() },
       }} />
-      <div className="max-w-3xl">
-        <nav aria-label="Breadcrumb" className="text-sm text-ink-secondary">
-          <Link href="/blog" className="underline underline-offset-4">Operations guides</Link>
-          <span aria-hidden="true"> / </span>{guide.category}
-        </nav>
-        <h1 className="marketing-display mt-5">{guide.title}</h1>
-        <p className="mt-6 text-lg leading-relaxed text-ink-secondary">{guide.intro}</p>
-        {guide.sections.map(({ heading, paragraphs }) => (
-          <section className="mt-10 space-y-3" key={heading}>
-            <h2 className="text-2xl font-semibold">{heading}</h2>
-            {paragraphs.map((paragraph) => <p className="leading-relaxed text-ink-secondary" key={paragraph}>{paragraph}</p>)}
-          </section>
-        ))}
-        <aside className="mt-10 flex flex-wrap gap-5 border-t border-line pt-6">
-          <Link className="text-mint underline underline-offset-4" href={guide.productPath}>Explore {guide.product}</Link>
-          <Link className="text-mint underline underline-offset-4" href={guide.related.href}>{guide.related.label}</Link>
-        </aside>
-        {"source" in guide && <p className="mt-6 text-sm text-ink-secondary">
-          Reference: <a className="underline underline-offset-4" href={guide.source.href}>{guide.source.label}</a>
-        </p>}
+      <div className="home-hero text-white">
+        <div className="marketing-container max-w-3xl py-16 sm:py-24">
+          <nav aria-label="Breadcrumb" className="text-sm text-ink-secondary">
+            <Link href="/blog" className="underline underline-offset-4">Operations guides</Link>
+            <span aria-hidden="true"> / </span>{guide.category}
+          </nav>
+          <h1 className="marketing-display mt-5">{guide.title}</h1>
+          <p className="mt-6 text-lg leading-relaxed text-ink-secondary">{guide.intro}</p>
+        </div>
+      </div>
+      <div className="home-light">
+        <div className="marketing-container max-w-3xl py-12 sm:py-16">
+          {guide.sections.map(({ heading, paragraphs }) => (
+            <section className="mt-10 space-y-3 first:mt-0" key={heading}>
+              <h2 className="text-2xl font-semibold">{heading}</h2>
+              {paragraphs.map((paragraph) => <p className="leading-relaxed text-ink-secondary" key={paragraph}>{paragraph}</p>)}
+            </section>
+          ))}
+          <aside className="mt-10 flex flex-wrap gap-5 border-t border-line pt-6">
+            <Link className="text-mint underline underline-offset-4" href={guide.productPath}>Explore {guide.product}</Link>
+            <Link className="text-mint underline underline-offset-4" href={guide.related.href}>{guide.related.label}</Link>
+          </aside>
+          {"source" in guide && <p className="mt-6 text-sm text-ink-secondary">
+            Reference: <a className="underline underline-offset-4" href={guide.source.href}>{guide.source.label}</a>
+          </p>}
+        </div>
       </div>
     </article>
   );

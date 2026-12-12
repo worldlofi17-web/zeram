@@ -17,7 +17,7 @@ import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
 export const viewport: Viewport = {
-  themeColor: "#0b0d0f",
+  themeColor: "#070e0b",
   colorScheme: "dark",
 };
 

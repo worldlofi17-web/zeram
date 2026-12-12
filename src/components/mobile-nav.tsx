@@ -105,7 +105,7 @@ export function MobileNav({
           <nav
             id={menuId}
             aria-label="Mobile navigation"
-            className="fixed inset-x-0 top-16 z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-[#0c1613] px-6 py-6 shadow-2xl"
+            className="fixed inset-x-0 top-16 z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-[#081510] px-6 py-6 shadow-2xl"
           >
             <ul className="flex flex-col gap-1">
               <li>

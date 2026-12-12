@@ -5,7 +5,7 @@
   --marketing-card-border: #cfddd5;
   --marketing-text: #142820;
   --marketing-secondary-text: #435b50;
-  --bg-base: #0b0d0f;
+  --bg-base: #070e0b;
   --bg-surface: #121519;
   --bg-elevated: #171b21;
   --bg-subtle: #1c222a;
@@ -14,7 +14,9 @@
   --text-primary: #f3f5f7;
   --text-secondary: #c3ccd6;
   --text-muted: #a3aeba;
-  --accent-mint: #5eead4;
+  --brand-accent: #5eead4;
+  --brand-glow: radial-gradient(ellipse at 80% 38%, #21614d88, transparent 53%), radial-gradient(ellipse at 94% 110%, #33b59326, transparent 43%);
+  --accent-mint: var(--brand-accent);
   --accent-mint-hover: #7af0de;
   --accent-mint-ink: #061311;
   --accent-mint-soft: rgba(94, 234, 212, 0.08);
@@ -135,7 +137,7 @@ details[open] summary .faq-chevron {
 /* Shared product marketing palette, scoped to product page sections only */
 .auditpulse-scope,
 .product-scope {
-  --ap-navy: #101e19;
+  --ap-navy: #081510;
   --ap-offwhite: var(--marketing-light-bg);
   --ap-white: #ffffff;
   --ap-border: var(--marketing-card-border);
@@ -224,8 +226,8 @@ details[open] summary .faq-chevron {
 }
 
 .home-hero {
-  background-color: #0c1613;
-  background-image: radial-gradient(ellipse at 88% 15%, #1b4538 0%, transparent 58%);
+  background-color: #081510;
+  background-image: var(--brand-glow);
 }
 
 .marketing-label {
@@ -359,8 +361,8 @@ details[open] summary .faq-chevron {
 }
 
 .home-hero-feature {
-  background-color: #101e19;
-  background-image: linear-gradient(118deg, #101e19 38%, #203e32 100%);
+  background-color: #081510;
+  background-image: var(--brand-glow);
 }
 
 .home-hero-feature .marketing-display {
@@ -494,4 +496,75 @@ details[open] summary .faq-chevron {
 
 .home-pilot-band .marketing-primary:hover {
   background: #245941;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .suite-link {
+    transition: transform .3s, background-color .3s, box-shadow .3s;
+  }
+  .suite-link:hover, .suite-link:focus-visible {
+    transform: perspective(850px) translateZ(14px) rotateY(-3deg);
+    box-shadow: 0 14px 24px #0003, inset 3px 0 var(--accent-mint);
+  }
+}
+
+.benefits-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(105deg, #a3f5d0, #d1fae5 52%, #93ebdd);
+  color: #103c32;
+  padding-inline: max(12px, (100% - 72rem) / 2);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.benefits-label {
+  background: #0d382e;
+  color: #bcffe9;
+  padding: 5px 12px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.benefits-window {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, black 12px, black calc(100% - 12px), transparent);
+}
+.benefits-track, .benefits-track ul, .benefits-track li {
+  display: flex;
+  align-items: center;
+  width: max-content;
+}
+.benefits-track { animation: benefits-scroll 44s linear infinite }
+.benefits-track li { gap: 8px; padding: 0 24px; min-height: 46px }
+.benefits-track li + li { border-left: 1px solid #0d382e22 }
+.benefits-track strong { color: #06271f }
+.benefits-bar button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.benefits-bar button:hover { background: #0d382e12 }
+.benefits-bar button:focus-visible { outline: 2px solid #103c32; outline-offset: -4px }
+.benefits-bar[data-paused="true"] .benefits-track { animation-play-state: paused }
+@keyframes benefits-scroll { to { transform: translateX(-50%) } }
+@media (hover: hover) {
+  .benefits-window:hover .benefits-track { animation-play-state: paused }
+}
+@media (max-width: 640px) {
+  .benefits-label { display: none }
+  .benefits-bar { font-size: 13px; gap: 4px; padding-inline: 8px }
+  .benefits-track li { padding-inline: 16px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .benefits-track { animation: none !important }
+  .benefits-window { overflow-x: auto }
+  .benefits-track ul[aria-hidden="true"], .benefits-bar button { display: none }
 }

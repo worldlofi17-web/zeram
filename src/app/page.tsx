@@ -1,3 +1,4 @@
+import { BenefitsBanner } from "@/components/benefits-banner";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -137,6 +138,7 @@ export default function HomePage() {
       <JsonLd data={buildAuditPulseJsonLd()} />
       <JsonLd data={buildInvoicePulseJsonLd()} />
 
+      <BenefitsBanner />
       <section className="home-hero home-hero-feature border-b border-line">
         <div className="marketing-container grid items-center gap-10 py-16 sm:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-24">
           <div className="min-w-0">
@@ -163,16 +165,16 @@ export default function HomePage() {
             <div className="rounded-2xl border border-white/10 bg-[#0a1411]/85 p-4 sm:p-5">
               <div className="flex items-center justify-between gap-3">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-mint">
-                  Product suite
+                  Explore the products
                 </p>
-                <span className="font-mono text-[11px] text-ink-muted">{PRODUCT_CARDS.length} products</span>
+                <span className="font-mono text-[11px] text-ink-muted">{PRODUCT_CARDS.length} interactive tours</span>
               </div>
               <ul className="mt-4 space-y-3">
                 {PRODUCT_CARDS.map(({ name, href, audience, description, icon: Icon }) => (
                   <li key={href}>
                     <Link
                       href={href}
-                      className="group flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-mint/40 hover:bg-white/[0.06]"
+                      className="suite-link group flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-mint/40 hover:bg-white/[0.06]"
                     >
                       <span className="home-icon shrink-0">
                         <Icon className="size-5" aria-hidden="true" />
@@ -181,7 +183,7 @@ export default function HomePage() {
                         <span className="flex items-center gap-1.5 text-sm font-semibold text-ink">
                           {name}
                           <ArrowRight
-                            className="size-4 text-mint opacity-0 transition-opacity group-hover:opacity-100"
+                            className="size-4 text-mint transition-transform group-hover:translate-x-1"
                             aria-hidden="true"
                           />
                         </span>

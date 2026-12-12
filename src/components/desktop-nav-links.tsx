@@ -83,7 +83,7 @@ export function DesktopNavLinks({ items, products }: DesktopNavLinksProps) {
         {productsOpen ? (
           <ul
             id={menuId}
-            className="absolute left-0 top-full mt-3 w-72 rounded-xl border border-line-strong bg-[#0c1613] p-2 shadow-2xl"
+            className="absolute left-0 top-full mt-3 w-72 rounded-xl border border-line-strong bg-[#081510] p-2 shadow-2xl"
           >
             {products.map((product) => {
               const isActive =

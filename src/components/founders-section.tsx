@@ -79,7 +79,7 @@ export function FoundersSection({ className = "" }: FoundersSectionProps) {
                   className={`object-cover ${person.imagePosition} ${person.imageScale}`}
                 />
                 <div
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0d0f]/70 via-transparent to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070e0b]/70 via-transparent to-transparent"
                   aria-hidden="true"
                 />
               </div>

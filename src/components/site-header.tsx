@@ -15,7 +15,7 @@ export function SiteHeader({
   invoicePulseAppUrl,
 }: SiteHeaderProps) {
   return (
-    <header className="sticky top-0 z-50 h-16 border-b border-line bg-[#0c1613]">
+    <header className="sticky top-0 z-50 h-16 border-b border-line bg-[#081510]">
       <div className="marketing-container flex h-full items-center justify-between gap-6">
         <Link
           href="/"
