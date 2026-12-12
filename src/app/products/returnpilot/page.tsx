@@ -139,6 +139,14 @@ export default function ReturnPilotPage() {
           </div>
         </div>
       </section>
+      <section className="border-t border-line">
+        <div className="marketing-container py-8">
+          <p className="marketing-label">Practical guide</p>
+          <Link href="/blog/shopify-whatsapp-return-request-workflow" className="mt-2 inline-block text-mint underline underline-offset-4">
+            How to handle Shopify return requests on WhatsApp
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

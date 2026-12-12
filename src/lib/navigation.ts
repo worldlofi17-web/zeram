@@ -29,6 +29,7 @@ export const PRODUCT_NAV_ITEMS: readonly ProductNavItem[] = [
 
 export const PRIMARY_NAV_ITEMS: readonly NavItem[] = [
   { href: "/resources/call-center-qa-scorecard", label: "QA Scorecard" },
+  { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ] as const;

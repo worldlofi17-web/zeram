@@ -488,6 +488,14 @@ export default function InvoicePulsePage() {
           </p>
         </div>
       </section>
+      <section className="border-t border-line">
+        <div className="marketing-container py-8">
+          <p className="marketing-label">Practical guide</p>
+          <Link href="/blog/freight-invoice-rate-audit" className="mt-2 inline-block text-mint underline underline-offset-4">
+            How to audit a freight invoice against agreed rates
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }
