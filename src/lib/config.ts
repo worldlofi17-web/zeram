@@ -3,9 +3,9 @@ export const BRAND_NAME = "ZERAM";
 export const BRAND_TAGLINE =
   "Building intelligent software. Engineering the future.";
 export const BRAND_DESCRIPTION =
-  "ZERAM builds AI software for business operations. AuditPulse AI audits calls for BPO and support teams; InvoicePulse AI audits supplier invoices for finance and operations teams.";
+  "ZERAM builds software for business operations: AuditPulse AI for call quality, InvoicePulse AI for supplier invoice checks, and ReturnPilot AI for Shopify returns on WhatsApp.";
 export const BRAND_SHORT_DESCRIPTION =
-  "AI software that audits the everyday work of business operations, calls and invoices, and shows the evidence.";
+  "Software for call quality reviews, supplier invoice checks, and Shopify returns on WhatsApp.";
 export const PRODUCT_NAME = "AuditPulse AI";
 export const INVOICEPULSE_PRODUCT_NAME = "InvoicePulse AI";
 export const DEFAULT_PUBLIC_CONTACT_EMAIL = "zeram.alerts@gmail.com";

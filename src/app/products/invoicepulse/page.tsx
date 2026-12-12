@@ -495,6 +495,11 @@ export default function InvoicePulsePage() {
           <Link href="/blog/freight-invoice-rate-audit" className="mt-2 inline-block text-mint underline underline-offset-4">
             How to audit a freight invoice against agreed rates
           </Link>
+          <div>
+            <Link href="/blog/freight-invoice-rate-audit#freight-invoice-audit-checklist" className="mt-2 inline-block text-mint underline underline-offset-4">
+              Use the pre-payment freight invoice audit checklist
+            </Link>
+          </div>
         </div>
       </section>
     </div>

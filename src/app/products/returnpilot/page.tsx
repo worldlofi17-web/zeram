@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: RETURN_PILOT_PATH },
   openGraph: { title, description, url: RETURN_PILOT_PATH, siteName: "ZERAM" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 const steps = [
@@ -140,6 +141,11 @@ export default function ReturnPilotPage() {
           <Link href="/blog/shopify-whatsapp-return-request-workflow" className="mt-2 inline-block text-mint underline underline-offset-4">
             How to handle Shopify return requests on WhatsApp
           </Link>
+          <div>
+            <Link href="/blog/shopify-whatsapp-return-request-workflow#whatsapp-return-message-templates" className="mt-2 inline-block text-mint underline underline-offset-4">
+              See sample WhatsApp return messages
+            </Link>
+          </div>
         </div>
       </section>
     </div>

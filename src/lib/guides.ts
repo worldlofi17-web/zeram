@@ -5,7 +5,7 @@ export const guides = [
     productPath: "/products/auditpulse",
     category: "Contact center QA",
     title: "Call Center QA Sampling: How to Choose Calls to Review",
-    description: "Build a call center QA sample that separates routine calls from flagged cases. See a worked sampling plan and a practical reviewer checklist.",
+    description: "Build a call center QA sample that separates routine calls from flagged cases. See a worked sampling plan and a weekly QA sampling worksheet.",
     intro: "A batch full of complaints can uncover serious issues. It cannot tell you how a typical shift went. Keep a routine sample for the baseline and a separate sample for calls you picked because something happened.",
     sections: [
       { heading: "Start with the question your sample needs to answer", paragraphs: [
@@ -21,6 +21,18 @@ export const guides = [
         "For a coaching follow-up, pick a later call with a real opportunity to show the same behavior. If verification was not required on that call, leave the follow-up open. Use the relevant transcript moment to explain what changed and what still needs practice."
       ] }
     ],
+    worksheet: {
+      id: "qa-sampling-worksheet",
+      heading: "Weekly call center QA sampling worksheet",
+      detail: "Copy these columns into your review tracker. Keep Routine and Targeted as separate values so any weekly rollup can count them separately. These are fictional rows from the 24-review example.",
+      columns: ["Queue / shift", "Sample group", "Why selected", "Verification finding", "Review evidence"],
+      rows: [
+        ["Order support / AM", "Routine", "Random draw", "Passed", "00:22 · Agent completed the required check"],
+        ["Billing / PM", "Targeted", "Repeat callback", "Missed", "00:18 · Agent discussed the account before checking identity"],
+        ["Billing / AM", "Routine", "Random draw", "Unscored", "Recording ends before the check could be assessed"],
+      ],
+      takeaway: "At the end of the week, report reviewed and unscored counts for each group separately. Flag the queue or shift you couldn’t cover rather than filling the gap with targeted calls.",
+    },
     related: { label: "Download the call center QA scorecard", href: "/resources/call-center-qa-scorecard" },
   },
   {
@@ -29,7 +41,7 @@ export const guides = [
     productPath: "/products/invoicepulse",
     category: "Accounts payable",
     title: "Freight Invoice Audit: Check Carrier Rates Before Payment",
-    description: "Learn how to match freight invoice lines to rate cards, check approved add-on fees and document a carrier billing discrepancy before payment.",
+    description: "Learn how to match freight invoice lines to rate cards, check add-on fees and document billing discrepancies with a pre-payment checklist.",
     intro: "A transporter’s bill can match the trip number and still use the wrong rate. Check each charge against the agreed rate for that trip before approving payment.",
     sections: [
       { heading: "Match the trip before you compare the amounts", paragraphs: [
@@ -45,6 +57,18 @@ export const guides = [
         "An invoice-to-PO comparison checks what was billed against what was ordered. A three-way match also checks what was received. Use the evidence your workflow requires rather than treating a matching total as proof that the bill is correct."
       ] }
     ],
+    worksheet: {
+      id: "freight-invoice-audit-checklist",
+      heading: "Freight invoice audit checklist before payment",
+      detail: "Use one row per charge, not one row per invoice. This fictional example continues trip T-1048; the add-on evidence rules are illustrative and depend on the carrier agreement.",
+      columns: ["Charge", "Billed", "Supported", "Evidence to check", "Next action"],
+      rows: [
+        ["Base freight", "₹8,500", "₹8,000", "Rate card for lane, service date and vehicle", "Ask for a correction or approved rate change"],
+        ["Waiting fee", "₹300", "₹300", "Agreed waiting rate, gate timestamps and signed approval", "Log the approval separately"],
+        ["Repeated trip line", "₹8,000", "Not verified", "Previous invoice and payment record for the same trip", "Hold the line until you rule out a duplicate"],
+      ],
+      takeaway: "Put the invoice number and trip reference on every exception. Send the carrier the billed line and the agreement it was checked against, rather than only a difference in the total.",
+    },
     related: { label: "See a worked supplier invoice and PO match", href: "/products/invoicepulse#po-matching-example" },
     source: { label: "Honeywell supplier guide to three-way invoice matching", href: "https://www.honeywell.com/content/dam/honeywellbt/en/documents/downloads/hon-corp-supplier-3-way-match-website.pdf" },
   },
@@ -54,7 +78,7 @@ export const guides = [
     productPath: "/products/returnpilot",
     category: "Ecommerce returns",
     title: "How to Handle Shopify Return Requests on WhatsApp",
-    description: "Set up a WhatsApp return request workflow for a Shopify store. Verify the order, collect the right evidence and review eligibility before deciding.",
+    description: "Set up a WhatsApp return request workflow for a Shopify store. Verify the order, collect evidence and use sample WhatsApp return messages.",
     intro: "The job of a WhatsApp returns flow is to collect a clean request, not to promise a refund. Give shoppers a short conversation and give the reviewer enough context to make a decision.",
     sections: [
       { heading: "Ask for the order, item and return reason", paragraphs: [
@@ -70,6 +94,19 @@ export const guides = [
         "Before rolling out, run three dummy cases: eligible with all evidence, missing required evidence, and outside the return window. Check that the reviewer sees a different next step for each and the shopper gets a clear reply instead of being asked for the same information again."
       ] }
     ],
+    worksheet: {
+      id: "whatsapp-return-message-templates",
+      heading: "WhatsApp return message templates for Shopify teams",
+      detail: "Use the message that matches the next step. Replace bracketed placeholders with your own store’s wording and ask for a photo only when your policy requires one.",
+      columns: ["Situation", "Example WhatsApp message", "What the team records"],
+      rows: [
+        ["Request received", "Thanks, we can check this for you. Please share your order number and the item you want to return.", "Request reference and verified order/item"],
+        ["Evidence needed", "Could you send one clear photo of the damage? It will help the team review your request.", "Evidence requested; keep the case pending"],
+        ["Ready for review", "We have the details for return [reference]. Our team will review the request and reply here.", "Ready for review, not approved"],
+        ["Outside the return window", "This request appears to be outside our standard return window. We’ll check the delivery date and confirm the next step here.", "Delivery date and applicable policy; route exceptions to a reviewer"],
+      ],
+      takeaway: "Try the messages on three dummy requests before rollout. The record in the reviewer’s inbox should explain the hold or next action without reopening the whole chat.",
+    },
     related: { label: "See a sample merchant return in ReturnPilot", href: "/products/returnpilot#sample-return" },
     source: { label: "Shopify Help: self-serve returns and cancellations", href: "https://help.shopify.com/en/manual/fulfillment/managing-orders/returns/self-serve-returns" },
   },

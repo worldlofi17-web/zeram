@@ -9,6 +9,7 @@ import {
   Users,
 } from "lucide-react";
 import {
+  BRAND_DESCRIPTION,
   BRAND_NAME,
   BRAND_TAGLINE,
   INVOICEPULSE_PRODUCT_NAME,
@@ -21,8 +22,7 @@ import { FoundersSection } from "@/components/founders-section";
 
 export const metadata: Metadata = {
   title: "About",
-  description:
-    "ZERAM builds practical AI software for business operations. Learn about our engineering focus and our products, AuditPulse AI for call quality auditing and InvoicePulse AI for supplier invoice auditing.",
+  description: BRAND_DESCRIPTION,
   alternates: {
     canonical: "/about",
   },
