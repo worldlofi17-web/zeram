@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { guidePaths } from "@/lib/guides";
 import { getSiteOrigin } from "@/lib/config";
 
 const publicPaths = [
@@ -9,6 +10,8 @@ const publicPaths = [
   "/about",
   "/contact",
   "/privacy",
+  "/blog",
+  ...guidePaths,
   "/resources/call-center-qa-scorecard",
 ];
 

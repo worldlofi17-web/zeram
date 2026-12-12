@@ -9,6 +9,10 @@ from xml.etree import ElementTree
 PATHS = (
     "/", "/products/auditpulse", "/products/invoicepulse", "/products/returnpilot", "/about", "/contact", "/privacy",
     "/resources/call-center-qa-scorecard",
+    "/blog",
+    "/blog/call-center-qa-sampling",
+    "/blog/freight-invoice-rate-audit",
+    "/blog/shopify-whatsapp-return-request-workflow",
 )
 SITEMAP_NAMESPACE = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 
