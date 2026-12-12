@@ -8,14 +8,14 @@ import { ContactForm } from "@/components/contact-form";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact ZERAM to book a demo of AuditPulse AI or InvoicePulse AI, request a free pilot, explore a partnership, or send a general business inquiry.",
+    "Contact ZERAM to book a demo of AuditPulse AI, InvoicePulse AI, or ReturnPilot AI, request a free pilot, explore a partnership, or send a general business inquiry.",
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
     title: "Contact | ZERAM",
     description:
-      "Book a demo for AuditPulse AI or InvoicePulse AI, request a free pilot, or contact the ZERAM team.",
+      "Book a demo for AuditPulse AI, InvoicePulse AI, or ReturnPilot AI, request a free pilot, or contact the ZERAM team.",
     url: "/contact",
   },
 };
@@ -61,9 +61,9 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                     />
                     <span>
                       <strong className="font-medium text-ink">Demo:</strong> A
-                      walkthrough of AuditPulse AI call auditing or InvoicePulse
-                      AI invoice auditing, including how findings are matched to
-                      evidence for reviewer follow-up.
+                      walkthrough of AuditPulse AI call auditing, InvoicePulse
+                      AI invoice auditing, or ReturnPilot AI Shopify returns
+                      on WhatsApp.
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
