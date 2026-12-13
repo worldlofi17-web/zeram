@@ -1,0 +1,18 @@
+.actor { width:100%; display:block; overflow:visible; }
+.head, .arm, .blink, .stress, .tick { transform-box:fill-box; transform-origin:center; }
+.head, .arm { transform-origin:bottom center; }
+@media (prefers-reduced-motion:no-preference) {
+  .actor[data-done=false] .head { animation: worry 2.6s ease-in-out infinite; }
+  .arm { animation: rub 1.3s ease-in-out infinite; }
+  .stress { animation: ache .85s ease-in-out infinite alternate; }
+  .queue { animation: pile 2.6s ease-in-out infinite alternate; }
+  .actor > g:nth-of-type(2) .queue { animation-delay:-1.3s; }
+  .tick { animation: appear .65s backwards; }
+  .blink { animation: blink 3s infinite; }
+}
+@keyframes worry { 45% { transform:rotate(6deg) translateY(3px); } }
+@keyframes rub { 50% { transform:rotate(-5deg); } }
+@keyframes ache { from { opacity:.25; transform:scale(.65); } }
+@keyframes pile { to { transform:translateY(-12px) rotate(7deg); } }
+@keyframes appear { from { transform:scale(0); } 70% { transform:scale(1.2); } }
+@keyframes blink { 0%,90%,98%,100% {transform:scaleY(1)} 94% {transform:scaleY(.1)} }

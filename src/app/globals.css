@@ -599,6 +599,55 @@ article.home-workflow-card a {
 .benefits-track li { gap: 8px; padding: 0 24px; min-height: 46px }
 .benefits-track li + li { border-left: 1px solid #0d382e22 }
 .benefits-track strong { color: #06271f }
+.banner-guide { width: 34px; }
+.brand-mark { position: relative; }
+@media (prefers-reduced-motion: no-preference) {
+  .brand-mark img { animation: mark-settle .8s .18s backwards; }
+  .brand-mark::before {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border-radius: 50%;
+    background: #87ffd8;
+    box-shadow: -8px -8px #87ffd8, 0 -8px #fff, 8px -8px #87ffd8,
+      -4px 4px #87ffd8, 4px -4px #fff, -8px 8px #fff, 0 8px #87ffd8, 8px 8px #fff;
+    animation: mark-gather .8s both;
+  }
+  .benefits-bar[data-paused=false] .banner-guide { animation: mini-wave 3s ease-in-out infinite; }
+  .home-hero-feature .marketing-display span {
+    background-size: 180% 100%;
+    animation: mint-shift 4s ease-in-out alternate 2;
+  }
+  .marketing-button { transition: translate .18s ease-out, background-color .2s, border-color .2s; }
+  .home-workflow-card:hover {
+    background-image: radial-gradient(circle at var(--light, 50% 50%), #8af0ce4d, transparent 68%);
+  }
+  @supports (animation-timeline: view()) {
+    .home-workflow-card, .home-resource, .home-pilot-band {
+      animation: card-assemble linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 38%;
+    }
+    .home-workflow-card:nth-child(2) { animation-range: entry 5% entry 43%; }
+    .home-workflow-card:nth-child(3) { animation-range: entry 10% entry 48%; }
+  }
+}
+@keyframes mark-gather {
+  from { transform: scale(2.6) rotate(-50deg); opacity: 0; }
+  45% { opacity: 1; }
+  to { transform: scale(.7); opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page-entry { animation: page-enter .3s ease-out; }
+}
+@keyframes page-enter { from { opacity: .65; translate: 0 5px; } }
+@keyframes mark-settle { from { opacity: 0; transform: translateY(8px) scale(.65); } }
+@keyframes mini-wave { 15% { transform: rotate(-12deg) translateY(-3px); } 30% { transform: rotate(8deg); } 50% { transform: none; } }
+@keyframes mint-shift { to { background-position: 100% 50%; } }
+@keyframes card-assemble {
+  from { opacity: .25; transform: perspective(900px) translateY(24px) rotateX(10deg); }
+  to { opacity: 1; transform: none; }
+}
 .benefits-bar button {
   display: grid;
   place-items: center;

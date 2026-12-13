@@ -1,0 +1,48 @@
+main {
+  --audio-bot: url("/brand/buddy-audio.svg");
+  --ledger-bot: url("/brand/buddy-ledger.svg");
+  --parcel-bot: url("/brand/buddy-parcel.svg");
+  --kitty-bot: url("/brand/buddy-kitty.svg");
+  --sprout-bot: url("/brand/buddy-sprout.svg");
+}
+main section:nth-of-type(5n + 2) { --buddy: var(--ledger-bot); }
+main section:nth-of-type(5n + 3) { --buddy: var(--audio-bot); }
+main section:nth-of-type(5n + 4) { --buddy: var(--kitty-bot); }
+main section:nth-of-type(5n) { --buddy: var(--sprout-bot); }
+main section:nth-of-type(5n + 6), main #sample-audit + div { --buddy: var(--parcel-bot); }
+main .home-hero:has([data-scene="auditpulse"]) { --buddy: var(--audio-bot); }
+main .home-hero:has([data-scene="invoicepulse"]) { --buddy: var(--ledger-bot); }
+main .home-hero:has([data-scene="returnpilot"]) { --buddy: var(--parcel-bot); }
+main h1:not(.sr-only)::after, main h2:not(.sr-only)::after {
+  content: "";
+  display: inline-block;
+  width: clamp(1.65rem, .95em, 2.8rem);
+  aspect-ratio: 72 / 64;
+  margin-left: .28em;
+  vertical-align: middle;
+  background: var(--buddy, url("/brand/zeram-buddy.svg")) center / contain no-repeat;
+}
+main :is(.tour,[aria-label="Product examples"]) h2::after { display:none }
+main .home-hero:has(.tour) h1::after { display:none }
+main .home-hero:has(.tour) .marketing-label::after {
+  content:"";
+  width:28px;
+  height:26px;
+    background:var(--buddy, url("/brand/zeram-buddy.svg")) center / contain no-repeat;
+}
+@media (prefers-reduced-motion:no-preference) {
+  main h1::after, main h2::after, main .home-hero:has(.tour) .marketing-label::after {
+    transform-origin: 50% 85%;
+    animation: buddy-dance 4.8s ease-in-out infinite;
+  }
+  main h2::after { animation-delay: .65s; }
+  main section:nth-of-type(even) h2::after { animation-delay: 1.35s; }
+}
+@keyframes buddy-dance {
+  0%, 36%, 100% { transform: none; }
+  4%, 14%, 24% { transform: scale(1.08, .87); }
+  9% { transform: translate(-5%, -23%) rotate(-17deg); }
+  19% { transform: translate(5%, -23%) rotate(17deg); }
+  28% { transform: translateY(-14%) rotate(-9deg); }
+  32% { transform: rotate(6deg); }
+}

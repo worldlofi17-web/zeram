@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { ArrowUpRight, AudioLines, FileText, MessagesSquare, Pause, Play, ScanLine } from "lucide-react";
 import styles from "./product-stage.module.css";
+import { Reviewer } from "./reviewer";
 
 const scenes = [
   { label: "Calls", icon: AudioLines, title: "Reviewing a support call", result: "Flagged for review", reason: "No refund timeline given" },
@@ -11,19 +12,43 @@ const scenes = [
   { label: "Returns", icon: MessagesSquare, title: "Shopify return via WhatsApp", result: "Ready for review", reason: "Order verified · Photo received" },
 ];
 
-function Guide({ index }: { index: number }) {
-  const color = ["#61f6cb", "#c2a5ff", "#ffbb67"][index];
+export function Guide({ index, interactive = false }: { index: number; interactive?: boolean }) {
+  const id = useId();
+  const ref = useRef<SVGSVGElement>(null);
+  useEffect(() => {
+    const guide = ref.current;
+    if (!interactive || !guide) return;
+    let frame = 0;
+    function look(event: PointerEvent) {
+      if (event.pointerType !== "mouse") return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const box = guide!.getBoundingClientRect();
+        const x = event.clientX - box.left - box.width / 2;
+        const y = event.clientY - box.top - box.height / 2;
+        const distance = Math.max(90, Math.hypot(x, y));
+        guide!.style.setProperty("--look", `${x * 4 / distance}px ${y * 3 / distance}px`);
+      });
+    }
+    window.addEventListener("pointermove", look);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("pointermove", look);
+      guide.style.removeProperty("--look");
+    };
+  }, [interactive]);
+  const color = ["#80e7ff", "#dfbcff", "#ffbb67"][index];
   return (
-    <svg className={styles.guide} viewBox="0 0 100 100" aria-hidden="true">
+    <svg ref={ref} className={styles.guide} viewBox="0 0 100 100" aria-hidden="true">
       <defs>
-        <linearGradient id="guide-shell" x2=".45" y2="1">
+        <linearGradient id={id} x2=".45" y2="1">
           <stop stopColor="white" />
           <stop offset=".55" stopColor={color} />
           <stop offset="1" stopColor={color} stopOpacity=".6" />
         </linearGradient>
       </defs>
       <ellipse cx="49" cy="93" rx="26" ry="4" fill="#031713" opacity=".6" />
-      <g className={styles.bot} fill="url(#guide-shell)">
+      <g className={styles.bot} fill={`url(#${id})`}>
         <rect x="30" y="57" width="36" height="31" rx="14" />
         <path d="M42 70h12l-12 9h12" stroke="#15332e" strokeWidth="3" fill="none" />
         <rect x="15" y="63" width="11" height="18" rx="6" transform="rotate(22 20 72)" />
@@ -37,7 +62,7 @@ function Guide({ index }: { index: number }) {
           <rect x="32" y="32" width="6" height="12" rx="3" />
           <rect x="54" y="32" width="6" height="12" rx="3" />
         </g>
-        <path d="M42 46q4 5 8 0" stroke={color} strokeWidth="2" fill="none" />
+        <path d={["M42 46q4 5 8 0","M43 47h6","M41 45q5 9 10 0Z"][index]} stroke={color} strokeWidth="2" fill="none" />
         {index === 0 ? (
           <g stroke={color} strokeWidth="4">
             <path d="M12 39C12 -3 80 -3 80 39M12 44q0 16 22 12" fill="none" />
@@ -60,7 +85,10 @@ function Evidence({ index }: { index: number }) {
     <>
       <div className={styles.wave} aria-hidden="true">
         {Array.from({ length: 54 }, (_, i) => (
-          <i key={i} style={{ height: 8 + 44 * Math.abs(Math.sin(i * 1.8) * Math.cos(i * .21)), animationDelay: i * -.08 + "s" }} />
+          <i key={i} style={{
+            height: Math.round(8 + 44 * Math.abs(Math.sin(i * 1.8) * Math.cos(i * .21))),
+            animationDelay: `${-80 * i}ms`,
+          }} />
         ))}
       </div>
       <div className={styles.line}><small>02:09</small> “When will I get my refund?”</div>
@@ -73,7 +101,7 @@ function Evidence({ index }: { index: number }) {
         <div key={name}>
           <FileText size={20} />
           {name}
-          <strong>{i ? "₹13,000" : "₹12,500"}</strong>
+          <strong>{i ? "₹12,500" : "₹12,000"}</strong>
         </div>
       ))}
     </div>
@@ -121,7 +149,7 @@ export function ProductStage({ products }: { products: { name: string; href: str
       <div className={styles.scene} key={index}>
         <div className={styles.sheet}>
           <div className={styles.intro}>
-            <Guide index={index} />
+            <Guide index={index} interactive={playing} />
             <div>
               <div className={styles.header}>
                 <Link href={products[index].href} onFocus={() => setPlaying(false)}>
@@ -132,7 +160,10 @@ export function ProductStage({ products }: { products: { name: string; href: str
               <h2>{scene.title}</h2>
             </div>
           </div>
-          <div className={styles.evidence}><Evidence index={index} /></div>
+          <div className={styles.evidence}>
+            {index < 2 && <div className={styles.story}><Reviewer finance={index === 1} /></div>}
+            <Evidence index={index} />
+          </div>
         </div>
         <div className={styles.finding}>
           <ScanLine size={24} aria-hidden />

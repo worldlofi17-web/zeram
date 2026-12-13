@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Guide } from "./product-stage";
 import { AudioLines, BadgeIndianRupee, MessagesSquare, Pause, Play, Timer } from "lucide-react";
 
 const benefits = [
@@ -19,9 +20,10 @@ export function BenefitsBanner() {
         <div className="benefits-track">
           {[0, 1].map(copy => (
             <ul key={copy} aria-hidden={copy === 1}>
-              {benefits.map(([Icon, title, detail]) => (
+              {benefits.map(([Icon, title, detail], i) => (
                 <li key={title}>
-                  <Icon aria-hidden size={18} />
+                  <span className="banner-guide"><Guide index={[1, 0, 2, 0][i]} /></span>
+                  <Icon aria-hidden size={16} />
                   <strong>{title}</strong>
                   <span aria-hidden>·</span>
                   {detail}

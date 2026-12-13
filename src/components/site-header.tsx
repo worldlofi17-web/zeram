@@ -22,6 +22,7 @@ export function SiteHeader({
           aria-label="ZERAM home"
           className="inline-flex shrink-0 items-center gap-2.5 text-base font-semibold tracking-[0.22em] text-ink transition-colors hover:text-mint"
         >
+          <span className="brand-mark" aria-hidden="true">
           <Image
             src="/brand/zeram-logo.png"
             alt=""
@@ -30,6 +31,7 @@ export function SiteHeader({
             priority
             className="h-8 w-8 rounded-md border border-line bg-page object-contain"
           />
+          </span>
           <span>{BRAND_NAME}</span>
         </Link>
 
