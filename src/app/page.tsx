@@ -1,4 +1,5 @@
 import { BenefitsBanner } from "@/components/benefits-banner";
+import { ProductStage } from "@/components/product-stage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -140,12 +141,12 @@ export default function HomePage() {
 
       <BenefitsBanner />
       <section className="home-hero home-hero-feature border-b border-line">
-        <div className="marketing-container grid items-center gap-10 py-16 sm:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-24">
+        <div className="marketing-container homepage-hero-grid grid items-center py-20">
           <div className="min-w-0">
             <p className="marketing-label text-mint">ZERAM · AI for business operations</p>
-            <h1 className="marketing-display mt-5 max-w-[14ch]">
+            <h1 className="marketing-display mt-5">
               AI software that finds what{" "}
-              <span className="text-mint">operations teams miss.</span>
+              <span className="text-mint">operations teams&nbsp;miss.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-secondary">
               ZERAM helps teams audit calls, check supplier invoices and
@@ -161,51 +162,9 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="home-preview min-w-0">
-            <div className="rounded-2xl border border-white/10 bg-[#0a1411]/85 p-4 sm:p-5">
-              <div className="flex items-center justify-between gap-3">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-mint">
-                  Explore the products
-                </p>
-                <span className="font-mono text-[11px] text-ink-muted">{PRODUCT_CARDS.length} interactive tours</span>
-              </div>
-              <ul className="mt-4 space-y-3">
-                {PRODUCT_CARDS.map(({ name, href, audience, description, icon: Icon }) => (
-                  <li key={href}>
-                    <Link
-                      href={href}
-                      className="suite-link group flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-mint/40 hover:bg-white/[0.06]"
-                    >
-                      <span className="home-icon shrink-0">
-                        <Icon className="size-5" aria-hidden="true" />
-                      </span>
-                      <span className="min-w-0">
-                        <span className="flex items-center gap-1.5 text-sm font-semibold text-ink">
-                          {name}
-                          <ArrowRight
-                            className="size-4 text-mint transition-transform group-hover:translate-x-1"
-                            aria-hidden="true"
-                          />
-                        </span>
-                        <span className="mt-0.5 block text-xs font-medium text-mint">
-                          {audience}
-                        </span>
-                        <span className="mt-1 block text-xs leading-relaxed text-ink-secondary">
-                          {description}
-                        </span>
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-4 text-xs leading-relaxed text-ink-muted">
-                Your team reviews the evidence and makes the final decision.
-              </p>
-            </div>
-          </div>
+          <ProductStage products={PRODUCT_CARDS.map(({ name, href }) => ({ name, href }))} />
         </div>
       </section>
-
       <section className="home-light">
         <div className="marketing-container py-16 sm:py-24">
           <div className="max-w-2xl">
@@ -216,6 +175,7 @@ export default function HomePage() {
             <p className="mt-4 text-base leading-relaxed text-[#435b50]">
               Check a transcript, compare an invoice with a purchase order
               or review a return request against your store policy.
+              {" "}Your team reviews the evidence and makes the final decision.
             </p>
           </div>
 

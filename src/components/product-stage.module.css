@@ -1,0 +1,144 @@
+.stage {
+  --mint: #9dffdc;
+  --line: #c0ffe225;
+  perspective: 1100px;
+  font-size: .875rem;
+  color: #edfef7;
+}
+
+.controls, .header, .header a, .controls button, .finding, .line, .wave {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+.controls {
+  gap: .25rem;
+  margin-bottom: 1.25rem;
+  padding: .3rem;
+  background: #061915;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+
+.controls button {
+  flex: 1;
+  cursor: pointer;
+  justify-content: center;
+  min-height: 42px;
+  border-radius: .7rem;
+  font-weight: 600;
+  color: #c7ddd6;
+}
+
+.controls button:last-child { flex: 0 0 42px; }
+.controls button:hover { background: #ffffff10; }
+.controls button[aria-pressed=true] { background: var(--mint); color: #092821; }
+
+.scene {
+  position: relative;
+  padding-bottom: 2rem;
+}
+
+.sheet {
+  background: linear-gradient(145deg, #183e36, #0c211f 85%);
+  padding: clamp(1rem, 2vw, 1.65rem);
+  padding-bottom: 4rem;
+  border: 1px solid #c2ffe345;
+  border-radius: 1.4rem;
+  box-shadow: 0 5px #16362f, 0 6px #447467, 0 26px 48px #0004;
+}
+
+.header { justify-content: space-between; }
+.header a { color: var(--mint); font-weight: 600; }
+.header a:hover { text-decoration: underline; }
+.stage small { font: .72rem ui-monospace, monospace; color: #abcac2; }
+.stage h2 { margin-top: .35rem; font-size: clamp(1.05rem, 1.7vw, 1.38rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.2; }
+.intro { display: grid; grid-template-columns: 20% 1fr; align-items: center; gap: .75rem; margin-bottom: .65rem; }
+.guide { width: 100%; overflow: visible; }
+.bot, .hand, .eyes { transform-box: fill-box; transform-origin: center; }
+.hand { transform-origin: bottom left; }
+@media (max-width: 420px) {
+  .header small { display: none; }
+  .intro { min-height: 72px; grid-template-columns: 24% 1fr; }
+}
+.evidence { min-height: 154px; display: grid; align-content: center; gap: .65rem; }
+.wave { height: 60px; gap: 1%; justify-content: center; }
+.wave i { width: .85%; background: var(--mint); border-radius: 4px; }
+.line { border-top: 1px solid var(--line); padding-top: .55rem; }
+
+.docs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+}
+
+.docs > div {
+  display: grid;
+  gap: .6rem;
+  padding: 1rem;
+  border-radius: .75rem;
+  color: #17342c;
+  background: #e6f4ee;
+  box-shadow: 0 4px #94b6a8;
+}
+.docs strong { font-size: 1.25rem; }
+.docs div:last-child strong { color: #9a400b; }
+.chat { display: grid; gap: .65rem; justify-items: start; }
+.chat span { padding: .55rem .85rem; border-radius: .7rem .7rem .7rem .1rem; background: #34554d; }
+.chat span:nth-child(2) { justify-self: end; background: #185d49; border-radius: .7rem .7rem .1rem .7rem; }
+
+.finding {
+  position: absolute;
+  inset: auto 6% 0;
+  border-radius: 1rem;
+  background: linear-gradient(100deg, #adffdf, #ddfff3);
+  color: #0b372c;
+  box-shadow: 0 4px #6db69c, 0 18px 38px #0005;
+  padding: .95rem 1.2rem;
+  gap: 1rem;
+}
+.finding strong { font-size: 1rem; }
+
+@media (max-width: 520px) {
+  .stage { font-size: .8rem; }
+  .controls button:not(:last-child) svg { display: none; }
+  .stage small { font-size: .65rem; }
+  .docs > div { padding: .7rem; }
+  .finding { padding: .75rem; gap: .65rem; }
+  .finding strong { font-size: .9rem; }
+  .line { align-items: baseline; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene { animation: unfold .8s ease-out; perspective: 900px; }
+  .stage[data-playing=true] .wave i { animation: voice .85s ease-in-out infinite alternate; }
+  .stage[data-playing=true] .guide { animation: arrive .55s .15s backwards; }
+  .stage[data-playing=true] .bot { animation: hoverBot 2.4s ease-in-out infinite; }
+  .stage[data-playing=true] .eyes { animation: blink 3s infinite; }
+  .stage[data-playing=true] .hand { animation: waveHand .45s .65s 3; }
+  .stage[data-playing=true] .finding { animation: reveal .65s 3.45s backwards; }
+  .stage[data-playing=true] :is(.chat, .docs, .evidence) > :not(.chat, .docs) {
+    animation: arrive .5s 1s backwards;
+  }
+  .stage[data-playing=true] :is(.chat, .docs, .evidence) > :nth-child(2) { animation-delay: 1.8s; }
+  .stage[data-playing=true] :is(.chat, .evidence) > :nth-child(3) { animation-delay: 2.6s; }
+}
+
+@keyframes unfold {
+  from { transform: translateZ(-100px) rotateY(-26deg) rotateX(12deg); opacity: .35; }
+  to { transform: translateZ(0) rotateY(0) rotateX(0); }
+}
+@keyframes reveal {
+  from { transform: translateZ(-40px) translateY(-24px) rotateX(55deg); opacity: 0; }
+  75% { transform: translateZ(36px); opacity: 1; }
+  to { transform: translateZ(0); opacity: 1; }
+}
+@keyframes arrive {
+  from { transform: translateY(14px) scale(.72); opacity: 0; }
+  70% { transform: translateY(-2px) scale(1.035); opacity: 1; }
+}
+@keyframes hoverBot { 50% { transform: translateY(-5px) rotate(-4deg); } }
+@keyframes blink { 0%, 88%, 96%, 100% { transform: scaleY(1); } 92% { transform: scaleY(.08); } }
+@keyframes waveHand { 50% { transform: rotate(-22deg); } }
+@keyframes voice { to { transform: scaleY(.25); } }

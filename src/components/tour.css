@@ -1,6 +1,41 @@
 .home-hero:has(.tour) { overflow:clip; --tint:var(--accent-mint) }
 .home-hero:has(.tour) .marketing-container { padding-block: clamp(36px,5vw,80px) }
 .home-hero .home-preview:has(.tour) { padding:0; border:none; background:none; box-shadow:none }
+.home-hero .marketing-container.return-hero {
+  max-width: none;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(20px, 4vw, 48px);
+}
+@media (min-width: 760px) and (max-width: 1023px) {
+  .return-hero .return-copy h1 { font-size: 4.4vw }
+  .return-copy .text-lg { font-size: 1rem }
+  .return-hero .tour .readout { top: 0 }
+  .return-hero .tour .detail { inset: auto 0 0 auto }
+}
+@media (max-width: 759px) {
+  .home-hero .marketing-container.return-hero {
+    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+    gap: 0;
+  }
+  .return-copy, .return-hero .home-preview, .return-hero .tour { display: contents }
+  .return-copy > *, .return-hero .tour > * { grid-column: 1 / -1 }
+  .return-hero .return-copy h1.marketing-display {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: clamp(1.3rem, 6.4vw, 2.65rem);
+    line-height: 1.1;
+  }
+  .return-hero .tour-visual {
+    grid-column: 2;
+    grid-row: 2;
+    container-type: inline-size;
+    margin-top: 1rem;
+  }
+  .return-hero .studio { margin: 0; transform: scale(1.32) }
+  .return-hero .studio .readout { display: none }
+  .return-copy .text-lg { font-size: 1rem }
+  .return-hero .tour > :first-child { margin-top: 1.5rem }
+}
 .tour { container-type:inline-size; color:white; max-width:650px; margin:auto }
 .tour button {
   display:grid; place-items:center; min-width:44px; height:44px;

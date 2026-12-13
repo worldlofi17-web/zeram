@@ -61,8 +61,8 @@ export default function ReturnPilotPage() {
   return (
     <div className="product-scope">
       <section className="ap-dark home-hero home-hero-feature text-[var(--ap-hero-text)]">
-        <div className="marketing-container grid items-center gap-10 py-16 sm:py-24 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+        <div className="marketing-container return-hero grid items-center py-16 sm:py-24">
+          <div className="return-copy">
             <p className="marketing-label text-[var(--ap-mint)]">ZERAM · ReturnPilot AI</p>
             <h1 className="marketing-display mt-4">Manage Shopify returns on WhatsApp.</h1>
             <p className="mt-5 text-lg leading-relaxed text-[var(--ap-hero-secondary)]">
@@ -74,7 +74,7 @@ export default function ReturnPilotPage() {
               <a href="#sample-return" className="marketing-button marketing-secondary">See a sample return</a>
             </div>
           </div>
-          <div className="home-preview min-w-0 lg:col-span-7">
+          <div className="home-preview min-w-0">
             <ProductTour product="returnpilot" />
           </div>
         </div>

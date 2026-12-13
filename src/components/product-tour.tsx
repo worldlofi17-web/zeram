@@ -97,13 +97,15 @@ export function ProductTour({ product }: { product: Product }) {
           {paused ? <Play size={16}/> : <Pause size={16}/>}
         </button>
       </div>
-      <div className="studio" aria-hidden>
-        <div className="rig">
-          <div className="orbit"/><div className="orbit outer"/>
-          <Model product={product} index={index}/>
+      <div className="tour-visual" aria-hidden>
+        <div className="studio">
+          <div className="rig">
+            <div className="orbit"/><div className="orbit outer"/>
+            <Model product={product} index={index}/>
+          </div>
+          <div className="readout"><Icon size="3.6cqw"/>{title}</div>
+          <div className="readout detail"><span>{a} · {b}</span><strong>{c} · {d}</strong></div>
         </div>
-        <div className="readout"><Icon size="3.6cqw"/>{title}</div>
-        <div className="readout detail"><span>{a} · {b}</span><strong>{c} · {d}</strong></div>
       </div>
       <div className="flex gap-2">
         {steps.map(([, label], i) => (

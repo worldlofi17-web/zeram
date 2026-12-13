@@ -361,18 +361,74 @@ details[open] summary .faq-chevron {
 }
 
 .home-hero-feature {
-  background-color: #081510;
-  background-image: var(--brand-glow);
+  background: radial-gradient(ellipse at 75% 48%, #114539, transparent 46%), #061311;
+  overflow: clip;
+}
+
+.home-hero-feature .marketing-display span {
+  background: linear-gradient(110deg, #afffd2, #57ecc7 60%, #a9dfff);
+  background-clip: text;
+  color: transparent;
+}
+
+.home-hero-feature .marketing-label,
+.home-light .marketing-label {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  font: 600 .72rem/1.5 ui-monospace, monospace;
+}
+
+.home-hero-feature .marketing-label::before,
+.home-light .marketing-label::before {
+  content: "";
+  width: 1.6rem;
+  height: 2px;
+  background: currentColor;
+}
+
+.homepage-hero-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
 }
 
 .home-hero-feature .marketing-display {
-  font-size: clamp(2.65rem, 5.25vw, 4.8rem);
+  max-width: 16ch;
+  line-height: 1.04;
+  font-size: clamp(2.45rem, 4.5vw, 4rem);
+  text-wrap: pretty;
 }
 
-.home-hero-feature .home-preview {
-  border-color: #ffffff26;
-  background: #d4f7e30d;
-  box-shadow: 0 28px 80px -26px #020b07c9;
+.home-hero-feature .marketing-button,
+.home-pilot-band .marketing-primary {
+  border-radius: .8rem;
+  box-shadow: none;
+}
+
+@media (max-width: 1023px) {
+  .homepage-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 36rem;
+    padding-block: 3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-hero-feature .marketing-button { padding-inline: .75rem; font-size: .8125rem; }
+  .home-hero-feature .text-lg { font-size: 1rem; }
+}
+
+@media (max-width: 360px) {
+  .home-hero-feature .marketing-button { flex: 1 0 100%; }
+}
+
+article.home-workflow-card {
+  box-shadow: 0 12px 32px -22px #11352d44;
+}
+
+article.home-workflow-card a {
+  border-top: 1px solid #173b2e22;
+  padding-top: 1rem;
 }
 
 .audit-console {

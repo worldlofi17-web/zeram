@@ -23,7 +23,7 @@ export function BenefitsBanner() {
                 <li key={title}>
                   <Icon aria-hidden size={18} />
                   <strong>{title}</strong>
-                  <span aria-hidden>?</span>
+                  <span aria-hidden>·</span>
                   {detail}
                 </li>
               ))}
