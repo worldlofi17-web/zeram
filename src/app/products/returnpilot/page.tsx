@@ -146,6 +146,11 @@ export default function ReturnPilotPage() {
               See sample WhatsApp return messages
             </Link>
           </div>
+          <div>
+            <Link href="/blog/shopify-self-serve-vs-whatsapp-returns" className="mt-2 inline-block text-mint underline underline-offset-4">
+              Compare Shopify self-serve returns with WhatsApp intake
+            </Link>
+          </div>
         </div>
       </section>
     </div>

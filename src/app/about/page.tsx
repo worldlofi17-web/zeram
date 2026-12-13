@@ -4,12 +4,12 @@ import {
   ArrowRight,
   ExternalLink,
   Layers,
+  MessageSquare,
   Receipt,
   Shield,
   Users,
 } from "lucide-react";
 import {
-  BRAND_DESCRIPTION,
   BRAND_NAME,
   BRAND_TAGLINE,
   INVOICEPULSE_PRODUCT_NAME,
@@ -20,16 +20,17 @@ import { buildOrganizationJsonLd } from "@/lib/structured-data";
 import { JsonLd } from "@/components/json-ld";
 import { FoundersSection } from "@/components/founders-section";
 
+const aboutDescription = "Meet the ZERAM team and see how we build operations software around existing playbooks, source evidence, and decisions made by human reviewers.";
+
 export const metadata: Metadata = {
   title: "About",
-  description: BRAND_DESCRIPTION,
+  description: aboutDescription,
   alternates: {
     canonical: "/about",
   },
   openGraph: {
     title: "About | ZERAM",
-    description:
-      "Building intelligent software. Engineering the future. Practical AI software structured around business operations workflows.",
+    description: aboutDescription,
     url: "/about",
   },
 };
@@ -134,7 +135,7 @@ export default function AboutPage() {
               Products
             </p>
             <h2 className="marketing-heading mt-3">
-              Two products, one operating principle.
+              Three products, one operating principle.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-ink-secondary">
               Each product checks work against the rules your team already runs
@@ -143,7 +144,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
             <article className="home-workflow-card flex flex-col">
               <div className="flex items-center justify-between gap-4">
                 <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-mint">
@@ -224,6 +225,34 @@ export default function AboutPage() {
                 ) : null}
               </div>
             </article>
+
+            <article className="home-workflow-card flex flex-col">
+              <div className="flex items-center justify-between gap-4">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-mint">
+                  Shopify returns
+                </p>
+                <span className="home-icon">
+                  <MessageSquare className="h-5 w-5" aria-hidden="true" />
+                </span>
+              </div>
+              <h3 className="mt-5 text-xl font-semibold tracking-tight text-ink">
+                ReturnPilot AI
+              </h3>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-secondary">
+                Built for Shopify merchants and customer support teams that receive
+                returns on WhatsApp. Collect the order, exact item and any required
+                evidence so your team can review the request and decide what happens next.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <Link href="/products/returnpilot" className="marketing-button marketing-primary">
+                  <span>Explore Shopify returns on WhatsApp</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link href="/contact?interest=returnpilot-demo" className="marketing-button marketing-secondary">
+                  Book a ReturnPilot demo
+                </Link>
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -240,8 +269,8 @@ export default function AboutPage() {
                 Interested in a walkthrough or partnership?
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-                Tell us which product you&rsquo;re evaluating—AuditPulse AI or
-                InvoicePulse AI—and share a brief note about your operational
+                Tell us which product you&rsquo;re evaluating: AuditPulse AI,
+                InvoicePulse AI or ReturnPilot AI. Share a brief note about your
                 workflow. Our team will follow up by email.
               </p>
             </div>

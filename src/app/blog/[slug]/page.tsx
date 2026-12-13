@@ -54,10 +54,16 @@ export default async function GuidePage({ params }: Props) {
       </div>
       <div className="home-light">
         <div className="marketing-container max-w-3xl py-12 sm:py-16">
-          {guide.sections.map(({ heading, paragraphs }) => (
-            <section className="mt-10 space-y-3 first:mt-0" key={heading}>
-              <h2 className="text-2xl font-semibold">{heading}</h2>
-              {paragraphs.map((paragraph) => <p className="leading-relaxed text-ink-secondary" key={paragraph}>{paragraph}</p>)}
+          {guide.sections.map((section) => (
+            <section className="mt-10 space-y-3 first:mt-0" key={section.heading}>
+              <h2 className="text-2xl font-semibold">{section.heading}</h2>
+              {section.paragraphs.map((paragraph: string) => <p className="leading-relaxed text-ink-secondary" key={paragraph}>{paragraph}</p>)}
+              {"subsections" in section && section.subsections.map(({ heading, paragraph }) => (
+                <div className="space-y-2" key={heading}>
+                  <h3 className="text-lg font-semibold">{heading}</h3>
+                  <p className="leading-relaxed text-ink-secondary">{paragraph}</p>
+                </div>
+              ))}
             </section>
           ))}
           <section id={guide.worksheet.id} className="mt-10 scroll-mt-24 space-y-4">
@@ -94,6 +100,9 @@ export default async function GuidePage({ params }: Props) {
           <aside className="mt-10 flex flex-wrap gap-5 border-t border-line pt-6">
             <Link className="text-mint underline underline-offset-4" href={guide.productPath}>Explore {guide.product}</Link>
             <Link className="text-mint underline underline-offset-4" href={guide.related.href}>{guide.related.label}</Link>
+            {"moreLinks" in guide && guide.moreLinks.map(({ label, href }) => (
+              <Link className="text-mint underline underline-offset-4" href={href} key={href}>{label}</Link>
+            ))}
           </aside>
           {"source" in guide && <p className="mt-6 text-sm text-ink-secondary">
             Reference: <a className="underline underline-offset-4" href={guide.source.href}>{guide.source.label}</a>

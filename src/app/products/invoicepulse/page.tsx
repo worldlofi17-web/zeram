@@ -138,7 +138,7 @@ export default function InvoicePulsePage() {
                 ZERAM · InvoicePulse AI
               </p>
               <h1 className="marketing-display mt-4">
-                Find the invoices that cost you money.
+                Catch supplier invoice mismatches before payment.
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--ap-hero-secondary)] sm:text-lg">
                 InvoicePulse AI checks supplier invoices against purchase orders
@@ -404,6 +404,22 @@ export default function InvoicePulsePage() {
               price. Check GST on the corrected invoice separately; this example compares
               pre-tax amounts and does not assume a GST rate.
             </p>
+            <div id="po-vs-receipt-check" className="scroll-mt-24 space-y-3 border-t border-line pt-4">
+              <h3 className="text-xl font-semibold">Invoice-to-PO matching vs. a three-way match</h3>
+              <p className="text-[var(--ap-light-secondary)]">
+                A two-way check compares the invoice with the PO. A three-way check adds the
+                goods receipt to confirm what arrived. If the receipt confirms 24 of 30 cartons,
+                billing 24 can be valid; if it confirms only 20, ask the supplier to support or
+                correct the four extra cartons before clearing that line.
+              </p>
+              <p className="text-[var(--ap-light-secondary)]">
+                InvoicePulse compares billed lines with the PO or agreed rate. If your approval
+                process also requires a receiving check, use your receiving or ERP record before payment.
+              </p>
+              <Link href="/blog/freight-invoice-rate-audit#freight-invoice-audit-checklist" className="inline-block underline underline-offset-4">
+                Apply a similar check to freight bills
+              </Link>
+            </div>
           </div>
         </div>
       </section>

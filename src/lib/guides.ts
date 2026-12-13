@@ -108,6 +108,88 @@ export const guides = [
       takeaway: "Try the messages on three dummy requests before rollout. The record in the reviewer’s inbox should explain the hold or next action without reopening the whole chat.",
     },
     related: { label: "See a sample merchant return in ReturnPilot", href: "/products/returnpilot#sample-return" },
+    moreLinks: [{ label: "Compare Shopify self-serve with WhatsApp intake", href: "/blog/shopify-self-serve-vs-whatsapp-returns" }],
+    source: { label: "Shopify Help: self-serve returns and cancellations", href: "https://help.shopify.com/en/manual/fulfillment/managing-orders/returns/self-serve-returns" },
+  },
+  {
+    slug: "shopify-self-serve-vs-whatsapp-returns",
+    product: "ReturnPilot AI",
+    productPath: "/products/returnpilot",
+    category: "Ecommerce returns",
+    title: "Shopify Self-Serve Returns vs. WhatsApp Returns",
+    description: "Choose where Shopify shoppers should request returns. Compare native self-serve and WhatsApp intake, review a worked case, and use a one-week pilot checklist.",
+    intro: "If most customers already use their Shopify order page, keep that route simple. If returns first arrive in WhatsApp, give support a way to collect the missing details there. Decide where each request is reviewed and recorded before offering both routes.",
+    sections: [
+      {
+        heading: "What each route handles",
+        paragraphs: [
+          "Start by separating intake from the decision. Intake gets you the right order, item, reason and supporting information. The decision is a reviewer checking the store policy and deciding what to do next. A customer starting in WhatsApp does not mean a refund should be approved in chat."
+        ],
+        subsections: [
+          {
+            heading: "Shopify self-serve: start from the order",
+            paragraph: "Shopify offers a native way for customers to request a return from the order status page when self-serve returns are enabled. Shopify applies the store’s configured return rules to what customers can request, notifies the merchant, and lets the team review the request in admin. This is a good default when customers can find their orders and most requests follow the same policy."
+          },
+          {
+            heading: "WhatsApp intake: start from the customer’s message",
+            paragraph: "A shopper may send a damage photo, ask whether an item qualifies, or simply say they want to return something. Verify the order before showing its details, then collect the exact item and ask only for evidence your policy needs. Give the reviewer those details together. Keep the final decision with the merchant and record it where the team handles returns."
+          }
+        ],
+      },
+      {
+        heading: "Choose one default route and make exceptions explicit",
+        paragraphs: [],
+        subsections: [
+          {
+            heading: "Portal-first",
+            paragraph: "Make the order page the default if most requests are routine and customers can access it without support. In WhatsApp, direct customers to the existing request route rather than creating a second case. Keep an assisted path for a customer who cannot access the order page."
+          },
+          {
+            heading: "WhatsApp-first for an existing support workflow",
+            paragraph: "If many eligible cases already start in chat, collect details there instead of making the customer repeat the same information on a form. Start with one reason, such as damaged items, before adding sizing and other cases. This makes it easier to tell whether the change reduced repeat questions rather than just moving them to another tool."
+          },
+          {
+            heading: "Hybrid",
+            paragraph: "Let the order page handle standard requests and have support assist with cases that need context. Before opening a WhatsApp case, check whether one already exists for that order line. Assign a reviewer and keep one case reference across handoffs. For an order with multiple items, do not mistake a second legitimate return for a duplicate."
+          }
+        ],
+      },
+      {
+        heading: "Worked example: one damaged item, two ways in",
+        paragraphs: [
+          "A shopper reports a split seam on a blue shirt six days after delivery. The fictional store allows eligible damaged items within 14 days and asks for one image of the defect. The order contains two shirts, so the reviewer needs to know which item is affected.",
+          "If the shopper submits through Shopify, the merchant starts with the selected order item and the request in admin. If the required photo is missing, support asks for just that evidence. If the shopper starts in WhatsApp, support verifies the order, confirms the blue shirt, collects the image and checks whether the same line already has a request.",
+          "Both routes should reach the same reviewer with the delivery date, item, reason, evidence and case reference. Acknowledge that it is ready for review; do not promise the outcome. If the delivery date cannot be confirmed, mark that fact instead of assuming the item is outside the window."
+        ],
+      },
+      {
+        heading: "Measure the handoff on one queue before rolling it out",
+        paragraphs: [
+          "Compare the same return reason over two short periods with similar volumes, or have staff try both routes on a small scripted batch first. Record how often the reviewer receives enough information on first handoff, how many times support asks for missing details, and how many duplicate requests have to be merged.",
+          "Track elapsed time to a review-ready case separately from time to refund. A case can arrive cleanly and still need time for shipment, inspection or a policy decision. If chat improves completeness but adds duplicate work, fix the shared case reference before expanding the channel.",
+          "Start with synthetic order details and photos rather than forwarding real customer messages to a demo. Make sure the team knows who can see evidence and when it can be deleted. Customer messages should ask for the minimum information needed to evaluate the request."
+        ],
+      }
+    ],
+    worksheet: {
+      id: "returns-channel-pilot-checklist",
+      heading: "One-week returns channel pilot checklist",
+      detail: "Use one row per test case. Compare the handoff to the reviewer, not the number of requests approved.",
+      columns: ["Test case", "Expected handoff", "What to measure"],
+      rows: [
+        ["Standard request", "One case with the correct order line and reason", "Questions asked again after intake"],
+        ["Missing damage photo", "Pending evidence; no promise of approval", "Time to a review-ready case"],
+        ["Same item raised on both routes", "Reference the existing case instead of opening another", "Duplicate records created"],
+        ["Delivery date missing", "Reviewer sees what needs verifying", "Requests closed without an explainable decision"],
+      ],
+      takeaway: "Keep the channel that gets complete cases to the reviewer with the least repeat work. Use the other route only where it helps the customer.",
+    },
+    related: { label: "Try the WhatsApp return message templates", href: "/blog/shopify-whatsapp-return-request-workflow#whatsapp-return-message-templates" },
+    moreLinks: [
+      { label: "See a sample return in ReturnPilot", href: "/products/returnpilot#sample-return" },
+      { label: "Read ZERAM’s website privacy notice", href: "/privacy" },
+      { label: "Book a ReturnPilot demo", href: "/contact?interest=returnpilot-demo" }
+    ],
     source: { label: "Shopify Help: self-serve returns and cancellations", href: "https://help.shopify.com/en/manual/fulfillment/managing-orders/returns/self-serve-returns" },
   },
 ] as const;
