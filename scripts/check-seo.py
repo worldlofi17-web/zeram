@@ -1,8 +1,10 @@
 """Check indexing signals served by ZERAM's public website."""
 
 import argparse
+import json
+from collections import defaultdict
 from html.parser import HTMLParser
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 
@@ -13,11 +15,31 @@ PATHS = (
     "/blog/call-center-qa-sampling",
     "/blog/freight-invoice-rate-audit",
     "/blog/shopify-whatsapp-return-request-workflow",
+    "/blog/shopify-self-serve-vs-whatsapp-returns",
 )
 GUIDE_LINKS = (
     ("/products/auditpulse", "/blog/call-center-qa-sampling", "qa-sampling-worksheet"),
     ("/products/invoicepulse", "/blog/freight-invoice-rate-audit", "freight-invoice-audit-checklist"),
     ("/products/returnpilot", "/blog/shopify-whatsapp-return-request-workflow", "whatsapp-return-message-templates"),
+)
+RETURNS_COMPARISON = "/blog/shopify-self-serve-vs-whatsapp-returns"
+QA_SCORECARD = "/resources/call-center-qa-scorecard"
+INVOICEPULSE = "/products/invoicepulse"
+RETURNPILOT = "/products/returnpilot"
+RETURNS_WORKFLOW = "/blog/shopify-whatsapp-return-request-workflow"
+REQUIRED_LINKS = (
+    ("/blog", RETURNS_COMPARISON),
+    ("/about", "/contact?interest=returnpilot-demo"),
+    (RETURNPILOT, RETURNS_COMPARISON),
+    (RETURNS_WORKFLOW, RETURNS_COMPARISON),
+    (RETURNS_COMPARISON, RETURNPILOT),
+    (RETURNS_COMPARISON, "/products/returnpilot#sample-return"),
+    (RETURNS_COMPARISON, f"{RETURNS_WORKFLOW}#whatsapp-return-message-templates"),
+    (RETURNS_COMPARISON, "/privacy"),
+    (RETURNS_COMPARISON, "/contact?interest=returnpilot-demo"),
+    (QA_SCORECARD, "/products/auditpulse#sample-audit"),
+    (QA_SCORECARD, "/blog/call-center-qa-sampling#qa-sampling-worksheet"),
+    (QA_SCORECARD, "/resources/call-center-qa-scorecard.csv"),
 )
 SITEMAP_NAMESPACE = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 
@@ -33,15 +55,23 @@ class PageMetadata(HTMLParser):
         self.in_title = False
         self.ids = set()
         self.h1_count = 0
+        self.selected_options = []
+        self.jsonld = []
+        self.in_jsonld = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if attrs.get("id"):
             self.ids.add(attrs["id"])
+        if tag == "option" and "selected" in attrs:
+            self.selected_options.append(attrs.get("value"))
         if tag == "h1":
             self.h1_count += 1
         if tag == "title":
             self.in_title = True
+        if tag == "script" and attrs.get("type") == "application/ld+json":
+            self.in_jsonld = True
+            self.jsonld.append("")
         if tag == "a" and attrs.get("href"):
             self.links.append(attrs["href"])
         if tag == "link" and "canonical" in attrs.get("rel", "").lower().split():
@@ -56,10 +86,14 @@ class PageMetadata(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "title":
             self.in_title = False
+        if tag == "script":
+            self.in_jsonld = False
 
     def handle_data(self, data):
         if self.in_title:
             self.title += data
+        if self.in_jsonld:
+            self.jsonld[-1] += data
 
 
 def fetch(url, request_host=None):
@@ -105,6 +139,45 @@ def check(origin, endpoint, preview):
         for path in (product, guide):
             if pages[path].h1_count != 1:
                 errors.append(f"{path}: expected one H1, found {pages[path].h1_count}")
+
+    for path, target in REQUIRED_LINKS:
+        if target not in pages[path].links:
+            errors.append(f"{path}: missing required link to {target}")
+    for path, anchor in ((QA_SCORECARD, "qa-csv-setup"), (INVOICEPULSE, "po-vs-receipt-check"),
+                         (RETURNS_COMPARISON, "returns-channel-pilot-checklist")):
+        if anchor not in pages[path].ids or pages[path].h1_count != 1:
+            errors.append(f"{path}: expected one H1 and #{anchor}")
+
+    for path, page in pages.items():
+        for href in set(page.links):
+            link = urlsplit(urljoin(origin + path, href))
+            if link.netloc == urlsplit(origin).netloc and link.fragment and link.path in pages:
+                if unquote(link.fragment) not in pages[link.path].ids:
+                    errors.append(f"{path}: broken link fragment {href}")
+    for name in ("title", "description"):
+        paths_for_value = defaultdict(list)
+        for path, page in pages.items():
+            paths_for_value[getattr(page, name).strip().lower()].append(path)
+        for same_value in paths_for_value.values():
+            if len(same_value) > 1:
+                errors.append(f"Duplicate {name}: {', '.join(same_value)}")
+
+    try:
+        data = [json.loads(block) for block in pages[RETURNS_COMPARISON].jsonld]
+        article_url = origin + RETURNS_COMPARISON
+        if not any(isinstance(block, dict) and block.get("@type") == "Article"
+                   and block.get("mainEntityOfPage") == article_url for block in data):
+            errors.append(f"{RETURNS_COMPARISON}: missing canonical Article structured data")
+    except json.JSONDecodeError:
+        errors.append(f"{RETURNS_COMPARISON}: invalid structured data")
+
+    _, _, contact_html = fetch(endpoint + "/contact?interest=returnpilot-demo", host)
+    contact = PageMetadata()
+    contact.feed(contact_html)
+    if contact.canonicals != [origin + "/contact"]:
+        errors.append("ReturnPilot demo form: expected canonical /contact")
+    if sorted(contact.selected_options) != ["demo", "returnpilot"]:
+        errors.append("ReturnPilot demo form: expected Demo and ReturnPilot preselected")
 
     _, _, robots = fetch(endpoint + "/robots.txt", host)
     rules = {" ".join(line.lower().split()) for line in robots.splitlines()}

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 const resourcePath = "/resources/call-center-qa-scorecard";
-const title = "Free Call Center QA Scorecard Template & Examples | ZERAM";
+const title = "Free Call Center QA Scorecard Template (CSV) | ZERAM";
 const description =
-  "Download a free call center QA scorecard CSV with eight weighted criteria and worked examples for reviewer calibration and critical failures.";
+  "Download a free call center QA scorecard CSV with eight weighted criteria. See how to score a call, handle critical failures, and align two reviewers.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -69,7 +69,19 @@ export default function CallCenterQaScorecard() {
       </header>
       <div className="home-light">
         <div className="marketing-container max-w-4xl py-16 sm:py-24">
-          <section className="home-workflow-card" aria-labelledby="criteria-heading">
+          <section className="home-workflow-card space-y-4" aria-labelledby="qa-csv-setup">
+            <h2 id="qa-csv-setup" className="marketing-heading scroll-mt-24">Set up the call center QA scorecard CSV</h2>
+            <ol className="list-decimal space-y-2 pl-6 text-ink-secondary">
+              <li>Open the CSV in your spreadsheet app. Save a version for one queue before editing the original criteria or weights.</li>
+              <li>Define when a criterion applies. For example, mark verification Not applicable only when no account-specific details are discussed and the playbook does not require it. If the recording cuts off before the check can be evaluated, record the call as unscored rather than guessing.</li>
+              <li>In your review log, record the scorecard version, call reference, reviewer, evidence timestamp and any critical-failure outcome. Avoid copying customer identifiers into the spreadsheet.</li>
+            </ol>
+            <Link className="inline-block text-mint underline underline-offset-4" href="/blog/call-center-qa-sampling#qa-sampling-worksheet">
+              Choose calls for your QA sample
+            </Link>
+          </section>
+
+          <section className="home-workflow-card mt-8" aria-labelledby="criteria-heading">
             <h2 id="criteria-heading" className="marketing-heading">What to review on each call</h2>
             <div className="mt-4 overflow-x-auto">
               <table className="w-full min-w-[32rem] text-left">
@@ -154,6 +166,11 @@ export default function CallCenterQaScorecard() {
               states both what will happen and the playbook&rsquo;s timeframe. Then have both reviewers
               score a different call independently to check that the revised wording works.
             </p>
+            <p className="text-ink-secondary">
+              Record the decision where both reviewers can find it: criterion, agreed rating,
+              evidence timestamp, rule wording, and the scorecard version it applies to.
+              Check agreement on the criterion, not only on the final total.
+            </p>
           </section>
 
           <section className="home-workflow-card mt-8 space-y-4" aria-labelledby="qa-critical-failure-example">
@@ -183,8 +200,8 @@ export default function CallCenterQaScorecard() {
               AuditPulse AI evaluates call recordings against campaign-specific
               criteria and shows transcript excerpts for reviewers to confirm.
             </p>
-            <Link className="marketing-button marketing-secondary" href="/products/auditpulse">
-              See the AuditPulse AI example audit
+            <Link className="marketing-button marketing-secondary" href="/products/auditpulse#sample-audit">
+              See a completed call audit
             </Link>
           </section>
         </div>
