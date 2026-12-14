@@ -17,7 +17,6 @@ import { SiteHeader } from "@/components/site-header";
 import { PointerEffects } from "@/components/pointer-effects";
 import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
-import "./heading-robots.css";
 
 export const viewport: Viewport = {
   themeColor: "#070e0b",
