@@ -66,12 +66,13 @@ export default function ReturnPilotPage() {
             <p className="marketing-label text-[var(--ap-mint)]">ZERAM · ReturnPilot AI</p>
             <h1 className="marketing-display mt-4">Manage Shopify returns on WhatsApp.</h1>
             <p className="mt-5 text-lg leading-relaxed text-[var(--ap-hero-secondary)]">
-              Customers choose an order and explain what went wrong in chat. ReturnPilot AI brings the details into one inbox so your team can check the request against your store policy.
+              ReturnPilot AI helps Shopify merchants collect return requests on WhatsApp. It brings the order, item, return reason and any required photo into a review inbox. Your team checks the request against its policy and decides what happens next.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <BookDemo />
               <OpenApp />
               <a href="#sample-return" className="marketing-button marketing-secondary">See a sample return</a>
+              <a href="#returnpilot-questions" className="marketing-button marketing-secondary">Common questions</a>
             </div>
           </div>
           <div className="home-preview min-w-0">
@@ -147,6 +148,45 @@ export default function ReturnPilotPage() {
             >
               See WhatsApp reply templates for Shopify returns
             </Link>
+          </div>
+        </div>
+      </section>
+      <section id="returnpilot-questions" className="home-light scroll-mt-20" aria-labelledby="returnpilot-questions-heading">
+        <div className="marketing-container pb-16 sm:pb-24">
+          <h2 id="returnpilot-questions-heading" className="marketing-heading">Common questions about Shopify returns on WhatsApp</h2>
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            <article className="home-workflow-card">
+              <h3 className="text-xl font-semibold">How is this different from Shopify self-serve returns?</h3>
+              <p className="mt-3 leading-relaxed text-ink-secondary">
+                Shopify self-serve returns let customers make requests from their customer account when the merchant enables the feature.
+                ReturnPilot collects requests that start in WhatsApp. Compare where your customers already ask for help before choosing an intake channel.
+              </p>
+              <Link href="/blog/shopify-self-serve-vs-whatsapp-returns" className="mt-4 inline-block text-mint underline underline-offset-4">
+                Compare both intake workflows
+              </Link>
+            </article>
+            <article className="home-workflow-card">
+              <h3 className="text-xl font-semibold">What does my team see before it approves a return?</h3>
+              <p className="mt-3 leading-relaxed text-ink-secondary">
+                Reviewers see the verified Shopify order, the item, the reason, any photos and the policy checks. Your team makes the final decision.
+                WhatsApp intake does not automatically approve a return or issue a refund.
+              </p>
+            </article>
+            <article className="home-workflow-card">
+              <h3 className="text-xl font-semibold">Do shoppers need to send a photo for every return?</h3>
+              <p className="mt-3 leading-relaxed text-ink-secondary">
+                No. Your store policy determines when a photo is needed. A damage claim might need a photo, whereas a sizing request might only need
+                the item and reason. A request can stay pending if required evidence is missing.
+              </p>
+              <a href="#damaged-or-wrong-item" className="mt-4 inline-block text-mint underline underline-offset-4">See a wrong-item example</a>
+            </article>
+            <article className="home-workflow-card">
+              <h3 className="text-xl font-semibold">What do I need for a first test?</h3>
+              <p className="mt-3 leading-relaxed text-ink-secondary">
+                Bring a sample Shopify order, your WhatsApp Business setup and one return policy rule. Start with one reason, such as a damaged item,
+                and check whether your team gets enough information to review the request.
+              </p>
+            </article>
           </div>
         </div>
       </section>
