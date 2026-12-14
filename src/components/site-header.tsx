@@ -24,7 +24,7 @@ export function SiteHeader({
         >
           <span className="brand-mark" aria-hidden="true">
           <Image
-            src="/brand/zeram-logo.png"
+            src="/brand/zeram-favicon.png"
             alt=""
             width={32}
             height={32}

@@ -35,6 +35,9 @@ export function generateMetadata(): Metadata {
     },
     description: BRAND_DESCRIPTION,
     applicationName: BRAND_NAME,
+    icons: {
+      icon: { url: "/brand/zeram-favicon.png", type: "image/png", sizes: "96x96" },
+    },
     alternates: {
       canonical: "/",
     },
