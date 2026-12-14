@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import struct
 from collections import defaultdict
 from html.parser import HTMLParser
 from urllib.parse import unquote, urljoin, urlsplit
@@ -41,6 +42,8 @@ REQUIRED_LINKS = (
     (QA_SCORECARD, "/blog/call-center-qa-sampling#qa-sampling-worksheet"),
     (QA_SCORECARD, "/resources/call-center-qa-scorecard.csv"),
 )
+FAVICON_PATH = "/brand/zeram-favicon.png"
+FAVICON_SIZE = (96, 96)
 SITEMAP_NAMESPACE = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 
 
@@ -48,6 +51,7 @@ class PageMetadata(HTMLParser):
     def __init__(self):
         super().__init__()
         self.canonicals = []
+        self.icons = []
         self.links = []
         self.robots = []
         self.description = ""
@@ -76,6 +80,8 @@ class PageMetadata(HTMLParser):
             self.links.append(attrs["href"])
         if tag == "link" and "canonical" in attrs.get("rel", "").lower().split():
             self.canonicals.append(attrs.get("href"))
+        if tag == "link" and "icon" in attrs.get("rel", "").lower().split():
+            self.icons.append((attrs.get("href"), attrs.get("type"), attrs.get("sizes")))
         if tag == "meta":
             name = attrs.get("name", "").lower()
             if name in ("robots", "googlebot"):
@@ -96,12 +102,13 @@ class PageMetadata(HTMLParser):
             self.jsonld[-1] += data
 
 
-def fetch(url, request_host=None):
-    headers = {"User-Agent": "ZERAM-SEO-Monitor/1.0"}
+def fetch(url, request_host=None, binary=False, user_agent="ZERAM-SEO-Monitor/1.0"):
+    headers = {"User-Agent": user_agent}
     if request_host:
         headers["Host"] = request_host
     with urlopen(Request(url, headers=headers), timeout=20) as response:
-        return response.geturl(), response.headers, response.read().decode()
+        body = response.read()
+        return response.geturl(), response.headers, body if binary else body.decode()
 
 
 def check(origin, endpoint, preview):
@@ -130,6 +137,19 @@ def check(origin, endpoint, preview):
         blocked = bool(directives & {"noindex", "none"})
         if blocked != preview:
             errors.append(f"{path}: unexpected robots directives {sorted(directives)}")
+
+    if pages["/"].icons != [(FAVICON_PATH, "image/png", "96x96")]:
+        errors.append(f"/: expected one stable ZERAM favicon, got {pages['/'].icons}")
+    try:
+        favicon_url = endpoint + FAVICON_PATH
+        final_url, headers, data = fetch(favicon_url, host, binary=True, user_agent="Googlebot-Image/1.0")
+        if final_url != favicon_url or headers.get_content_type() != "image/png":
+            errors.append("favicon: expected a direct image/png response")
+        if (len(data) < 24 or data[:8] != b"\x89PNG\r\n\x1a\n" or data[12:16] != b"IHDR"
+                or struct.unpack(">II", data[16:24]) != FAVICON_SIZE):
+            errors.append("favicon: expected a square 96x96 PNG")
+    except OSError as exc:
+        errors.append(f"favicon: could not fetch {FAVICON_PATH}: {exc}")
 
     for product, guide, anchor in GUIDE_LINKS:
         if guide not in pages[product].links or f"{guide}#{anchor}" not in pages[product].links:
