@@ -126,6 +126,30 @@ export default function ReturnPilotPage() {
           </article>
         </div>
       </section>
+      <section id="damaged-or-wrong-item" className="home-light scroll-mt-20">
+        <div className="marketing-container pb-16 sm:pb-24">
+          <div className="home-workflow-card max-w-3xl">
+            <p className="marketing-label">Shopify return example</p>
+            <h2 className="marketing-heading mt-3">When a customer reports a damaged or wrong item on WhatsApp</h2>
+            <p className="mt-4 leading-relaxed text-ink-secondary">
+              An order contains two skincare products, but the customer says the wrong serum arrived.
+              Before asking for evidence, verify the Shopify order and identify which item the customer expected.
+              If your policy needs a photo, ask for one that shows the label of the item they received.
+            </p>
+            <p className="mt-3 leading-relaxed text-ink-secondary">
+              Keep the order, return reason and any required photo together for your team to review.
+              If a required photo is missing, leave the request pending. Your team decides the outcome and
+              tells the customer what happens next.
+            </p>
+            <Link
+              href="/blog/shopify-whatsapp-return-request-workflow#whatsapp-return-message-templates"
+              className="mt-5 inline-block font-medium text-mint underline underline-offset-4"
+            >
+              See WhatsApp reply templates for Shopify returns
+            </Link>
+          </div>
+        </div>
+      </section>
       <section className="home-light pb-16 sm:pb-24">
         <div className="marketing-container home-pilot-band flex flex-wrap items-center justify-between gap-6">
           <h2 className="marketing-heading">Try ReturnPilot AI with your store</h2>
