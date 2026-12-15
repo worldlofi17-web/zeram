@@ -19,7 +19,7 @@ export const SAMPLE_LEAK_REPORT = {
       detail:
         "The invoiced rate is higher than the contract rate for the same ingredient.",
       evidence: {
-        invoice: "1,200 L at ₹135/L = ₹162,000",
+        invoice: "INV-EXAMPLE-112: 1,200 L at ₹135/L = ₹162,000",
         purchaseOrder: "1,200 L approved on PO-EXAMPLE-112",
         contract: "Contract rate ₹120/L effective 01 Apr",
       },
@@ -241,12 +241,12 @@ export function InvoicePulseLeakReport() {
           Draft dispute email
         </p>
         <div className="mt-2 rounded-lg border border-[var(--ap-border)] bg-[var(--ap-white)] p-4 text-xs leading-relaxed text-[var(--ap-light-text)]">
-          <p className="font-semibold">Subject: Invoice INV-EXAMPLE-007 — rate mismatch</p>
+          <p className="font-semibold">Subject: Invoice INV-EXAMPLE-112 — rate mismatch</p>
           <p className="mt-2">
             Dear Example Foods Pvt Ltd,
           </p>
           <p className="mt-2">
-            We reviewed invoice INV-EXAMPLE-007 against purchase order
+            We reviewed invoice INV-EXAMPLE-112 against purchase order
             PO-EXAMPLE-112 and contract CTR-EXAMPLE-03. The contract rate is ₹120
             per litre, while the invoice bills ₹135 per litre on 1,200 litres.
             The difference is ₹18,000. Please confirm a credit note or a corrected
