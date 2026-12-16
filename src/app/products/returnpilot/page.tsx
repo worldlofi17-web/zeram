@@ -156,10 +156,9 @@ export default function ReturnPilotPage() {
           <h2 id="returnpilot-questions-heading" className="marketing-heading">Common questions about Shopify returns on WhatsApp</h2>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             <article className="home-workflow-card">
-              <h3 className="text-xl font-semibold">How is this different from Shopify self-serve returns?</h3>
+              <h3 className="text-xl font-semibold">How does ReturnPilot AI differ from Shopify self-serve returns?</h3>
               <p className="mt-3 leading-relaxed text-ink-secondary">
-                Shopify self-serve returns let customers make requests from their customer account when the merchant enables the feature.
-                ReturnPilot collects requests that start in WhatsApp. Compare where your customers already ask for help before choosing an intake channel.
+                Shopify self-serve returns start in the customer&rsquo;s Shopify account when the merchant enables the feature. ReturnPilot AI collects return requests that start in WhatsApp. The difference is where the customer starts the request; collecting it in WhatsApp does not approve it or issue a refund.
               </p>
               <Link href="/blog/shopify-self-serve-vs-whatsapp-returns" className="mt-4 inline-block text-mint underline underline-offset-4">
                 Compare both intake workflows

@@ -121,9 +121,10 @@ const FAQ_ITEMS = [
       "Each campaign has its own scorecard and written rules. When a call row is matched to a campaign, AuditPulse AI applies that campaign's criteria, so a Billing Support call is checked against identity verification and fee wording while an Order Support call is checked against order reference, refund policy, and resolution timeline.",
   },
   {
-    question: "Who decides the final audit outcome?",
+    question: "Does AuditPulse AI make the final call audit decision?",
+    evidence: { href: "#sample-audit", label: "See the fictional audit and transcript excerpt" },
     answer:
-      "A human QA reviewer does. AI-drafted findings are suggestions linked to transcript evidence. Reviewers confirm, override, or add coaching notes, and the final status is recorded against the call.",
+      "No. A human QA reviewer makes the final decision. AuditPulse AI drafts findings against the campaign scorecard and links them to transcript evidence. Reviewers can confirm or override a finding, or add a coaching note.",
   },
   {
     question: "Is the sample on this page a real customer call?",
@@ -352,7 +353,12 @@ export default function AuditPulsePage() {
                   />
                 </summary>
                 <div className="px-5 pb-5 text-sm leading-relaxed text-[var(--ap-light-secondary)]">
-                  {item.answer}
+                  <p>{item.answer}</p>
+                  {"evidence" in item && item.evidence && (
+                    <a href={item.evidence.href} className="mt-2 inline-block underline underline-offset-4">
+                      {item.evidence.label}
+                    </a>
+                  )}
                 </div>
               </details>
             ))}

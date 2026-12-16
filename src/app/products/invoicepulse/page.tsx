@@ -405,16 +405,15 @@ export default function InvoicePulsePage() {
               pre-tax amounts and does not assume a GST rate.
             </p>
             <div id="po-vs-receipt-check" className="scroll-mt-24 space-y-3 border-t border-line pt-4">
-              <h3 className="text-xl font-semibold">Invoice-to-PO matching vs. a three-way match</h3>
+              <h3 className="text-xl font-semibold">Does InvoicePulse AI replace a three-way invoice match?</h3>
               <p className="text-[var(--ap-light-secondary)]">
-                A two-way check compares the invoice with the PO. A three-way check adds the
+                No. InvoicePulse AI checks billed lines against a purchase order (PO) or agreed rate. A three-way match also uses the
                 goods receipt to confirm what arrived. If the receipt confirms 24 of 30 cartons,
                 billing 24 can be valid; if it confirms only 20, ask the supplier to support or
                 correct the four extra cartons before clearing that line.
               </p>
               <p className="text-[var(--ap-light-secondary)]">
-                InvoicePulse compares billed lines with the PO or agreed rate. If your approval
-                process also requires a receiving check, use your receiving or ERP record before payment.
+                If your approval process requires a receiving check, use your receiving or ERP record before payment.
               </p>
               <Link href="/blog/freight-invoice-rate-audit#freight-invoice-audit-checklist" className="inline-block underline underline-offset-4">
                 Apply a similar check to freight bills
