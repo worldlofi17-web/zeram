@@ -1,0 +1,64 @@
+import Link from "next/link";
+import { ExternalLink } from "lucide-react";
+
+const title = "SayTrio | Rewrite emails, messages and AI prompts";
+const description = "Compare three rewrites of your draft in English, Hindi or Hinglish. Apply the version you like or copy it anywhere.";
+const url = "/products/saytrio";
+
+export const metadata = {
+  title: { absolute: title },
+  description,
+  alternates: { canonical: url },
+  openGraph: { title, description, url, siteName: "ZERAM" },
+  twitter: { card: "summary_large_image", title, description },
+};
+
+const examples = [
+  ["Professional", "Could you please confirm whether the report will be ready today?"],
+  ["Friendly", "Hey, do you think we can get the report today?"],
+  ["Concise", "Will the report be ready today?"],
+];
+
+export default function SayTrioPage() {
+  return (
+    <div className="product-scope">
+      <section className="ap-dark home-hero home-hero-feature text-[var(--ap-hero-text)]">
+        <div className="marketing-container return-hero grid items-center py-16 sm:py-24">
+          <div className="return-copy">
+            <p className="marketing-label text-[var(--ap-mint)]">ZERAM &middot; SayTrio</p>
+            <h1 className="marketing-display mt-4">Find the right words for your message.</h1>
+            <p className="mt-5 text-lg leading-relaxed text-[var(--ap-hero-secondary)]">
+              Select an email, chat message or AI prompt. SayTrio gives you three versions to choose from in English, Hindi or Hinglish.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="https://saytrio.online/" target="_blank" rel="noopener noreferrer" className="marketing-button marketing-primary">
+                Open SayTrio <ExternalLink className="size-4" aria-hidden="true" />
+              </a>
+              <Link href="/contact?interest=saytrio-demo" className="marketing-button marketing-secondary">Book a SayTrio demo</Link>
+            </div>
+          </div>
+          <div className="rounded-3xl border border-white/15 bg-white/5 p-6">
+            <h2 className="marketing-label text-mint">Sample draft</h2>
+            <p className="my-4 text-lg">Can you tell me if the report is coming today?</p>
+            {examples.map(([tone, message]) => (
+              <div key={tone} className="mt-3 rounded-xl bg-white/10 p-4">
+                <h3 className="mb-1 text-sm font-semibold text-mint">{tone}</h3>
+                <p>{message}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="home-light">
+        <div className="marketing-container py-16">
+          <h2 className="marketing-heading">How to rewrite a draft</h2>
+          <ol className="mt-8 grid gap-4 md:grid-cols-3">
+            {["Select the text you want to change.", "Press Alt + Shift + F to compare three alternatives.", "Apply your favorite or copy it into another app."].map((step, i) => (
+              <li key={step} className="home-workflow-card"><span className="home-icon mb-4">{i + 1}</span><p>{step}</p></li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    </div>
+  );
+}

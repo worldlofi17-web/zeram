@@ -59,6 +59,11 @@ export function SiteFooter({
                 </Link>
               </li>
               <li>
+                <Link href="/products/saytrio" className="text-ink-secondary transition-colors hover:text-ink">
+                  SayTrio
+                </Link>
+              </li>
+              <li>
                 <Link
                   href="/contact?interest=pilot"
                   className="text-ink-secondary transition-colors hover:text-ink"

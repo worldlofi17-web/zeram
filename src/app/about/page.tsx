@@ -135,16 +135,14 @@ export default function AboutPage() {
               Products
             </p>
             <h2 className="marketing-heading mt-3">
-              Three products, one operating principle.
+              Four products, one operating principle.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-ink-secondary">
-              Each product checks work against the rules your team already runs
-              on, keeps the evidence attached to every finding, and leaves the
-              final decision with a human reviewer.
+              Our tools flag issues for review or suggest clearer wording. Your team decides what to approve, change or send.
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
             <article className="home-workflow-card flex flex-col">
               <div className="flex items-center justify-between gap-4">
                 <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-mint">
@@ -253,6 +251,32 @@ export default function AboutPage() {
                 </Link>
               </div>
             </article>
+
+            <article className="home-workflow-card flex flex-col">
+              <div className="flex items-center justify-between gap-4">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-mint">
+                  Writing assistant
+                </p>
+                <span className="home-icon">
+                  <MessageSquare className="h-5 w-5" aria-hidden="true" />
+                </span>
+              </div>
+              <h3 className="mt-5 text-xl font-semibold tracking-tight text-ink">
+                SayTrio
+              </h3>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-secondary">
+                Select a draft in English, Hindi or Hinglish. SayTrio suggests three versions so you can choose the tone that fits your reader.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <Link href="/products/saytrio" className="marketing-button marketing-primary">
+                  <span>Explore SayTrio</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link href="/contact?interest=saytrio-demo" className="marketing-button marketing-secondary">
+                  Book a SayTrio demo
+                </Link>
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -270,7 +294,7 @@ export default function AboutPage() {
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
                 Tell us which product you&rsquo;re evaluating: AuditPulse AI,
-                InvoicePulse AI or ReturnPilot AI. Share a brief note about your
+                InvoicePulse AI, ReturnPilot AI or SayTrio. Share a brief note about your
                 workflow. Our team will follow up by email.
               </p>
             </div>

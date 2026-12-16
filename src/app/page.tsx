@@ -11,6 +11,7 @@ import {
   Layers,
   ListChecks,
   PackageCheck,
+  PenLine,
   Receipt,
   SlidersHorizontal,
 } from "lucide-react";
@@ -90,6 +91,19 @@ const PRODUCT_CARDS = [
     ],
     icon: PackageCheck,
   },
+  {
+    name: "SayTrio",
+    href: "/products/saytrio",
+    linkLabel: "Explore SayTrio",
+    audience: "For anyone writing at work",
+    description: "Select a message, email or AI prompt to get three ways to express the same idea.",
+    benefits: [
+      "Write in English, Hindi or Hinglish",
+      "Compare different tones side by side",
+      "Apply a rewrite or copy it elsewhere",
+    ],
+    icon: PenLine,
+  },
 ] as const;
 
 const WORKFLOW_STEPS = [
@@ -149,8 +163,8 @@ export default function HomePage() {
               <span className="text-mint">operations teams&nbsp;miss.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-secondary">
-              ZERAM helps teams audit calls, check supplier invoices and
-              manage Shopify returns on WhatsApp.
+              ZERAM helps teams audit calls, check supplier invoices,
+              manage Shopify returns on WhatsApp and write clearer messages.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/contact?interest=pilot" className="marketing-button marketing-primary">
@@ -170,16 +184,15 @@ export default function HomePage() {
           <div className="max-w-2xl">
             <p className="marketing-label">Products</p>
             <h2 className="marketing-heading mt-3">
-              Call quality, supplier invoices and customer returns
+              Tools for operations and everyday writing
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#435b50]">
-              Check a transcript, compare an invoice with a purchase order
-              or review a return request against your store policy.
-              {" "}Your team reviews the evidence and makes the final decision.
+              Check a transcript, compare an invoice with a purchase order,
+              review a return request or polish a customer reply.
             </p>
           </div>
 
-          <div className="mt-9 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-9 grid gap-4 md:grid-cols-2">
             {PRODUCT_CARDS.map(
               ({ name, href, linkLabel, audience, description, benefits, icon: Icon }) => (
                 <article key={href} className="home-workflow-card flex flex-col">
@@ -328,6 +341,9 @@ export default function HomePage() {
             ) : null}
             <Link href={RETURN_PILOT_PATH} className="marketing-button underline underline-offset-4">
               Explore ReturnPilot AI <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+            <Link href="/products/saytrio" className="marketing-button underline underline-offset-4">
+              Explore SayTrio <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
         </div>

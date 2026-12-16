@@ -25,6 +25,11 @@ export const PRODUCT_NAV_ITEMS: readonly ProductNavItem[] = [
     label: "ReturnPilot AI",
     description: "Shopify returns management on WhatsApp.",
   },
+  {
+    href: "/products/saytrio",
+    label: "SayTrio",
+    description: "Rewrite messages in English, Hindi or Hinglish.",
+  },
 ] as const;
 
 export const PRIMARY_NAV_ITEMS: readonly NavItem[] = [

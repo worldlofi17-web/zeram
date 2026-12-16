@@ -163,3 +163,14 @@
 @keyframes blink { 0%, 88%, 96%, 100% { transform: scaleY(1); } 92% { transform: scaleY(.08); } }
 @keyframes waveHand { 50% { transform: rotate(-22deg); } }
 @keyframes voice { to { transform: scaleY(.25); } }
+
+@media (max-width: 420px) {
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr 42px;
+  }
+  .controls button:last-child {
+    grid-area: 1 / 3 / 3 / 4;
+    height: 100%;
+  }
+}

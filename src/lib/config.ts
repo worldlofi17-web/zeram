@@ -3,7 +3,7 @@ export const BRAND_NAME = "ZERAM";
 export const BRAND_TAGLINE =
   "Building intelligent software. Engineering the future.";
 export const BRAND_DESCRIPTION =
-  "ZERAM builds software for business operations: AuditPulse AI for call quality, InvoicePulse AI for supplier invoice checks, and ReturnPilot AI for Shopify returns on WhatsApp.";
+  "ZERAM builds software for business operations: AuditPulse AI for call quality, InvoicePulse AI for supplier invoice checks, ReturnPilot AI for Shopify returns on WhatsApp, and SayTrio for writing.";
 export const BRAND_SHORT_DESCRIPTION =
   "Software for call quality reviews, supplier invoice checks, and Shopify returns on WhatsApp.";
 export const PRODUCT_NAME = "AuditPulse AI";

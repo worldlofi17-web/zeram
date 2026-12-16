@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { ArrowUpRight, AudioLines, FileText, MessagesSquare, Pause, Play, ScanLine } from "lucide-react";
+import { ArrowUpRight, AudioLines, FileText, MessagesSquare, Pause, PenLine, Play, ScanLine } from "lucide-react";
 import styles from "./product-stage.module.css";
 import { Reviewer } from "./reviewer";
 
@@ -10,6 +10,7 @@ const scenes = [
   { label: "Calls", icon: AudioLines, title: "Reviewing a support call", result: "Flagged for review", reason: "No refund timeline given" },
   { label: "Invoices", icon: FileText, title: "Checking invoice #1024", result: "₹500 overcharge", reason: "Check the price before paying" },
   { label: "Returns", icon: MessagesSquare, title: "Shopify return via WhatsApp", result: "Ready for review", reason: "Order verified · Photo received" },
+  { label: "Writing", icon: PenLine, title: "Rewriting a follow-up", result: "Three alternatives", reason: "Apply a version or copy it" },
 ];
 
 export function Guide({ index, interactive = false }: { index: number; interactive?: boolean }) {
@@ -37,7 +38,7 @@ export function Guide({ index, interactive = false }: { index: number; interacti
       guide.style.removeProperty("--look");
     };
   }, [interactive]);
-  const color = ["#80e7ff", "#dfbcff", "#ffbb67"][index];
+  const color = ["#80e7ff", "#dfbcff", "#ffbb67", "#82ffca"][index];
   return (
     <svg ref={ref} className={styles.guide} viewBox="0 0 100 100" aria-hidden="true">
       <defs>
@@ -62,7 +63,7 @@ export function Guide({ index, interactive = false }: { index: number; interacti
           <rect x="32" y="32" width="6" height="12" rx="3" />
           <rect x="54" y="32" width="6" height="12" rx="3" />
         </g>
-        <path d={["M42 46q4 5 8 0","M43 47h6","M41 45q5 9 10 0Z"][index]} stroke={color} strokeWidth="2" fill="none" />
+        <path d={["M42 46q4 5 8 0","M43 47h6","M41 45q5 9 10 0Z","M41 46q5 6 11 0"][index]} stroke={color} strokeWidth="2" fill="none" />
         {index === 0 ? (
           <g stroke={color} strokeWidth="4">
             <path d="M12 39C12 -3 80 -3 80 39M12 44q0 16 22 12" fill="none" />
@@ -81,6 +82,13 @@ export function Guide({ index, interactive = false }: { index: number; interacti
 }
 
 function Evidence({ index }: { index: number }) {
+  if (index === 3) return (
+    <div className={styles.chat}>
+      <span>Could you share an update?</span>
+      <span>Hey, how?s it going?</span>
+      <span>Any news?</span>
+    </div>
+  );
   if (index === 0) return (
     <>
       <div className={styles.wave} aria-hidden="true">

@@ -24,7 +24,7 @@ export const INTEREST_OPTIONS: ReadonlyArray<{
   label: INTEREST_LABELS[value],
 }));
 
-export const PRODUCT_VALUES = ["auditpulse", "invoicepulse", "returnpilot"] as const;
+export const PRODUCT_VALUES = ["auditpulse", "invoicepulse", "returnpilot", "saytrio"] as const;
 
 export type ProductValue = (typeof PRODUCT_VALUES)[number];
 
@@ -32,6 +32,7 @@ export const PRODUCT_LABELS: Record<ProductValue, string> = {
   auditpulse: "AuditPulse AI",
   invoicepulse: "InvoicePulse AI",
   returnpilot: "ReturnPilot AI",
+  saytrio: "SayTrio",
 };
 
 export const PRODUCT_OPTIONS: ReadonlyArray<{
@@ -68,6 +69,10 @@ export function parseContactInterestQuery(
   }
   if (normalized === "invoicepulse-demo") {
     return { interest: "demo", product: "invoicepulse" };
+  }
+
+  if (normalized === "saytrio-demo") {
+    return { interest: "demo", product: "saytrio" };
   }
 
   if (normalized === "returnpilot-demo") {
