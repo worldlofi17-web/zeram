@@ -18,7 +18,7 @@ import { JsonLd } from "@/components/json-ld";
 const productPath = "/products/auditpulse";
 const pageTitle = "Call Audit Software for BPOs | AuditPulse AI";
 const pageDescription =
-  "Audit recorded calls in AuditPulse AI. Upload recording links, apply each client campaign’s QA scorecard, and verify AI findings against transcript evidence.";
+  "Audit BPO call recordings against client-specific QA scorecards. See a worked call audit and verify findings against transcript evidence before coaching.";
 
 export const metadata: Metadata = {
   title: { absolute: pageTitle },
@@ -320,7 +320,7 @@ export default function AuditPulsePage() {
             href="/resources/call-center-qa-scorecard"
             className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--ap-green)] underline underline-offset-4"
           >
-            Download the free call center QA scorecard template
+            Download the free QA scorecard and see worked examples
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>

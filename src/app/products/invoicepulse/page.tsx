@@ -25,7 +25,7 @@ import { JsonLd } from "@/components/json-ld";
 const productPath = "/products/invoicepulse";
 const pageTitle = "Supplier Invoice Audit Software | InvoicePulse AI";
 const pageDescription =
-  "Match supplier invoices to purchase orders and contract rates. See a worked example of how to spot unit-price and quantity mismatches before payment.";
+  "Audit incoming supplier invoices against purchase orders and contract rates. See a worked PO match and flag rate, quantity and duplicate billing issues.";
 
 export const metadata: Metadata = {
   title: { absolute: pageTitle },
@@ -138,12 +138,12 @@ export default function InvoicePulsePage() {
                 ZERAM · InvoicePulse AI
               </p>
               <h1 className="marketing-display mt-4">
-                Catch supplier invoice mismatches before payment.
+                Audit supplier invoices before payment.
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--ap-hero-secondary)] sm:text-lg">
                 InvoicePulse AI checks supplier invoices against purchase orders
-                and contract rates, then flags money leakage with the evidence
-                attached.
+                and contract rates, then flags duplicate bills and line-item mismatches
+                for your team to review.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
