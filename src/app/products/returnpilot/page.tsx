@@ -4,8 +4,8 @@ import Link from "next/link";
 import { ClipboardCheck, ExternalLink, SlidersHorizontal, Store } from "lucide-react";
 import { RETURN_PILOT_PATH } from "@/lib/navigation";
 
-const title = "Shopify Returns on WhatsApp | ReturnPilot AI";
-const description = "Collect return requests on WhatsApp and review verified Shopify orders, customer photos and policy checks in one inbox with ReturnPilot AI.";
+const title = "Shopify Return Requests on WhatsApp | ReturnPilot AI";
+const description = "Collect Shopify return requests on WhatsApp, including order details, reasons and required photos. Your team reviews each request and makes the final decision.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -64,7 +64,7 @@ export default function ReturnPilotPage() {
         <div className="marketing-container return-hero grid items-center py-16 sm:py-24">
           <div className="return-copy">
             <p className="marketing-label text-[var(--ap-mint)]">ZERAM · ReturnPilot AI</p>
-            <h1 className="marketing-display mt-4">Manage Shopify returns on WhatsApp.</h1>
+            <h1 className="marketing-display mt-4">Collect Shopify return requests on WhatsApp.</h1>
             <p className="mt-5 text-lg leading-relaxed text-[var(--ap-hero-secondary)]">
               ReturnPilot AI helps Shopify merchants collect return requests on WhatsApp. It brings the order, item, return reason and any required photo into a review inbox. Your team checks the request against its policy and decides what happens next.
             </p>

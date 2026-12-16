@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 const resourcePath = "/resources/call-center-qa-scorecard";
-const title = "Free Call Center QA Scorecard Template (CSV) | ZERAM";
+const title = "Call Center QA Scorecard Template & Examples | ZERAM";
 const description =
-  "Download a free call center QA scorecard CSV with eight weighted criteria. See how to score a call, handle critical failures, and align two reviewers.";
+  "Download a free call center QA scorecard CSV and see worked examples: an 88.2% call, a critical failure at 85%, and a two-reviewer calibration.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -42,7 +42,7 @@ export default function CallCenterQaScorecard() {
       <header className="home-hero home-hero-feature">
         <div className="marketing-container py-16 sm:py-24">
           <h1 className="marketing-display mt-4 max-w-3xl">
-            Call center QA scorecard template
+            Call center QA scorecard template and examples
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-secondary">
             Use this scorecard to review recorded support calls, calibrate reviewers,

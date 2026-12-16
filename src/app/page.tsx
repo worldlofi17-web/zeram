@@ -94,7 +94,7 @@ const PRODUCT_CARDS = [
   {
     name: "SayTrio",
     href: "/products/saytrio",
-    linkLabel: "Explore SayTrio",
+    linkLabel: "Explore the Hindi and Hinglish email rewriter",
     audience: "For anyone writing at work",
     description: "Select a message, email or AI prompt to get three ways to express the same idea.",
     benefits: [
