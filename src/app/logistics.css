@@ -30,14 +30,6 @@
   .walkthrough { padding:32px 0 40px }
   .trip-cards p { font-size:15px }
 }
-@media (prefers-reduced-motion:no-preference) {
-  .road-stripes { animation:drive .85s linear infinite }
-  .tyre { transform-box:fill-box; transform-origin:center; animation:spin-wheel 1.07s linear infinite }
-  .lorry { animation:cruise .6s ease-in-out infinite }
-}
-@keyframes drive { to { transform:translateX(-140px) } }
-@keyframes spin-wheel { to { transform:rotate(360deg) } }
-@keyframes cruise { 50% { transform:translateY(-1.5px) } }
 @media(max-width:950px) {
   .freight-grid { grid-template-columns:48% 52% }
   .freight h1 { font-size:5.7vw }

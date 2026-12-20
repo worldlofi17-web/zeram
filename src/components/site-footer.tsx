@@ -4,12 +4,12 @@ import { BRAND_NAME } from "@/lib/config";
 
 export function SiteFooter({ publicContactEmail }: { publicContactEmail: string | null }) {
   return (
-    <footer className="border-t border-line bg-[#081510] text-sm text-ink-secondary">
+    <footer className="site-green border-t text-sm">
       <div className="site-frame flex flex-wrap items-center gap-x-5 gap-y-2 py-3 text-xs">
         <Link href="/" className="font-semibold tracking-widest text-ink">
           &copy; {new Date().getFullYear()} {BRAND_NAME}
         </Link>
-        <Link href={LOGISTICS_URL} className="text-mint hover:underline">ZERAM Logistics</Link>
+        <Link href={LOGISTICS_URL} className="font-semibold text-[#ceffda] hover:underline">ZERAM Logistics</Link>
         <Link href="/#products">Paused products</Link>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-4 gap-y-2 lg:ml-auto">
           <Link href="/contact?interest=demo">Book a demo</Link>
@@ -19,7 +19,7 @@ export function SiteFooter({ publicContactEmail }: { publicContactEmail: string 
           <Link href="/privacy">Privacy</Link>
         </nav>
         {publicContactEmail && (
-          <a href={`mailto:${publicContactEmail}`} className="break-all text-mint hover:underline">
+          <a href={`mailto:${publicContactEmail}`} className="break-all font-semibold text-[#ceffda] hover:underline">
             {publicContactEmail}
           </a>
         )}

@@ -220,6 +220,25 @@ details[open] summary .faq-chevron {
   }
 }
 
+.site-green {
+  background:
+    radial-gradient(ellipse 45% 155% at 76% 0%, #009865aa, transparent 88%),
+    radial-gradient(ellipse 35% 130% at 0% 110%, #00644888, transparent 90%),
+    linear-gradient(105deg, #081510, #0b2821 58%, #061a16);
+  border-color: #aaffd438;
+  color: #ffffff;
+}
+
+footer.site-green {
+  background: linear-gradient(100deg, #081510 12%, #103b30 72%, #081b16);
+}
+
+.site-green a:hover {
+  color: #83ffda;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .site-frame {
   width: min(100% - clamp(2rem, 8vw, 8rem), 84rem);
   margin-inline: auto;

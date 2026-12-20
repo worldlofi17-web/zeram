@@ -30,11 +30,13 @@ export default function HomePage() {
       <div className="operations">
         <TripDemo/>
       </div>
-      <section id="products" className="site-frame scroll-mt-16 py-7">
-        <h2 className="text-2xl font-semibold">Other ZERAM products</h2>
-        <p className="mt-2 text-ink-secondary">Work on these products is paused while we focus on ZERAM Logistics.</p>
-        <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {PRODUCT_NAV_ITEMS.slice(1).map(({href,label,description}) => <Link key={href} href={href} className="border-t border-line pt-4 hover:text-mint"><span className="flex items-center justify-between font-semibold">{label}<ArrowUpRight size={16}/></span><span className="mt-2 block text-sm text-ink-secondary">{description}</span></Link>)}
+      <section id="products" className="site-green scroll-mt-16 py-7">
+        <div className="site-frame">
+          <h2 className="text-2xl font-semibold">Other ZERAM products</h2>
+          <p className="mt-2 text-[#cde8df]">Work on these products is paused while we focus on ZERAM Logistics.</p>
+          <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {PRODUCT_NAV_ITEMS.slice(1).map(({href,label,description}) => <Link key={href} href={href} className="border-t border-mint/30 pt-4 hover:text-mint"><span className="flex items-center justify-between font-semibold">{label}<ArrowUpRight className="text-mint" size={16}/></span><span className="mt-2 block text-sm text-[#cde8df]">{description}</span></Link>)}
+          </div>
         </div>
       </section>
     </>
