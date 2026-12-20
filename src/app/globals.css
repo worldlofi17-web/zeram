@@ -220,6 +220,11 @@ details[open] summary .faq-chevron {
   }
 }
 
+.site-frame {
+  width: min(100% - clamp(2rem, 8vw, 8rem), 84rem);
+  margin-inline: auto;
+}
+
 .marketing-container {
   width: min(100% - 2.5rem, 72rem);
   margin-inline: auto;

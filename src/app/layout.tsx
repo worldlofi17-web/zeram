@@ -7,8 +7,6 @@ import {
   BRAND_NAME,
   BRAND_SHORT_DESCRIPTION,
   BRAND_TAGLINE,
-  getAuditPulseAppUrl,
-  getInvoicePulseAppUrl,
   getPublicContactEmail,
   getSiteOrigin,
   isPreviewDeployment,
@@ -30,7 +28,7 @@ export function generateMetadata(): Metadata {
   return {
     metadataBase: new URL(siteOrigin),
     title: {
-      default: `${BRAND_NAME} — AI software for business operations`,
+      default: `${BRAND_NAME} — Logistics Management System`,
       template: `%s | ${BRAND_NAME}`,
     },
     description: BRAND_DESCRIPTION,
@@ -60,13 +58,13 @@ export function generateMetadata(): Metadata {
       type: "website",
       locale: "en_US",
       siteName: BRAND_NAME,
-      title: `${BRAND_NAME} — AI software for business operations`,
+      title: `${BRAND_NAME} — Logistics Management System`,
       description: `${BRAND_TAGLINE} ${BRAND_DESCRIPTION}`,
       url: "/",
     },
     twitter: {
       card: "summary_large_image",
-      title: `${BRAND_NAME} — AI software for business operations`,
+      title: `${BRAND_NAME} — Logistics Management System`,
       description: BRAND_SHORT_DESCRIPTION,
     },
   };
@@ -77,8 +75,6 @@ export default function RootLayout({
 }: {
   children: ReactNode;
 }) {
-  const auditPulseAppUrl = getAuditPulseAppUrl();
-  const invoicePulseAppUrl = getInvoicePulseAppUrl();
   const publicContactEmail = getPublicContactEmail();
 
   return (
@@ -90,17 +86,12 @@ export default function RootLayout({
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        <SiteHeader
-          auditPulseAppUrl={auditPulseAppUrl}
-          invoicePulseAppUrl={invoicePulseAppUrl}
-        />
+        <SiteHeader />
         <PointerEffects />
         <main id="main-content" className="flex-1">
           {children}
         </main>
         <SiteFooter
-          auditPulseAppUrl={auditPulseAppUrl}
-          invoicePulseAppUrl={invoicePulseAppUrl}
           publicContactEmail={publicContactEmail}
         />
       </body>

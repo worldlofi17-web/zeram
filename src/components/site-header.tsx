@@ -5,22 +5,14 @@ import { PRIMARY_NAV_ITEMS, PRODUCT_NAV_ITEMS } from "@/lib/navigation";
 import { DesktopNavLinks } from "./desktop-nav-links";
 import { MobileNav } from "./mobile-nav";
 
-interface SiteHeaderProps {
-  auditPulseAppUrl: string | null;
-  invoicePulseAppUrl: string | null;
-}
-
-export function SiteHeader({
-  auditPulseAppUrl,
-  invoicePulseAppUrl,
-}: SiteHeaderProps) {
+export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 h-16 border-b border-line bg-[#081510]">
-      <div className="marketing-container flex h-full items-center justify-between gap-6">
+    <header className="sticky top-0 z-50 h-11 border-b border-line bg-[#081510]">
+      <div className="site-frame flex h-full items-center justify-between gap-4">
         <Link
           href="/"
           aria-label="ZERAM home"
-          className="inline-flex shrink-0 items-center gap-2.5 text-base font-semibold tracking-[0.22em] text-ink transition-colors hover:text-mint"
+          className="inline-flex shrink-0 items-center gap-2.5 text-sm font-semibold tracking-[0.22em] text-ink transition-colors hover:text-mint"
         >
           <span className="brand-mark" aria-hidden="true">
           <Image
@@ -29,7 +21,7 @@ export function SiteHeader({
             width={32}
             height={32}
             priority
-            className="h-8 w-8 rounded-md border border-line bg-page object-contain"
+            className="h-6 w-6 rounded-md border border-line bg-page object-contain"
           />
           </span>
           <span>{BRAND_NAME}</span>
@@ -45,7 +37,7 @@ export function SiteHeader({
           />
           <Link
             href="/contact?interest=demo"
-            className="inline-flex h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-mint px-4 text-sm font-semibold text-mint-ink transition-colors hover:bg-mint-hover"
+            className="inline-flex h-7 shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-mint px-3 text-xs font-semibold text-mint-ink transition-colors hover:bg-mint-hover"
           >
             Book a demo
           </Link>
@@ -54,8 +46,6 @@ export function SiteHeader({
         <MobileNav
           items={PRIMARY_NAV_ITEMS}
           products={PRODUCT_NAV_ITEMS}
-          auditPulseAppUrl={auditPulseAppUrl}
-          invoicePulseAppUrl={invoicePulseAppUrl}
         />
       </div>
     </header>

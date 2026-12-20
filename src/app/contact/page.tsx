@@ -8,14 +8,14 @@ import { ContactForm } from "@/components/contact-form";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact ZERAM to book a demo of AuditPulse AI, InvoicePulse AI, ReturnPilot AI, or SayTrio, request a free pilot, explore a partnership, or send a general business inquiry.",
+    "Book a ZERAM Logistics demo or contact our team about a partnership.",
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
     title: "Contact | ZERAM",
     description:
-      "Book a demo for AuditPulse AI, InvoicePulse AI, ReturnPilot AI, or SayTrio, request a free pilot, or contact the ZERAM team.",
+    "Book a ZERAM Logistics demo or contact our team about a partnership.",
     url: "/contact",
   },
 };
@@ -39,7 +39,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
             Talk with our team about your operations workflow.
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-secondary">
-            Book a demo, request an AuditPulse AI pilot, discuss a partnership,
+            Book a ZERAM Logistics demo, discuss a partnership,
             or ask a general question.
           </p>
         </div>
@@ -61,9 +61,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                     />
                     <span>
                       <strong className="font-medium text-ink">Demo:</strong> A
-                      walkthrough of AuditPulse AI call auditing, InvoicePulse
-                      AI invoice auditing, ReturnPilot AI Shopify returns
-                      on WhatsApp, or SayTrio writing assistance.
+                      walkthrough of booking, dispatch, delivery and payment tracking.
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
@@ -73,15 +71,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                     />
                     <span>
                       <strong className="font-medium text-ink">Pilot:</strong>{" "}
-                      AuditPulse AI pilots cover up to 100 calls against your own
-                      QA rubric. For InvoicePulse AI,{" "}
-                      <Link
-                        href="/products/invoicepulse"
-                        className="text-mint underline underline-offset-4"
-                      >
-                        start a free pilot with your first 100 invoices
-                      </Link>
-                      .
+                      Tell us how many trips you manage and how you track collections today.
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
@@ -140,17 +130,17 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               <p className="text-xs leading-relaxed text-ink-muted">
                 Looking for product capabilities first? Visit the{" "}
                 <Link
-                  href="/products/auditpulse"
+                  href="/#workflow"
                   className="text-ink-secondary underline decoration-line-strong underline-offset-4 hover:text-mint"
                 >
-                  AuditPulse AI overview
+                  Logistics walkthrough
                 </Link>{" "}
                 or the{" "}
                 <Link
-                  href="/products/invoicepulse"
+                  href="/#products"
                   className="text-ink-secondary underline decoration-line-strong underline-offset-4 hover:text-mint"
                 >
-                  InvoicePulse AI overview
+                  Other products (paused)
                 </Link>
                 .
               </p>

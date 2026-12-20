@@ -1,0 +1,53 @@
+.freight { background:#091f1c; overflow:hidden }
+.freight-grid { display:grid; grid-template-columns:44% 56%; align-items:center }
+.freight-copy { position:relative; z-index:1; padding:clamp(36px,4vw,70px) 0 }
+.freight-label { display:flex; align-items:center; gap:10px; font-size:11px; letter-spacing:.16em; text-transform:uppercase; font-weight:700; color:#087461 }
+.freight .freight-label { color:#72f3d6 }
+.freight-label span { width:25px; height:2px; background:currentColor }
+.freight h1 { font-size:clamp(48px,5.55vw,84px); line-height:1.01; letter-spacing:-.06em; font-weight:600; margin:19px 0 }
+.freight em { color:#68edd2; font-style:normal }
+.intro { font-size:clamp(16px,1.25vw,19px); max-width:26em; line-height:1.56; color:#bfd2ce; margin-bottom:24px }
+.launch,.tour-link { display:inline-flex; align-items:center; gap:9px; font-size:14px; font-weight:600; min-height:44px }
+.launch { background:#66eed2; color:#072520; padding:0 20px; border-radius:8px }
+.launch:hover { background:white }
+.tour-link:hover { color:#66eed2 }
+.freight-scene { width:116%; max-width:none; margin-left:-7%; mask-image:linear-gradient(90deg,transparent,#000 17%,#000 91%,transparent),linear-gradient(transparent,#000 24%,#000 82%,transparent 95%); mask-composite:intersect }
+.operations { background:#f5f8f6; color:#102e28 }
+.walkthrough { padding:48px 0 64px; scroll-margin-top:44px }
+.walkthrough h2 { display:flex; align-items:center; gap:12px; font-size:clamp(30px,3vw,44px); font-weight:600; letter-spacing:-.045em; margin:4px 0 24px }
+.walkthrough svg { color:#087461 }
+.trip-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px }
+.trip-cards li { display:flex; flex-direction:column; background:white; border:1px solid #d6e5de; border-radius:18px; padding:clamp(20px,2vw,30px); box-shadow:0 5px 16px #153c3006 }
+.trip-card-top,.trip-result { display:flex; align-items:center; justify-content:space-between; gap:10px }
+.trip-card-top svg { width:44px; height:44px; padding:10px; background:#dcf8ef; border-radius:12px }
+.trip-card-top span { font:600 12px var(--font-geist-mono); letter-spacing:.09em; color:#427265 }
+.trip-cards h3 { margin:16px 0 6px; font-size:clamp(20px,1.7vw,25px); font-weight:600; letter-spacing:-.03em }
+.trip-cards p { color:#49635c; line-height:1.6; margin-bottom:20px }
+.trip-result { margin-top:auto; border-top:1px solid #dfebe5; padding-top:14px; color:#49635c; font-size:14px }
+.trip-result strong { color:#076654; font-size:16px }
+@media(max-width:680px) {
+  .trip-cards { grid-template-columns:1fr; gap:14px }
+  .walkthrough { padding:32px 0 40px }
+  .trip-cards p { font-size:15px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .road-stripes { animation:drive .85s linear infinite }
+  .tyre { transform-box:fill-box; transform-origin:center; animation:spin-wheel 1.07s linear infinite }
+  .lorry { animation:cruise .6s ease-in-out infinite }
+}
+@keyframes drive { to { transform:translateX(-140px) } }
+@keyframes spin-wheel { to { transform:rotate(360deg) } }
+@keyframes cruise { 50% { transform:translateY(-1.5px) } }
+@media(max-width:950px) {
+  .freight-grid { grid-template-columns:48% 52% }
+  .freight h1 { font-size:5.7vw }
+}
+@media(max-width:760px) {
+  .freight-grid { display:block }
+  .freight-copy { padding:30px 0 0 }
+  .freight h1 { font-size:clamp(40px,11vw,64px); margin:12px 0 }
+  .intro { margin-bottom:14px }
+  .freight-scene { width:110%; margin:-5% -5% -4% }
+  .launch,.tour-link { font-size:13px; gap:5px }
+  .launch { padding:0 12px }
+}

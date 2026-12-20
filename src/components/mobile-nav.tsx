@@ -4,20 +4,17 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, ChevronDown, ExternalLink, Menu, X } from "lucide-react";
+import { LOGISTICS_URL } from "@/lib/navigation";
 import type { NavItem, ProductNavItem } from "@/lib/navigation";
 
 interface MobileNavProps {
   items: readonly NavItem[];
   products: readonly ProductNavItem[];
-  auditPulseAppUrl: string | null;
-  invoicePulseAppUrl: string | null;
 }
 
 export function MobileNav({
   items,
   products,
-  auditPulseAppUrl,
-  invoicePulseAppUrl,
 }: MobileNavProps) {
   const pathname = usePathname();
   const [openedPath, setOpenedPath] = useState<string | null>(null);
@@ -86,7 +83,7 @@ export function MobileNav({
         aria-expanded={open}
         aria-controls={menuId}
         aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-        className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-surface text-ink transition-colors hover:border-line-strong hover:bg-elevated"
+        className="inline-flex h-11 w-11 items-center justify-center  text-ink transition-colors hover:border-line-strong hover:bg-elevated"
       >
         {open ? (
           <X className="h-5 w-5" aria-hidden="true" />
@@ -100,12 +97,12 @@ export function MobileNav({
           <div
             aria-hidden="true"
             onClick={handleClose}
-            className="fixed inset-x-0 top-16 bottom-0 z-40 bg-black/65"
+            className="fixed inset-x-0 top-11 bottom-0 z-40 bg-black/65"
           />
           <nav
             id={menuId}
             aria-label="Mobile navigation"
-            className="fixed inset-x-0 top-16 z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-[#081510] px-6 py-6 shadow-2xl"
+            className="fixed inset-x-0 top-11 z-50 max-h-[calc(100dvh-2.75rem)] overflow-y-auto border-b border-line bg-[#081510] px-6 py-6 shadow-2xl"
           >
             <ul className="flex flex-col gap-1">
               <li>
@@ -192,31 +189,7 @@ export function MobileNav({
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
 
-              {auditPulseAppUrl ? (
-                <a
-                  href={auditPulseAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={closeMenu}
-                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-line-strong hover:bg-elevated"
-                >
-                  <span>Open AuditPulse AI</span>
-                  <ExternalLink className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
-                </a>
-              ) : null}
-
-              {invoicePulseAppUrl ? (
-                <a
-                  href={invoicePulseAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={closeMenu}
-                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-line-strong hover:bg-elevated"
-                >
-                  <span>Open InvoicePulse AI</span>
-                  <ExternalLink className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
-                </a>
-              ) : null}
+              <a href={LOGISTICS_URL} onClick={closeMenu} className="flex items-center justify-center gap-2 py-3 text-mint">Open Logistics <ExternalLink size={16}/></a>
             </div>
           </nav>
         </>

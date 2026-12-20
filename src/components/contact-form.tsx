@@ -759,7 +759,7 @@ export function ContactForm({
               ? `${messageId}-error ${messageHintId}`
               : messageHintId
           }
-          placeholder="Tell us about your team, the work you want audited, and what you would like to cover in a demo or pilot."
+          placeholder="Tell us about your team, your transport workflow, and what you would like to cover in a demo or pilot."
           className={`mt-2 block w-full resize-y rounded-lg border bg-page px-3.5 py-3 text-sm leading-relaxed text-ink placeholder:text-ink-muted/70 transition-colors disabled:opacity-60 ${
             fieldErrors.message
               ? "border-red-400/70"

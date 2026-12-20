@@ -3,9 +3,9 @@ export const BRAND_NAME = "ZERAM";
 export const BRAND_TAGLINE =
   "Building intelligent software. Engineering the future.";
 export const BRAND_DESCRIPTION =
-  "ZERAM builds software for business operations: AuditPulse AI for call quality, InvoicePulse AI for supplier invoice checks, ReturnPilot AI for Shopify returns on WhatsApp, and SayTrio for writing.";
+  "ZERAM Logistics helps transport teams manage bookings, dispatch, delivery documents and payments in one place.";
 export const BRAND_SHORT_DESCRIPTION =
-  "Software for call quality reviews, supplier invoice checks, and Shopify returns on WhatsApp.";
+  "ZERAM Logistics helps transport teams manage bookings, dispatch, delivery documents and payments in one place.";
 export const PRODUCT_NAME = "AuditPulse AI";
 export const INVOICEPULSE_PRODUCT_NAME = "InvoicePulse AI";
 export const DEFAULT_PUBLIC_CONTACT_EMAIL = "zeram.alerts@gmail.com";

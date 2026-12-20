@@ -56,7 +56,7 @@ export function DesktopNavLinks({ items, products }: DesktopNavLinksProps) {
   }, [productsOpen]);
 
   return (
-    <ul className="flex items-center gap-7">
+    <ul className="flex items-center gap-4 lg:gap-6">
       <li ref={containerRef} className="relative">
         <button
           ref={buttonRef}
