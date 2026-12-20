@@ -30,7 +30,7 @@ export const PRODUCT_NAV_ITEMS: readonly ProductNavItem[] = [
   {
     href: "/products/saytrio",
     label: "SayTrio",
-    description: "Paused \u00b7 Rewrite messages in English, Hindi or Hinglish.",
+    description: "Paused \u00b7 Explore the Hindi and Hinglish email rewriter.",
   },
 ] as const;
 

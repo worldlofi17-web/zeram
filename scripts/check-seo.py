@@ -10,7 +10,7 @@ from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 
 PATHS = (
-    "/", "/products/auditpulse", "/products/invoicepulse", "/products/returnpilot", "/about", "/contact", "/privacy",
+    "/", "/products/auditpulse", "/products/invoicepulse", "/products/returnpilot", "/products/saytrio", "/about", "/contact", "/privacy",
     "/resources/call-center-qa-scorecard",
     "/blog",
     "/blog/call-center-qa-sampling",
@@ -27,8 +27,10 @@ RETURNS_COMPARISON = "/blog/shopify-self-serve-vs-whatsapp-returns"
 QA_SCORECARD = "/resources/call-center-qa-scorecard"
 INVOICEPULSE = "/products/invoicepulse"
 RETURNPILOT = "/products/returnpilot"
+SAYTRIO = "/products/saytrio"
 RETURNS_WORKFLOW = "/blog/shopify-whatsapp-return-request-workflow"
 REQUIRED_LINKS = (
+    ("/", SAYTRIO),
     ("/blog", RETURNS_COMPARISON),
     ("/about", "/contact?interest=returnpilot-demo"),
     (RETURNPILOT, RETURNS_COMPARISON),
@@ -164,7 +166,8 @@ def check(origin, endpoint, preview):
         if target not in pages[path].links:
             errors.append(f"{path}: missing required link to {target}")
     for path, anchor in ((QA_SCORECARD, "qa-csv-setup"), (INVOICEPULSE, "po-vs-receipt-check"),
-                         (RETURNS_COMPARISON, "returns-channel-pilot-checklist")):
+                         (RETURNS_COMPARISON, "returns-channel-pilot-checklist"),
+                         (SAYTRIO, "hinglish-email-example")):
         if anchor not in pages[path].ids or pages[path].h1_count != 1:
             errors.append(f"{path}: expected one H1 and #{anchor}")
 
