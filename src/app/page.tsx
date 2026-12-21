@@ -21,6 +21,7 @@ export default function HomePage() {
             <p className="intro">A logistics management system for transport teams. Assign drivers, track deliveries and see who still owes you money.</p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               <a className="launch" href={LOGISTICS_URL}>Open Logistics <ArrowUpRight size={18}/></a>
+              <Link className="tour-link" href="/contact?interest=logistics-demo">Book a Logistics demo</Link>
               <a className="tour-link" href="#workflow"><ArrowDown size={19}/> How it works</a>
             </div>
           </div>
