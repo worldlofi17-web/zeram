@@ -6,7 +6,7 @@ import { LOGISTICS_URL, PRODUCT_NAV_ITEMS } from "@/lib/navigation";
 import { TripDemo } from "@/components/trip-demo";
 
 export const metadata = {
-  title: { absolute: "ZERAM Logistics | Logistics Management System" },
+  title: { absolute: "Logistics Management Software for Transport Teams | ZERAM" },
   alternates: { canonical: "/" },
 };
 
