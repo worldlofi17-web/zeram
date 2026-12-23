@@ -70,6 +70,7 @@ export const guides = [
       takeaway: "Put the invoice number and trip reference on every exception. Send the carrier the billed line and the agreement it was checked against, rather than only a difference in the total.",
     },
     related: { label: "See a worked supplier invoice and PO match", href: "/products/invoicepulse#po-matching-example" },
+    moreLinks: [{ label: "See how a transporter records proof of delivery and collects freight payments in ZERAM Logistics", href: "/#workflow" }],
     source: { label: "Honeywell supplier guide to three-way invoice matching", href: "https://www.honeywell.com/content/dam/honeywellbt/en/documents/downloads/hon-corp-supplier-3-way-match-website.pdf" },
   },
   {
