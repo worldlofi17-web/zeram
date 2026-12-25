@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 const resourcePath = "/resources/call-center-qa-scorecard";
-const title = "Call Center QA Scorecard Template & Examples | ZERAM";
+const title = "Free Call Center QA Scorecard Template & Examples | ZERAM";
 const description =
-  "Download a free call center QA scorecard CSV and see worked examples: an 88.2% call, a critical failure at 85%, and a two-reviewer calibration.";
+  "Download the free CSV with eight weighted QA criteria. See how to score a call, handle a critical failure, and calibrate two reviewers.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -45,16 +45,17 @@ export default function CallCenterQaScorecard() {
             Call center QA scorecard template and examples
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-secondary">
-            Use this scorecard to review recorded support calls, calibrate reviewers,
-            and give agents specific coaching feedback. The starting weights total
-            100 points and can be adjusted for each client or queue.
+            A call center QA scorecard is a rubric for reviewing recorded calls.
+            Download the free CSV with eight criteria worth 100 points, from
+            identity verification to resolution. Adjust the weights for each
+            queue, then use the examples below to score and coach consistently.
           </p>
           <a
             className="mt-6 marketing-button marketing-primary"
             href="/resources/call-center-qa-scorecard.csv"
             download
           >
-            Download the scorecard CSV
+            Download the free scorecard CSV
           </a>
           <p className="mt-4 text-ink-secondary">
             <a className="underline underline-offset-4" href="#qa-calibration-example">
